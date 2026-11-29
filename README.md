@@ -8,21 +8,43 @@
 
 **English** · [Türkçe](README.tr.md)
 
-**Respec your career for the AI era.**
+**A free career course that runs inside your coding agent.**
 
-In games, a *respec* resets your character's skill points so you can redistribute them into a new build. Respec helps software developers move into AI-era roles (AI Engineer, AI Product Engineer, Forward-Deployed Engineer…) through hands-on learning, without throwing away what they already know.
+Respec helps software developers move into AI roles such as AI Engineer, AI Product Engineer, and Forward-Deployed Engineer. Open this folder with Claude Code, Codex, or Cursor and the agent becomes your tutor: it reads your CV, recommends roles that fit you based on real job postings, and teaches the one you pick through lessons, quizzes, and hands-on assignments it grades against your own code. There's no website and no account, and your progress stays on your computer.
 
-No platform to sign up for: Respec is a folder. Open it with your own coding agent (Claude Code, Codex, Cursor…) and the agent becomes your tutor, evaluator, and career guide.
+- **Who it's for:** developers who want to move into an AI-era role without starting over.
+- **What you need:** a coding agent (Claude Code, Codex, or Cursor) and Node.js 20 or later. Respec is free; the lessons run on the agent you already use.
+- **How long:** a plan skips what you already know. The sample learner's plan is 15 modules and about 85 hours.
+- **In your language:** write to it in Turkish, German, Spanish… and it answers in kind.
 
-Respec speaks your language: start with `/respec start` and write in Turkish, German, Spanish… and it will answer in kind.
+![Respec dashboard for the sample learner: next step (the quiz of module m04), progress 27%, quiz average 85%, and the curriculum with four modules completed](docs/images/dashboard.png)
 
-## How it works
+*The dashboard for the sample learner in `examples/learner-demo`.*
 
-1. **Profile** – reads your CV or asks you a few questions, then runs a short placement assessment.
-2. **Role discovery** – recommends 2–3 roles that fit you, based on current job-market data (`data/market/roles.md`). Undecided? It gives you a 1–2 week trial module.
-3. **Curriculum** – asks how you want to learn (your goal, how deep to go, which project or domain the examples should come from), maps every skill of the role, and builds a curriculum that skips what you already know. It starts with a role map: what people in that role actually do, and where each module fits.
-4. **The loop** – every module goes: lesson (opening with a real situation from your chosen project or domain) → scenario-based quiz → re-teaching of gaps with fresh examples → hands-on assignment → evaluation. The goal is knowing *what to use, where, and when*.
-5. **Dashboard** – a local web app with your progress, weak spots, and level (Apprentice → Journeyman → Master). Click a module to read its lesson, review your quiz answers, browse your assignment code, and see how it was evaluated.
+## What a session looks like
+
+A first week, shortened. You type the commands in your coding agent; the agent writes your progress to the `learner/` folder.
+
+```
+you    /respec start
+agent  I read learner/cv/resume.pdf: 12 years of frontend, React and TypeScript.
+       A few questions first. How many hours a week can you spend on this?
+you    About 8.
+agent  … six placement questions, one at a time …
+agent  You know: consuming REST APIs, streaming UI state, TypeScript.
+       Partly: tokens and context, prompt design. Not yet: tool use, RAG, evals.
+
+you    /respec role
+agent  Three roles fit you, with the job-posting data behind each one …
+you    Applied AI Engineer.
+
+you    /respec plan
+agent  Your plan: a role map, then 14 modules, about 85 hours. At 8 hours a week
+       that's around 11 weeks. It skips what you already know.
+
+you    /respec next
+agent  m00 · Role map: what an Applied AI Engineer actually does …
+```
 
 ## Getting started
 
@@ -37,7 +59,27 @@ Then:
 /respec start
 ```
 
-Optionally drop your CV into `learner/cv/` first (PDF or Markdown).
+Optionally drop your CV into `learner/cv/` first (PDF or Markdown). Without one, the agent asks a few questions instead.
+
+## How it works
+
+1. **Profile** – reads your CV or asks you a few questions, then runs a short placement assessment.
+2. **Role discovery** – recommends 2–3 roles that fit you, based on current job-market data (`data/market/roles.md`). Undecided? It gives you a 1–2 week trial module.
+3. **Curriculum** – asks how you want to learn (your goal, how deep to go, which project or domain the examples should come from), maps every skill of the role, and builds a curriculum that skips what you already know. It starts with a role map: what people in that role actually do, and where each module fits.
+4. **The loop** – every module goes: lesson (opening with a real situation from your chosen project or domain) → scenario-based quiz → re-teaching of gaps with fresh examples → hands-on assignment → evaluation. The goal is knowing *what to use, where, and when*.
+5. **Dashboard** – a local web app with your progress, weak spots, and level (Apprentice → Journeyman → Master). Click a module to read its lesson, review your quiz answers, browse your assignment code, and see how it was evaluated.
+
+## Questions
+
+**Is it free?** Yes. You pay only for what you already use: your coding agent, and for assignments that call an LLM, your own API key or a free local model (Ollama). See [License](#license) for the terms.
+
+**Is it an app?** No. Respec is a folder of instructions and data that your coding agent follows, plus a small dashboard that runs on your computer. A web app with certification is planned.
+
+**Where does my data go?** Your CV, progress, and work stay in `learner/`, which is never committed. Three things leave your computer: your coding agent reads these files the way it reads any project, so they reach your agent's model provider under that agent's terms; assignments that call an LLM send their requests, through the local proxy, to the provider you set up in `learner/.env` (the proxy itself logs only token counts and timing); and Respec checks GitHub once a day for a new release (see [Versions and updates](#versions-and-updates)).
+
+**Do I need to know AI already?** No, but you should be able to program. The placement finds where you are, and the plan skips what you know.
+
+**Why "Respec"?** In games, a respec resets your character's skill points so you can build them again in a new way. Here you keep what you know and rebuild for a new role.
 
 ## Commands
 

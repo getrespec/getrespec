@@ -8,21 +8,43 @@
 
 [English](README.md) · **Türkçe**
 
-**Kariyerini AI çağına göre yeniden kur.**
+**Kendi kodlama agent'ının içinde çalışan ücretsiz bir kariyer kursu.**
 
-Rol yapma oyunlarında *respec*, karakterinin yetenek puanlarını sıfırlayıp başka bir oyun tarzına göre yeniden dağıtmak demek. Kelime, İngilizcedeki "respecialization", yani "yeniden uzmanlaşma" kelimesinin kısaltması. Respec de yazılım geliştiricilerin AI çağının yeni rollerine (AI Engineer, AI Product Engineer, Forward-Deployed Engineer…) geçmesine yardım ediyor: bildiklerini çöpe atmadan, uygulayarak öğrenerek.
+Respec, yazılımcıların AI Engineer, AI Product Engineer, Forward-Deployed Engineer gibi AI rollerine geçmesine yardım ediyor. Bu klasörü Claude Code, Codex ya da Cursor ile açtığında agent senin öğretmenin oluyor: CV'ni okuyor, gerçek iş ilanlarına bakarak sana uyan rolleri öneriyor ve seçtiğin rolü derslerle, quizlerle ve senin yazdığın kod üzerinden değerlendirdiği uygulamalı ödevlerle öğretiyor. Ne bir site var ne de hesap; ilerlemen kendi bilgisayarında kalıyor.
 
-Üye olacağın bir platform yok: Respec bir klasör. Kendi kodlama agent'ınla (Claude Code, Codex, Cursor…) açtığında agent senin öğretmenin, değerlendiricin ve kariyer rehberin oluyor.
+- **Kimin için:** sıfırdan başlamadan AI çağının bir rolüne geçmek isteyen yazılımcılar.
+- **Ne gerekiyor:** bir kodlama agent'ı (Claude Code, Codex ya da Cursor) ve Node.js 20 veya üstü. Respec ücretsiz; dersler zaten kullandığın agent üzerinden ilerliyor.
+- **Ne kadar sürer:** plan, bildiklerini atlar. Örnek öğrencinin planı 15 modül ve yaklaşık 85 saat.
+- **Senin dilinde:** Türkçe yazarsan Türkçe cevap verir; Almanca ya da İspanyolca yazarsan da öyle.
 
-Respec senin dilinde konuşur: `/respec start` ile başla ve Türkçe yaz, sana Türkçe cevap versin.
+![Örnek öğrencinin Respec dashboard'u: sıradaki adım (m04 modülünün quizi), %27 ilerleme, %85 quiz ortalaması ve dört modülü tamamlanmış müfredat](docs/images/dashboard.png)
 
-## Nasıl çalışır
+*`examples/learner-demo` klasöründeki örnek öğrencinin dashboard'u.*
 
-1. **Profil** – CV'ni okur ya da sana birkaç soru sorar, ardından kısa bir seviye tespiti yapar.
-2. **Rol önerisi** – güncel iş ilanı verilerine (`data/market/roles.md`) bakarak sana uyan 2–3 rol önerir. Karar veremediysen 1–2 haftalık bir deneme modülü verir.
-3. **Müfredat** – nasıl öğrenmek istediğini sorar (hedefin ne, ne kadar derine inmek istiyorsun, örnekler hangi projeden ya da alandan gelsin), rolün tüm becerilerini haritalar ve bildiklerini atlayan bir müfredat çıkarır. Müfredat bir rol haritasıyla başlar: o roldeki insanlar gerçekte ne yapıyor ve her modül bunun neresine oturuyor.
-4. **Öğrenme döngüsü** – her modül aynı sırayla ilerler: ders (seçtiğin proje ya da alandan gerçek bir durumla açılır) → senaryo tabanlı quiz → eksik kalan konuların farklı örneklerle yeniden anlatılması → uygulamalı ödev → değerlendirme. Amaç neyi, nerede ve ne zaman kullanacağını bilmek.
-5. **Dashboard** – ilerlemeni, zayıf noktalarını ve seviyeni (Çırak → Kalfa → Usta) gösteren, bilgisayarında çalışan bir web uygulaması. Bir modüle tıklayıp dersini okuyabilir, quiz cevaplarına bakabilir, ödev kodunu inceleyebilir ve nasıl değerlendirildiğini görebilirsin.
+## Bir oturum nasıl geçer
+
+Kısaltılmış bir ilk hafta. Komutları kodlama agent'ına yazarsın; agent ilerlemeni `learner/` klasörüne kaydeder.
+
+```
+sen    /respec start
+agent  learner/cv/ozgecmis.pdf dosyanı okudum: 12 yıllık frontend, React ve TypeScript.
+       Önce birkaç soru. Haftada kaç saat ayırabilirsin?
+sen    8 saat kadar.
+agent  … tek tek altı seviye tespit sorusu …
+agent  Bildiklerin: REST API kullanmak, streaming arayüz durumu, TypeScript.
+       Kısmen: token ve context, prompt tasarımı. Henüz değil: tool use, RAG, eval.
+
+sen    /respec role
+agent  Sana uyan üç rol var; her birinin arkasındaki iş ilanı verileriyle …
+sen    Applied AI Engineer.
+
+sen    /respec plan
+agent  Planın: önce bir rol haritası, sonra 14 modül, yaklaşık 85 saat. Haftada
+       8 saatle 11 hafta civarı. Bildiklerini atlıyor.
+
+sen    /respec next
+agent  m00 · Rol haritası: bir Applied AI Engineer gerçekte ne yapar …
+```
 
 ## Başlarken
 
@@ -37,7 +59,27 @@ Sonra:
 /respec start
 ```
 
-İstersen önce CV'ni `learner/cv/` klasörüne koy (PDF ya da Markdown).
+İstersen önce CV'ni `learner/cv/` klasörüne koy (PDF ya da Markdown). CV yoksa agent onun yerine birkaç soru sorar.
+
+## Nasıl çalışır
+
+1. **Profil** – CV'ni okur ya da sana birkaç soru sorar, ardından kısa bir seviye tespiti yapar.
+2. **Rol önerisi** – güncel iş ilanı verilerine (`data/market/roles.md`) bakarak sana uyan 2–3 rol önerir. Karar veremediysen 1–2 haftalık bir deneme modülü verir.
+3. **Müfredat** – nasıl öğrenmek istediğini sorar (hedefin ne, ne kadar derine inmek istiyorsun, örnekler hangi projeden ya da alandan gelsin), rolün tüm becerilerini haritalar ve bildiklerini atlayan bir müfredat çıkarır. Müfredat bir rol haritasıyla başlar: o roldeki insanlar gerçekte ne yapıyor ve her modül bunun neresine oturuyor.
+4. **Öğrenme döngüsü** – her modül aynı sırayla ilerler: ders (seçtiğin proje ya da alandan gerçek bir durumla açılır) → senaryo tabanlı quiz → eksik kalan konuların farklı örneklerle yeniden anlatılması → uygulamalı ödev → değerlendirme. Amaç neyi, nerede ve ne zaman kullanacağını bilmek.
+5. **Dashboard** – ilerlemeni, zayıf noktalarını ve seviyeni (Çırak → Kalfa → Usta) gösteren, bilgisayarında çalışan bir web uygulaması. Bir modüle tıklayıp dersini okuyabilir, quiz cevaplarına bakabilir, ödev kodunu inceleyebilir ve nasıl değerlendirildiğini görebilirsin.
+
+## Sorular
+
+**Ücretli mi?** Hayır. Yalnızca zaten kullandığın şeyler için ödersin: kodlama agent'ın ve LLM çağıran ödevler için kendi API anahtarın ya da ücretsiz bir yerel model (Ollama). Kullanım koşulları için [Lisans](#lisans) bölümüne bak.
+
+**Bir uygulama mı?** Hayır. Respec, kodlama agent'ının takip ettiği talimatlardan ve verilerden oluşan bir klasör; yanında da bilgisayarında çalışan küçük bir dashboard var. Sertifikalı bir web uygulaması da planlanıyor.
+
+**Verilerim nereye gidiyor?** CV'n, ilerlemen ve çalışmaların `learner/` klasöründe kalır; bu klasör hiçbir zaman git'e eklenmez. Bilgisayarından üç şey çıkar: kodlama agent'ın bu dosyaları herhangi bir projedeki dosyaları okuduğu gibi okur, yani dosyalar o agent'ın koşullarıyla agent'ın model sağlayıcısına gider; LLM çağıran ödevler isteklerini yerel proxy üzerinden `learner/.env` dosyasında ayarladığın sağlayıcıya gönderir (proxy'nin kendisi yalnızca token sayılarını ve süreyi kaydeder); Respec de günde bir kez GitHub'a yeni sürüm olup olmadığını sorar (bkz. [Sürümler ve güncellemeler](#sürümler-ve-güncellemeler)).
+
+**AI biliyor olmam gerekiyor mu?** Hayır, ama kod yazabiliyor olmalısın. Seviye tespiti nerede olduğunu bulur, plan da bildiklerini atlar.
+
+**Neden "Respec"?** Rol yapma oyunlarında *respec*, karakterinin yetenek puanlarını sıfırlayıp onları yeni bir tarza göre yeniden dağıtmak demek. Burada da bildiklerini kaybetmeden yeni bir role göre yeniden kuruyorsun.
 
 ## Komutlar
 
