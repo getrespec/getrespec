@@ -75,7 +75,7 @@ Optionally drop your CV into `learner/cv/` first (PDF or Markdown). Without one,
 
 **Is it an app?** No. Respec is a folder of instructions and data that your coding agent follows, plus a small dashboard that runs on your computer. A web app with certification is planned.
 
-**Where does my data go?** Your CV, progress, and work stay in `learner/`, which is never committed. Respec's own scripts send nothing except a daily check for a new release (see [Versions and updates](#versions-and-updates)). Your coding agent reads these files the way it reads any project, so they reach your agent's model provider under that agent's terms.
+**Where does my data go?** Your CV, progress, and work stay in `learner/`, which is never committed. Three things leave your computer: your coding agent reads these files the way it reads any project, so they reach your agent's model provider under that agent's terms; assignments that call an LLM send their requests, through the local proxy, to the provider you set up in `learner/.env` (the proxy itself logs only token counts and timing); and Respec checks GitHub once a day for a new release (see [Versions and updates](#versions-and-updates)).
 
 **Do I need to know AI already?** No, but you should be able to program. The placement finds where you are, and the plan skips what you know.
 

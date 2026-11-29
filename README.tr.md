@@ -75,7 +75,7 @@ Sonra:
 
 **Bir uygulama mı?** Hayır. Respec, kodlama agent'ının takip ettiği talimatlardan ve verilerden oluşan bir klasör; yanında da bilgisayarında çalışan küçük bir dashboard var. Sertifikalı bir web uygulaması da planlanıyor.
 
-**Verilerim nereye gidiyor?** CV'n, ilerlemen ve çalışmaların `learner/` klasöründe kalır; bu klasör hiçbir zaman git'e eklenmez. Respec'in kendi script'leri, günde bir yapılan yeni sürüm kontrolü dışında hiçbir şey göndermez (bkz. [Sürümler ve güncellemeler](#sürümler-ve-güncellemeler)). Kodlama agent'ın bu dosyaları herhangi bir projedeki dosyaları okuduğu gibi okur; yani dosyalar, o agent'ın koşullarıyla agent'ın model sağlayıcısına gider.
+**Verilerim nereye gidiyor?** CV'n, ilerlemen ve çalışmaların `learner/` klasöründe kalır; bu klasör hiçbir zaman git'e eklenmez. Bilgisayarından üç şey çıkar: kodlama agent'ın bu dosyaları herhangi bir projedeki dosyaları okuduğu gibi okur, yani dosyalar o agent'ın koşullarıyla agent'ın model sağlayıcısına gider; LLM çağıran ödevler isteklerini yerel proxy üzerinden `learner/.env` dosyasında ayarladığın sağlayıcıya gönderir (proxy'nin kendisi yalnızca token sayılarını ve süreyi kaydeder); Respec de günde bir kez GitHub'a yeni sürüm olup olmadığını sorar (bkz. [Sürümler ve güncellemeler](#sürümler-ve-güncellemeler)).
 
 **AI biliyor olmam gerekiyor mu?** Hayır, ama kod yazabiliyor olmalısın. Seviye tespiti nerede olduğunu bulur, plan da bildiklerini atlar.
 
