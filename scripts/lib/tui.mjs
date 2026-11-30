@@ -104,7 +104,18 @@ export function stringsFor(lang, file) {
   try {
     tag = Intl.getCanonicalLocales(lang)[0];
   } catch {}
-  return applyOverrides(base, file, tag);
+  return applyOverrides(base, clean(file), tag);
+}
+
+// Terminal control characters (C0, DEL, C1: ESC starts cursor moves, OSC clipboard writes…) from
+// state.json or ui-strings.json would be run by the terminal. Strip them before adding our own styles.
+const CONTROL = /[\x00-\x1f\x7f-\x9f]/g;
+/** A copy of parsed JSON with control characters removed from every string. */
+export function clean(v) {
+  if (typeof v === "string") return v.replace(CONTROL, "");
+  if (Array.isArray(v)) return v.map(clean);
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, clean(x)]));
+  return v;
 }
 
 /** The web dashboard's numbers (dashboard/src/lib.ts → progress). */
@@ -194,12 +205,14 @@ const bar = (value, max, size) => {
 const STATUS_ICON = { completed: "✓", assisted: "✓", active: "▶", locked: "·" };
 
 /**
- * The whole screen as lines of text.
+ * The whole screen as lines of text. `lines.head` is how many lines (up to the next step's command)
+ * must stay on screen; `lines.foot` how many at the end (the key hints in live mode).
  * @param {object} state parsed learner/state.json
  * @param {{ width?: number, color?: boolean, strings?: object, live?: boolean }} opts
- * @returns {string[]}
+ * @returns {string[] & { head: number, foot: number }}
  */
 export function render(state, { width = 80, color = false, strings = en, live = false } = {}) {
+  state = clean(state);
   const t = strings;
   const c = styler(color);
   const w = Math.max(40, width);
@@ -232,14 +245,15 @@ export function render(state, { width = 80, color = false, strings = en, live = 
   }
   if (na.text) add(na.text);
   add(`${t.inYourAgent} ${c.accent(na.cmd)}`);
+  const head = lines.length;
 
   if (p.total) {
     add();
     const label = (s) => s.padEnd(Math.max(t.progress.length, t.time.length) + 2);
     const size = Math.min(24, Math.max(10, w - 50));
-    const head = `${label(t.progress)}${c.accent(bar(p.done.length, p.total, size))}  ${c.bold(t.pct(p.pct))}  `;
+    const start = `${label(t.progress)}${c.accent(bar(p.done.length, p.total, size))}  ${c.bold(t.pct(p.pct))}  `;
     const detail = t.modulesDone(p.done.length, p.total) + (p.helped.length ? t.modulesHelped(p.helped.length) : "");
-    add(head + c.dim(visibleLength(head + detail) <= w ? detail : `${p.done.length}/${p.total}`));
+    add(start + c.dim(visibleLength(start + detail) <= w ? detail : `${p.done.length}/${p.total}`));
     add(`${label(t.time)}${c.accent(bar(p.hoursDone, p.hoursTotal, size))}  ${c.bold(`${p.hoursDone} / ${p.hoursTotal} ${t.hoursUnit}`)}`);
     add(`${t.quizAvg}: ${c.bold(p.quizAvg == null ? "–" : t.pct(p.quizAvg))}    ${t.asgAvg}: ${c.bold(p.assignAvg == null ? "–" : String(p.assignAvg))}`);
   }
@@ -280,7 +294,23 @@ export function render(state, { width = 80, color = false, strings = en, live = 
   }
   if (live) {
     rule();
-    add(c.dim(`${t.quit} · ${t.live}`));
+    add(c.dim(`${t.quit} · ↑↓ · ${t.live}`));
   }
-  return lines;
+  return Object.assign(lines, { head, foot: live ? 2 : 0 });
+}
+
+/**
+ * The lines that fit in `rows`: the head and foot stay, the middle scrolls by `offset`.
+ * @returns {{ lines: string[], offset: number, maxOffset: number }} offset clamped to what can scroll
+ */
+export function viewport(lines, rows, offset = 0) {
+  const { head = 0, foot = 0 } = lines;
+  if (lines.length <= rows) return { lines: [...lines], offset: 0, maxOffset: 0 };
+  // A terminal too short for head and foot shows the top.
+  if (rows < head + foot + 1) return { lines: lines.slice(0, Math.max(rows, 0)), offset: 0, maxOffset: 0 };
+  const body = lines.slice(head, lines.length - foot);
+  const room = rows - head - foot;
+  const maxOffset = body.length - room;
+  const o = Math.min(Math.max(offset, 0), maxOffset);
+  return { lines: [...lines.slice(0, head), ...body.slice(o, o + room), ...lines.slice(lines.length - foot)], offset: o, maxOffset };
 }

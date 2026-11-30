@@ -11,7 +11,7 @@
 import { readFileSync, existsSync, watch } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { render, stringsFor } from "./lib/tui.mjs";
+import { render, stringsFor, viewport } from "./lib/tui.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -44,8 +44,14 @@ if (!live) {
   process.exit(0);
 }
 
-// Alternate screen, so quitting gives the terminal back as it was.
-const draw = () => out.write("\x1b[H\x1b[2J" + screen().join("\n"));
+// Alternate screen, so quitting gives the terminal back as it was. A screen taller than the
+// terminal keeps the next step at the top and scrolls the rest with the arrow keys.
+let offset = 0, maxOffset = 0;
+const draw = () => {
+  const v = viewport(screen(), out.rows || 24, offset);
+  ({ offset, maxOffset } = v);
+  out.write("\x1b[H\x1b[2J" + v.lines.join("\n"));
+};
 const restore = () => out.write("\x1b[?25h\x1b[?1049l");
 out.write("\x1b[?1049h\x1b[?25l");
 process.on("exit", restore);
@@ -58,19 +64,30 @@ const redraw = () => {
   clearTimeout(timer);
   timer = setTimeout(draw, 150);
 };
-try {
-  // Watch the folder, not the file: the agent may replace state.json instead of editing it.
-  watch(existsSync(learnerDir) ? learnerDir : root, (_e, file) => {
-    if (!file || /^(state|ui-strings)\.json$/.test(String(file)) || String(file) === "learner") redraw();
-  });
-} catch {
-  setInterval(draw, 2000);
+// Watch the folder, not the file: the agent may replace state.json instead of editing it.
+// Before /respec start there's no learner/ yet; check for it every second until there is.
+function follow() {
+  if (!existsSync(learnerDir)) return void setTimeout(follow, 1000);
+  redraw();
+  try {
+    watch(learnerDir, (_e, file) => {
+      if (!file || /^(state|ui-strings)\.json$/.test(String(file))) redraw();
+    });
+  } catch {
+    setInterval(draw, 2000);
+  }
 }
+follow();
 
 process.stdin.setRawMode(true);
 process.stdin.resume();
 process.stdin.on("data", (key) => {
   const k = key.toString();
-  if (k === "q" || k === "\x03" || k === "\x1b") process.exit(0);
+  if (k === "q" || k === "\x03") process.exit(0);
   if (k === "r") draw();
+  const step = { "\x1b[A": -1, k: -1, "\x1b[B": 1, j: 1, "\x1b[5~": -10, "\x1b[6~": 10 }[k];
+  if (step && maxOffset) {
+    offset = Math.min(Math.max(offset + step, 0), maxOffset);
+    draw();
+  }
 });

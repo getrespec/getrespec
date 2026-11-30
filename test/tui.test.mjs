@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { progress, render, stringsFor, visibleLength } from "../scripts/lib/tui.mjs";
+import { progress, render, stringsFor, viewport, visibleLength } from "../scripts/lib/tui.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const demo = () => JSON.parse(readFileSync(join(root, "examples/learner-demo/state.json"), "utf8"));
@@ -61,6 +61,36 @@ test("Turkish is built in; other languages come from learner/ui-strings.json", (
   assert.match(out, /Noch 2 Module/);
   assert.match(out, /Due for review/, "keys the file lacks stay English");
   assert.match(screen(demo(), { strings: stringsFor("de", { language: "fr", strings: { next: "Étape" } }) }), /Next step/, "a file for another language is ignored");
+});
+
+test("control characters in state.json or ui-strings.json never reach the terminal", () => {
+  const s = demo();
+  s.curriculum.modules.find((m) => m.id === "m04").title = "Evil\x1b]52;c;aGk=\x07\x1b[2J title\x9b";
+  s.history.push({ date: "2026-11-30", event: "\x1b[1A moved up" });
+  s.weak_points[0].concept = "bell\x07";
+  const strings = stringsFor("de", { language: "de", strings: { next: "Next\x1b[31m red" } });
+  for (const color of [false, true]) {
+    const out = screen(s, { color, strings });
+    // Only our own color codes (ESC [ digits m) may remain.
+    assert.ok(!/[\x00-\x09\x0b-\x1a\x1c-\x1f\x7f-\x9f]/.test(out), "a control character other than ESC");
+    assert.ok(!/\x1b(?!\[[0-9;]*m)/.test(out), "an escape sequence that isn't a color");
+    assert.match(out, /Evil\]52;c;aGk=\[2J title/);
+  }
+});
+
+test("a screen taller than the terminal keeps the next step and the key hints, and scrolls the middle", () => {
+  const lines = render(demo(), { width: 80, live: true });
+  assert.equal(lines[lines.head - 1], "In your agent, type /respec next");
+  const v = viewport(lines, 20, 0);
+  assert.equal(v.lines.length, 20);
+  assert.deepEqual(v.lines.slice(0, lines.head), lines.slice(0, lines.head));
+  assert.deepEqual(v.lines.slice(-2), lines.slice(-2));
+  assert.equal(v.maxOffset, lines.length - 20);
+  const end = viewport(lines, 20, 999);
+  assert.equal(end.offset, end.maxOffset, "the offset is clamped");
+  assert.equal(end.lines[end.lines.length - 3], lines[lines.length - 3], "the last body line is reachable");
+  assert.deepEqual(viewport(lines, 200).lines, [...lines], "a tall terminal shows everything");
+  assert.equal(viewport(lines, 5).lines.length, 5, "a tiny terminal shows the top");
 });
 
 test("the command prints once without a terminal, and explains a missing state", () => {
