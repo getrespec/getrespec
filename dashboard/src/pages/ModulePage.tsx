@@ -3,7 +3,7 @@ import { useT } from "../i18n";
 import { useApi, fileUrl } from "../api";
 import { langForFile, splitLesson, useDateFormat, visualSlot } from "../lib";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Cmd, CodeView, Empty, Markdown, Meter, StatusMark, Stepper, type Linker } from "../components/ui";
+import { Cmd, CodeView, Empty, Markdown, Meter, StatusMark, Stepper, slug, type Linker } from "../components/ui";
 import { ModuleUsage } from "./Usage";
 
 export type ModuleRoute = { id: string; tab?: string; file?: string; line?: number };
@@ -199,7 +199,9 @@ function LessonTab({ module, hasLesson, hasVisual, hasReview, linker }: { module
   const lesson = useText(hasLesson ? `modules/${module.id}/lesson.md` : null);
   const review = useText(hasReview ? `modules/${module.id}/review.md` : null);
   const sections = useMemo(() => (lesson ? splitLesson(lesson) : []), [lesson]);
-  const active = useActiveSection(sections.map((s) => s.id));
+  const subs = useMemo(() => new Map(sections.map((s) => [s.id, subheads(s.id, s.body)])), [sections]);
+  const active = useActiveSection(sections.flatMap((s) => [s.id, ...subs.get(s.id)!.map((h) => h.id)]));
+  const activeSec = sections.find((s) => s.id === active || subs.get(s.id)!.some((h) => h.id === active))?.id;
   if (!hasLesson)
     return (
       <div className="card">
@@ -220,13 +222,27 @@ function LessonTab({ module, hasLesson, hasVisual, hasReview, linker }: { module
   };
   const tocList = (
     <ol>
-      {toc.map((s) => (
-        <li key={s.id}>
-          <a href={`#${s.id}`} onClick={go(s.id)} aria-current={active === s.id ? "true" : undefined}>
-            {s.title}
-          </a>
-        </li>
-      ))}
+      {toc.map((s) => {
+        const children = activeSec === s.id ? subs.get(s.id)! : [];
+        return (
+          <li key={s.id}>
+            <a href={`#${s.id}`} onClick={go(s.id)} aria-current={active === s.id ? "true" : undefined} className={activeSec === s.id && active !== s.id ? "in" : undefined}>
+              {s.title}
+            </a>
+            {children.length > 0 && (
+              <ol>
+                {children.map((h) => (
+                  <li key={h.id}>
+                    <a href={`#${h.id}`} onClick={go(h.id)} aria-current={active === h.id ? "true" : undefined}>
+                      {h.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </li>
+        );
+      })}
       {review && (
         <li>
           <a href="#review-h" onClick={go("review-sec")}>
@@ -245,12 +261,12 @@ function LessonTab({ module, hasLesson, hasVisual, hasReview, linker }: { module
             <nav aria-label={t.inThisLesson}>{tocList}</nav>
           </details>
         )}
-        <article className="card lesson">
+        <article className="lesson">
           {sections.map((sec, i) => (
             <div key={sec.id} className="ls-wrap">
               {i === slot && <Visual module={module} />}
               <section id={sec.id} tabIndex={-1} className={`ls${sec.kind ? ` ls-${sec.kind}` : ""}`}>
-                <Markdown linker={linker} terms={sec.kind === "terms"}>
+                <Markdown linker={linker} terms={sec.kind === "terms"} labels={sec.kind === "concept"} h3Prefix={sec.id}>
                   {sec.body}
                 </Markdown>
               </section>
@@ -277,7 +293,19 @@ function LessonTab({ module, hasLesson, hasVisual, hasReview, linker }: { module
   );
 }
 
-// Which section is at the top of the viewport, for the table of contents.
+// The ### headings of a lesson section, with the ids Markdown gives them (h3Prefix), skipping code fences.
+function subheads(secId: string, body: string) {
+  const out: { id: string; title: string }[] = [];
+  let fence = false;
+  for (const line of body.split("\n")) {
+    if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+    const m = !fence && /^###\s+(.+?)\s*#*\s*$/.exec(line);
+    if (m) out.push({ id: `${secId}--${slug(m[1])}`, title: m[1].replace(/[`*]/g, "") });
+  }
+  return out;
+}
+
+// Which section or subsection is at the top of the viewport, for the table of contents.
 function useActiveSection(ids: string[]) {
   const [active, setActive] = useState<string | null>(null);
   const key = ids.join("|");
@@ -397,7 +425,7 @@ function AssignmentTab({ module, has, remedials, linker }: { module: Module; has
     );
   return (
     <>
-      <article className="card">{text ? <Markdown linker={linker}>{text}</Markdown> : <p className="muted">{t.loading}</p>}</article>
+      <article className="reading">{text ? <Markdown linker={linker}>{text}</Markdown> : <p className="muted">{t.loading}</p>}</article>
       {remedials.map((f) => (
         <Remedial key={f} path={`modules/${module.id}/${f}`} n={f.match(/\d+/)![0]} linker={linker} />
       ))}
