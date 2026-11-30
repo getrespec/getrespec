@@ -122,6 +122,8 @@ A read-only app that follows your progress live. The overview shows your level, 
 
 The app is prebuilt in `dashboard/dist`. To work on it: `cd dashboard && npm install && npm run dev`.
 
+**In the terminal:** `node scripts/tui.mjs` shows the same overview (next step, progress, curriculum, reviews) as text and redraws whenever your agent updates your progress. Keep it in a second terminal or a split pane next to your agent; press `q` to quit. `--once` prints it once and exits.
+
 ## LLM usage logging
 
 Assignments that call an LLM run through a small local proxy, so you (and the evaluator) can see what each request really cost in tokens and time:

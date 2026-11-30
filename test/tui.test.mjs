@@ -1,0 +1,72 @@
+// scripts/tui.mjs: the terminal dashboard. Run: node --test test/*.test.mjs
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import { progress, render, stringsFor, visibleLength } from "../scripts/lib/tui.mjs";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const demo = () => JSON.parse(readFileSync(join(root, "examples/learner-demo/state.json"), "utf8"));
+const screen = (s, opts) => render(s, opts).join("\n");
+
+test("the numbers match the web dashboard's for the sample learner", () => {
+  const p = progress(demo());
+  assert.deepEqual([p.pct, p.hoursDone, p.hoursTotal, p.quizAvg, p.assignAvg, p.levelIdx], [27, 13, 85, 85, 80, 0]);
+});
+
+test("the sample learner's screen shows the next step, progress, and the started phase", () => {
+  const out = screen(demo(), { width: 80 });
+  for (const s of ["m04 · Structured output and schema validation", "◉ Quiz", "/respec next", "27%", "4 of 15 modules completed", "13 / 85 h", "Passed after review · Assignment 74", "Due for review"]) {
+    assert.ok(out.includes(s), s);
+  }
+  // Locked phases stay one line, like the closed sections on the web page.
+  assert.ok(!out.includes("m05"));
+});
+
+test("no line is wider than the terminal, with or without color", () => {
+  for (const width of [40, 60, 100]) {
+    for (const color of [false, true]) {
+      const lines = render(demo(), { width, color, live: true, strings: stringsFor("tr") });
+      for (const l of lines) assert.ok(visibleLength(l) <= width, `${width}${color ? " color" : ""}: ${l}`);
+    }
+  }
+  assert.ok(!screen(demo(), { color: false }).includes("\x1b"));
+  assert.ok(screen(demo(), { color: true }).includes("\x1b["));
+});
+
+test("the next step follows the learner's place in the flow", () => {
+  const s = demo();
+  s.target_role = null;
+  assert.match(screen(s), /\/respec role/);
+  const plan = demo();
+  plan.curriculum.modules = [];
+  assert.match(screen(plan), /No curriculum for Applied AI Engineer yet[\s\S]*\/respec plan/);
+  const submit = demo();
+  submit.curriculum.modules.find((m) => m.id === "m04").stage = "assignment";
+  assert.match(screen(submit), /\/respec submit/);
+  const done = demo();
+  for (const m of done.curriculum.modules) Object.assign(m, { status: "completed", stage: "done" });
+  assert.match(screen(done), /Curriculum complete[\s\S]*\/respec update-trends/);
+  assert.match(screen(done), /Master/);
+});
+
+test("Turkish is built in; other languages come from learner/ui-strings.json", () => {
+  assert.match(screen(demo(), { strings: stringsFor("tr") }), /Sıradaki adım[\s\S]*%27/);
+  const de = stringsFor("de", { language: "de", strings: { next: "Nächster Schritt", toLevel1: { one: "Noch {0} Modul", other: "Noch {0} Module" } } });
+  const out = screen(demo(), { strings: de });
+  assert.match(out, /Nächster Schritt/);
+  assert.match(out, /Noch 2 Module/);
+  assert.match(out, /Due for review/, "keys the file lacks stay English");
+  assert.match(screen(demo(), { strings: stringsFor("de", { language: "fr", strings: { next: "Étape" } }) }), /Next step/, "a file for another language is ignored");
+});
+
+test("the command prints once without a terminal, and explains a missing state", () => {
+  const run = (...a) => execFileSync("node", [join(root, "scripts/tui.mjs"), ...a], { encoding: "utf8", env: { ...process.env, NO_COLOR: "1" } });
+  const out = run("--learner", "examples/learner-demo");
+  assert.match(out, /^Respec {2}Senior Frontend Developer → Applied AI Engineer/);
+  assert.ok(!out.includes("\x1b"));
+  assert.match(run("--learner", mkdtempSync(join(tmpdir(), "respec-"))), /\/respec start/);
+});
