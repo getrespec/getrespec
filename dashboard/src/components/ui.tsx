@@ -21,14 +21,62 @@ export const slug = (s: string) =>
 const textOf = (n: React.ReactNode): string =>
   typeof n === "string" || typeof n === "number" ? String(n) : Array.isArray(n) ? n.map(textOf).join("") : isValidElement(n) ? textOf((n.props as { children?: React.ReactNode }).children) : "";
 
+type HastNode = { type: string; tagName?: string; children?: HastNode[]; properties?: Record<string, unknown> };
+
+// Marks top-level paragraphs that open with bold text ("**What it is.** …"). Bold text later in a
+// paragraph ("…, **not** this") doesn't count, which a CSS :first-child check can't tell apart.
+const markLabels = () => (tree: HastNode) => {
+  for (const n of tree.children ?? []) {
+    const first = n.children?.[0];
+    if (n.tagName === "p" && first?.type === "element" && first.tagName === "strong") n.properties = { ...n.properties, dataLabel: true };
+  }
+};
+
 // Markdown written by the agent. Raw HTML is not rendered (react-markdown default), so
 // generated content can't inject markup. External links open in a new tab.
-export function Markdown({ children, linker, terms = false, headingIds = false }: { children: string; linker?: Linker; terms?: boolean; headingIds?: boolean }) {
+// labels: a paragraph that opens with bold text is split into a label and its text (concept parts).
+// h3Prefix: gives h3 headings ids under that prefix, for the lesson's contents rail.
+export function Markdown({
+  children,
+  linker,
+  terms = false,
+  headingIds = false,
+  labels = false,
+  h3Prefix,
+}: {
+  children: string;
+  linker?: Linker;
+  terms?: boolean;
+  headingIds?: boolean;
+  labels?: boolean;
+  h3Prefix?: string;
+}) {
   return (
     <div className="prose">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
+        rehypePlugins={labels ? [markLabels] : []}
         components={{
+          p: ({ node, children }) => {
+            if (!labels || !(node as HastNode | undefined)?.properties?.dataLabel) return <p>{children}</p>;
+            const [first, ...rest] = Children.toArray(children);
+            if (typeof rest[0] === "string") rest[0] = (rest[0] as string).replace(/^\s+/, "");
+            const label = isValidElement(first) ? (first.props as { children?: React.ReactNode }).children : first;
+            return (
+              <>
+                <span className="part-label">{label}</span>
+                {rest.some((r) => r !== "") && <p>{rest}</p>}
+              </>
+            );
+          },
+          h3: ({ children }) =>
+            h3Prefix ? (
+              <h3 id={`${h3Prefix}--${slug(textOf(children))}`} tabIndex={-1}>
+                {children}
+              </h3>
+            ) : (
+              <h3>{children}</h3>
+            ),
           code: ({ className, children }) => {
             const lang = /language-(\w+)/.exec(className ?? "")?.[1];
             const text = String(children ?? "");
