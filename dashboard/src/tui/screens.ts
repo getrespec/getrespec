@@ -3,7 +3,7 @@ import type { EvaluationFile, Module, QuizFile, State } from "../types";
 import type { Strings } from "../i18n";
 import { nextAction, nextLevelHint, progress, stagesFor } from "../lib";
 import { C, bar, blank, code, line, markdown, wrap, type Line, type Seg } from "./lines";
-import { moduleFile, moduleFiles, moduleJson } from "./data";
+import { label, moduleFile, moduleFiles, moduleJson } from "./data";
 
 export const FILTERS = ["all", "active", "done", "locked"] as const;
 export type Filter = (typeof FILTERS)[number];
@@ -261,8 +261,13 @@ export function moduleBody(t: Strings, learnerDir: string, v: ModuleView, tab: S
     return out;
   }
 
-  // files: the list; `fileLines` shows one
-  return v.files.length ? v.files.map((f) => ({ key: f, left: [{ text: f.includes("/") ? f.slice(0, f.lastIndexOf("/") + 1) : "", dim: true }, { text: f.slice(f.lastIndexOf("/") + 1) }] })) : empty(t.noFiles);
+  // files: the list; `fileLines` shows one. The raw name stays the key; only the label is cleaned.
+  return v.files.length
+    ? v.files.map((f) => {
+        const slash = f.lastIndexOf("/") + 1;
+        return { key: f, left: [{ text: label(f.slice(0, slash)), dim: true }, { text: label(f.slice(slash)) }] };
+      })
+    : empty(t.noFiles);
 }
 
 export function fileLines(t: Strings, learnerDir: string, id: string, rel: string): Line[] {

@@ -2,7 +2,7 @@
 // Run: node --test test/*.test.mjs. After changing dashboard/src, rebuild first: cd dashboard && npm run build
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, truncateSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -159,5 +159,42 @@ test("control characters in learner files never reach the terminal", { skip }, a
       assert.ok(!/[\x00-\x09\x0b-\x1a\x1c-\x1f\x7f-\x9f]/.test(out), "a control character other than ESC");
       assert.ok(!/\x1b(?!\[[0-9;]*m)/.test(out.replace(/\x1b\[\?[0-9;]*[hl]/g, "").replace(/\x1b\[[0-9]*[ABCDGJKH]/g, "")), "an escape sequence that isn't ours");
     }
+  });
+});
+
+test("file names with control characters show as one clean row; the file still opens", { skip }, async () => {
+  const dir = learner();
+  const name = "evil\nname\x1b[2J\x1b[31m.md";
+  writeFileSync(join(dir, "modules/m04", name), "hello from the file\n");
+  await withSession(dir, 80, 30, async (s) => {
+    await s.press(KEY.enter, KEY.right); // m04 opens on the lesson; files is next
+    let f = s.frame();
+    assert.match(plain(f), /^› evil name\[2J\[31m\.md$/m, "one row, controls removed");
+    await s.press(KEY.enter);
+    f = s.frame();
+    assert.match(plain(f), /^evil name\[2J\[31m\.md$/m);
+    assert.match(plain(f), /1 │ hello from the file/, "the raw name still opens the file");
+    assert.ok(!f.replace(/\x1b\[[0-9;]*m/g, "").includes("\x1b"), "no escape sequence from the name");
+  });
+});
+
+test("a huge file reads only its first 512 KB", { skip }, async () => {
+  const dir = learner();
+  const big = join(dir, "modules/m04/work-big.txt");
+  writeFileSync(big, "first line\n");
+  truncateSync(big, 3 * 1024 ** 3); // 3 GB, sparse: reading it whole would fail or exhaust memory
+  await withSession(dir, 80, 30, async (s) => {
+    await s.press(KEY.enter, KEY.right, KEY.down, KEY.down, KEY.enter); // examples/extract.ts, lesson.md, work-big.txt
+    const f = plain(s.frame());
+    assert.match(f, /^work-big\.txt$/m);
+    assert.match(f, /Binary file; not shown\./, "the zeros after the first line read as binary, from the first 512 KB only");
+  });
+  const text = join(dir, "modules/m04/long.md");
+  writeFileSync(text, "x".repeat(600 * 1024));
+  await withSession(dir, 80, 30, async (s) => {
+    await s.press(KEY.enter, KEY.right, KEY.down, KEY.down, KEY.enter); // examples/extract.ts, lesson.md, long.md, …
+    const f = plain(s.frame());
+    assert.match(f, /^long\.md$/m);
+    assert.match(f, /Only the first 512 KB are shown\./);
   });
 });

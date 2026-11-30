@@ -1,6 +1,6 @@
 // Reads learner/ straight from disk for the terminal dashboard (the web app goes through scripts/serve.mjs).
 // Read-only: the agent is the only writer of learner/.
-import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from "node:fs";
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, realpathSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import type { State } from "../types";
 
@@ -11,6 +11,8 @@ const MAX_FILES = 500;
 // the terminal: an ESC in a title could move the cursor or write the clipboard. Strip them on read.
 const CONTROL = /[\x00-\x08\x0b-\x1f\x7f-\x9f]/g;
 export const cleanText = (s: string) => s.replace(/\r\n?/g, "\n").replace(/\t/g, "  ").replace(CONTROL, "");
+/** A name from the file system (a file path) as display text: no controls, one line. Keep the raw name for file access. */
+export const label = (name: string) => cleanText(name).replace(/\n/g, " ");
 export function clean<T>(v: T): T {
   if (typeof v === "string") return cleanText(v).replace(/\n/g, " ") as T;
   if (Array.isArray(v)) return v.map(clean) as T;
@@ -85,10 +87,18 @@ export function moduleFile(learnerDir: string, id: string, rel: string): FileTex
     const base = realpathSync(join(learnerDir, "modules", id));
     const abs = realpathSync(join(base, rel));
     if (!isInside(base, abs) || !statSync(abs).isFile()) return none;
-    const buf = readFileSync(abs);
-    const head = buf.subarray(0, 8000);
-    if (head.includes(0)) return { text: null, binary: true, truncated: false, path: abs };
-    return { text: cleanText(buf.subarray(0, MAX_TEXT).toString("utf8")), binary: false, truncated: buf.length > MAX_TEXT, path: abs };
+    // Read at most MAX_TEXT + 1 bytes: a large file under work/ must not fill memory or block the screen.
+    const buf = Buffer.alloc(MAX_TEXT + 1);
+    const fd = openSync(abs, "r");
+    let n = 0;
+    try {
+      for (let r; n < buf.length && (r = readSync(fd, buf, n, buf.length - n, n)) > 0; ) n += r;
+    } finally {
+      closeSync(fd);
+    }
+    const data = buf.subarray(0, n);
+    if (data.subarray(0, 8000).includes(0)) return { text: null, binary: true, truncated: false, path: abs };
+    return { text: cleanText(data.subarray(0, MAX_TEXT).toString("utf8")), binary: false, truncated: n > MAX_TEXT, path: abs };
   } catch {
     return none;
   }

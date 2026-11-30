@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { Box, Text, useApp, useInput, useWindowSize } from "ink";
 import { stringsFor, type Strings } from "../i18n";
 import { nextAction, progress } from "../lib";
-import { loadLearner } from "./data";
+import { label, loadLearner } from "./data";
 import { C, type Line, type Seg } from "./lines";
 import { FILTERS, activity, curriculum, fileLines, header, moduleBody, moduleView, overview, reviews, tabFile, type Filter, type SubTab } from "./screens";
 import { copyText, openInBrowser, openPath } from "./system";
@@ -177,7 +177,7 @@ export function App({ learnerDir, port, live = true, columns: fixedCols, rows: f
       });
       tabBar = { names: view.tabs.map((k) => t.tabs[k]), current: view.tabs.indexOf(subTab) };
       if (subTab === "files" && nav.file) {
-        body = [{ left: [{ text: nav.file, bold: true }] }, { left: [] }, ...fileLines(t, learnerDir, m.id, nav.file)];
+        body = [{ left: [{ text: label(nav.file), bold: true }] }, { left: [] }, ...fileLines(t, learnerDir, m.id, nav.file)];
         textKey = `file:${m.id}:${nav.file}`;
       } else {
         body = moduleBody(t, learnerDir, view, subTab, width, lang);
@@ -293,7 +293,7 @@ export function App({ learnerDir, port, live = true, columns: fixedCols, rows: f
       }
       if (input === "e") {
         const rel = subTab === "files" ? (nav.file ?? body[selectedLine]?.key) : tabFile(view, subTab);
-        if (rel) flash(openPath(join(learnerDir, "modules", id, rel)).then((ok) => (ok ? t.tui.opened(`modules/${id}/${rel}`) : t.tui.openFailed)));
+        if (rel) flash(openPath(join(learnerDir, "modules", id, rel)).then((ok) => (ok ? t.tui.opened(label(`modules/${id}/${rel}`)) : t.tui.openFailed)));
       }
     },
     { isActive: live },
