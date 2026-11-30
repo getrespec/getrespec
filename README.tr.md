@@ -122,6 +122,8 @@ node scripts/serve.mjs --open      # http://127.0.0.1:4747
 
 Uygulama `dashboard/dist` içinde derlenmiş olarak gelir. Üzerinde çalışmak istersen: `cd dashboard && npm install && npm run dev`.
 
+**Terminalde:** `node scripts/tui.mjs` aynı genel bakışı (sıradaki adım, ilerleme, müfredat, tekrar bekleyenler) metin olarak gösterir ve agent'ın ilerlemeni her güncellediğinde ekranı yeniler. Agent'ının yanında ikinci bir terminalde ya da bölünmüş bir pencerede açık tut. Pencereye sığmazsa ok tuşlarıyla kaydırabilirsin, sıradaki adım en üstte kalır; çıkmak için `q`'ya bas. `--once` bir kez yazdırıp çıkar.
+
 ## LLM kullanım kaydı
 
 LLM çağıran ödevler bilgisayarında çalışan küçük bir proxy üzerinden geçer. Böylece sen de değerlendirici de her isteğin kaç token'a ve ne kadar süreye mal olduğunu görebilirsiniz:

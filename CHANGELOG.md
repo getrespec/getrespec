@@ -6,6 +6,9 @@ To update an existing copy, run `/respec update` in your agent. Your `learner/` 
 
 ## [Unreleased]
 
+### Added
+- Terminal dashboard: `node scripts/tui.mjs` shows your next step, progress, curriculum, and reviews in the terminal and redraws whenever your agent updates your progress. Keep it open next to your agent in a second terminal or a split pane.
+
 ## [0.4.0] - 2026-11-27
 
 ### Added
