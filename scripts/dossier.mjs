@@ -377,8 +377,8 @@ ${foot}
 
 // Token values copied from dashboard/src/styles.css; system fonts only (single offline file).
 const CSS = `
-:root{color-scheme:light;--paper:#edf1f3;--surface:#fff;--ink:#142033;--muted:#4a5a6c;--rule:#d3dbe2;--ultra:#2f45c8;--ultra-soft:#e7ebfb;--gold-ink:#6b4700;--gold-soft:#fbf1d6;--code-bg:#f6f8fa}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0e1624;--surface:#152033;--ink:#e7edf3;--muted:#a5b3c2;--rule:#2a3a50;--ultra:#8c9cff;--ultra-soft:#1c2950;--gold-ink:#f2c14e;--gold-soft:#3a2f12;--code-bg:#0f1a2b}}
+:root{color-scheme:light;--paper:#f5f4ee;--surface:#fff;--ink:#0d2428;--muted:#4b5b58;--rule:#dedbd0;--ultra:#3b3aa8;--ultra-soft:#ebeafa;--gold-ink:#5e5115;--gold-soft:#f3eed8;--code-bg:#f7f6f1}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0b1d21;--surface:#10282d;--ink:#eef2ec;--muted:#a6b8b4;--rule:#24434a;--ultra:#b0aaf4;--ultra-soft:#232b4c;--gold-ink:#d8c46a;--gold-soft:#302c14;--code-bg:#0d2327}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main,body>footer{max-width:46rem;margin:0 auto;padding:0 1rem}
