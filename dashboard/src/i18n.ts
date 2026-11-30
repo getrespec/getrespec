@@ -150,6 +150,25 @@ const en = {
   loading: "Loading…",
   skip: "Skip to content",
   usageCost: "Cost",
+  // terminal dashboard (scripts/tui.mjs)
+  tui: {
+    tabs: ["Overview", "Curriculum", "Reviews", "Activity"],
+    keysHome: "↑↓ move · enter open · 1-4 tab · / search · f filter · c copy · q quit",
+    keysModule: "←→ tab · ↑↓ scroll · esc back · [ ] module · o browser · e file · q quit",
+    keysFiles: "↑↓ choose · enter view · esc back · e file · q quit",
+    search: "Search",
+    searchHint: "type to filter · enter done · esc clear",
+    filters: { all: "All", active: "In progress", done: "Completed", locked: "Locked" } as Record<string, string>,
+    filterLabel: (f: string) => `Showing: ${f}`,
+    noMatch: "No module matches.",
+    copied: (c: string) => `Copied: ${c}`,
+    copyFailed: (c: string) => `Couldn't copy. The command is ${c}`,
+    opened: (x: string) => `Opened ${x}`,
+    serverOff: "The web dashboard isn't running. Start it in another terminal: node scripts/serve.mjs",
+    openFailed: "Couldn't open it on this system.",
+    tooSmall: (c: number, r: number) => `Needs at least ${c}×${r}`,
+    visualHint: "This lesson has an interactive diagram: press o to open it in the browser.",
+  },
 };
 
 export type Strings = typeof en;
@@ -299,6 +318,24 @@ const tr: Strings = {
   loading: "Yükleniyor…",
   skip: "İçeriğe geç",
   usageCost: "Maliyet",
+  tui: {
+    tabs: ["Genel bakış", "Müfredat", "Tekrar", "Etkinlik"],
+    keysHome: "↑↓ gez · enter aç · 1-4 sekme · / ara · f süz · c kopyala · q çık",
+    keysModule: "←→ sekme · ↑↓ kaydır · esc geri · [ ] modül · o tarayıcı · e dosya · q çık",
+    keysFiles: "↑↓ seç · enter göster · esc geri · e dosya · q çık",
+    search: "Ara",
+    searchHint: "yazarak süz · enter tamam · esc temizle",
+    filters: { all: "Tümü", active: "Devam eden", done: "Tamamlanan", locked: "Kilitli" },
+    filterLabel: (f: string) => `Gösterilen: ${f}`,
+    noMatch: "Eşleşen modül yok.",
+    copied: (c: string) => `Kopyalandı: ${c}`,
+    copyFailed: (c: string) => `Kopyalanamadı. Komut: ${c}`,
+    opened: (x: string) => `Açıldı: ${x}`,
+    serverOff: "Web dashboard çalışmıyor. Başka bir terminalde başlat: node scripts/serve.mjs",
+    openFailed: "Bu sistemde açılamadı.",
+    tooSmall: (c: number, r: number) => `En az ${c}×${r} gerekiyor`,
+    visualHint: "Bu derste etkileşimli bir şema var: tarayıcıda açmak için o'ya bas.",
+  },
 };
 
 const ALL: Record<string, Strings> = { en, tr };

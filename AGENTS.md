@@ -87,8 +87,8 @@ data/roles/<role-id>.md       Role pack: which catalog skills one role asks for 
 flows/                        Flow definitions
 examples/learner-demo/         A sample learner folder; its state.json is the reference format
 scripts/serve.mjs             Local dashboard server (read-only)
-scripts/tui.mjs               Terminal dashboard: the overview as text, live (read-only)
-dashboard/                    Dashboard app source (React); dashboard/dist is the built app
+scripts/tui.mjs               Starts the terminal dashboard (read-only, Node 22 or later)
+dashboard/                    Dashboard source (React); dashboard/dist is the built web app, dashboard/dist-tui the built terminal app (src/tui)
 scripts/migrate-state.mjs     Upgrades older state files
 scripts/check-state.mjs       Checks learner/state.json against the rules below
 scripts/check-update.mjs      Checks GitHub for a newer Respec release (cached once a day)

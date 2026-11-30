@@ -122,7 +122,7 @@ node scripts/serve.mjs --open      # http://127.0.0.1:4747
 
 Uygulama `dashboard/dist` içinde derlenmiş olarak gelir. Üzerinde çalışmak istersen: `cd dashboard && npm install && npm run dev`.
 
-**Terminalde:** `node scripts/tui.mjs` aynı genel bakışı (sıradaki adım, ilerleme, müfredat, tekrar bekleyenler) metin olarak gösterir ve agent'ın ilerlemeni her güncellediğinde ekranı yeniler. Agent'ının yanında ikinci bir terminalde ya da bölünmüş bir pencerede açık tut. Pencereye sığmazsa ok tuşlarıyla kaydırabilirsin, sıradaki adım en üstte kalır; çıkmak için `q`'ya bas. `--once` bir kez yazdırıp çıkar.
+**Terminalde:** `node scripts/tui.mjs` (Node 22 ya da üstü) dashboard'un terminal uygulaması. Agent'ının yanında ikinci bir terminalde ya da bölünmüş bir pencerede açık tut; agent ilerlemeni her kaydettiğinde güncellenir. Genel bakış, müfredat, tekrar ve etkinlik için sekmeler var (`1`–`4`). Ok tuşlarıyla gezin, bir modülün dersini, quizini, ödevini, değerlendirmesini ve dosyalarını açmak için `enter`'a bas. `/` arar, `f` duruma göre süzer, `c` sıradaki komutunu kopyalar, `o` sayfayı web dashboard'da açar, `e` dosyayı açar, `q` çıkar. `--once` genel bakışı bir kez yazdırıp çıkar.
 
 ## LLM kullanım kaydı
 
