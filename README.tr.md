@@ -3,8 +3,8 @@
 [![Son sürüm](https://img.shields.io/github/v/release/getrespec/getrespec?label=release)](https://github.com/getrespec/getrespec/releases)
 [![Testler](https://github.com/getrespec/getrespec/actions/workflows/ci.yml/badge.svg)](https://github.com/getrespec/getrespec/actions/workflows/ci.yml)
 [![Node.js 20 veya üstü](https://img.shields.io/badge/node-%3E%3D20-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
-[![Claude Code, Codex ve Cursor ile çalışır](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-2f45c8)](#başlarken)
-[![Lisans: FSL-1.1-ALv2](https://img.shields.io/badge/license-FSL--1.1--ALv2-2f45c8)](LICENSE.md)
+[![Claude Code, Codex ve Cursor ile çalışır](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-3b3aa8)](#başlarken)
+[![Lisans: FSL-1.1-ALv2](https://img.shields.io/badge/license-FSL--1.1--ALv2-3b3aa8)](LICENSE.md)
 
 [English](README.md) · **Türkçe**
 
