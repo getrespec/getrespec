@@ -30,13 +30,18 @@ const readJson = (p) => {
   }
 };
 
+// The layout needs 40 columns; a narrower pane would wrap lines and push the next step off screen.
+const MIN_COLUMNS = 40;
+
 function screen() {
+  const cols = out.columns || 80;
+  if (live && cols < MIN_COLUMNS) return [`Needs ${MIN_COLUMNS} columns. q quits`.slice(0, cols)];
   if (!existsSync(statePath)) return [`No ${statePath} yet. In your agent, type /respec start`];
   const state = readJson(statePath);
   // The agent may be halfway through writing the file; the next change redraws.
   if (!state || typeof state !== "object") return [`Reading ${statePath} …`];
   const strings = stringsFor(state.learner?.language, readJson(join(learnerDir, "ui-strings.json")));
-  return render(state, { width: Math.min(out.columns || 80, 100), color, strings, live });
+  return render(state, { width: Math.min(cols, 100), color, strings, live });
 }
 
 if (!live) {
