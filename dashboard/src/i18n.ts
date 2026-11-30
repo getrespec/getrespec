@@ -141,6 +141,8 @@ const en = {
   colModule: "Module",
   // states
   live: "Live",
+  toDark: "Switch to dark theme",
+  toLight: "Switch to light theme",
   offline: "Live updates paused. Is the server still running?",
   noStateTitle: "Nothing here yet",
   noState: "Start Respec in your agent and this page fills in as you go. Type",
@@ -309,6 +311,8 @@ const tr: Strings = {
   colLatency: "Gecikme",
   colModule: "Modül",
   live: "Canlı",
+  toDark: "Koyu temaya geç",
+  toLight: "Açık temaya geç",
   offline: "Canlı güncellemeler durdu. Sunucu hâlâ çalışıyor mu?",
   noStateTitle: "Henüz burada bir şey yok",
   noState: "Respec'i agent'ında başlat; bu sayfa sen ilerledikçe dolar. Şunu yaz",

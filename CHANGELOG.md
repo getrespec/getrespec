@@ -10,6 +10,7 @@ To update an existing copy, run `/respec update` in your agent. Your `learner/` 
 - New colors, matching the redesigned getrespec.dev: cream paper, deep-teal ink, an indigo accent and olive gold. The dashboard (light and dark), the interview dossier, the favicon and the README badges use them; text contrast is the same or better than before.
 
 ### Added
+- Dashboard: a light/dark button in the top-right corner. Your pick is kept in the browser; until you pick, the dashboard follows your system theme.
 - Terminal dashboard: `node scripts/tui.mjs` is the dashboard as a terminal app, for a second terminal or a split pane next to your agent. It updates live; tabs for the overview, curriculum, reviews and activity; open a module to read its lesson, quiz, assignment, evaluation and files; search and filter the curriculum, copy your next command, or open a page in the web dashboard. Needs Node 22 or later.
 
 ## [0.4.0] - 2026-11-27
