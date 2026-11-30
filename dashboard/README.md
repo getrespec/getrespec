@@ -9,7 +9,17 @@ node scripts/serve.mjs --learner examples/learner-demo   # API on :4747 (from th
 cd dashboard && npm install && npm run dev               # app on :5173, proxies /api and /files
 ```
 
-Before committing, run `npm run build` and commit `dist/` with your changes.
+Before committing, run `npm run build` and commit `dist/` and `dist-tui/` with your changes.
+
+## Terminal app
+
+`src/tui` is the same dashboard for the terminal, built with [Ink](https://github.com/vadimdemedes/ink) (React for the terminal). It shares `lib.ts`, `i18n.ts` and `types.ts` with the web app, but reads `learner/` from disk instead of the server (`src/tui/data.ts`). `vite.tui.config.ts` bundles it with its dependencies into one file, `dist-tui/tui.mjs`, so `node scripts/tui.mjs` runs without `npm install`. Ink needs Node 22 or later.
+
+```bash
+npm run build && node ../scripts/tui.mjs --learner ../examples/learner-demo
+```
+
+Tests are in `test/tui.test.mjs` at the repo root; they drive the built app on a fake terminal, so build first.
 
 ## Data it reads
 

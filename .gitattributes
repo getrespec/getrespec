@@ -1,0 +1,4 @@
+# Built output, committed so learners need no build step (see dashboard/README.md). Marked as generated
+# so GitHub collapses it in diffs and review tools skip it; review the sources in dashboard/src instead.
+dashboard/dist/** linguist-generated=true
+dashboard/dist-tui/** linguist-generated=true

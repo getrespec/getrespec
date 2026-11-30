@@ -122,7 +122,7 @@ A read-only app that follows your progress live. The overview shows your level, 
 
 The app is prebuilt in `dashboard/dist`. To work on it: `cd dashboard && npm install && npm run dev`.
 
-**In the terminal:** `node scripts/tui.mjs` shows the same overview (next step, progress, curriculum, reviews) as text and redraws whenever your agent updates your progress. Keep it in a second terminal or a split pane next to your agent. If it's taller than the pane, the arrow keys scroll it and the next step stays at the top; `q` quits. `--once` prints it once and exits.
+**In the terminal:** `node scripts/tui.mjs` (Node 22 or later) is the dashboard as a terminal app. Keep it in a second terminal or a split pane next to your agent; it updates whenever your agent records progress. Tabs for the overview, the curriculum, reviews and activity (`1`–`4`); move with the arrow keys and press `enter` to open a module's lesson, quiz, assignment, evaluation and files. `/` searches, `f` filters by status, `c` copies your next command, `o` opens the page in the web dashboard, `e` opens the file, `q` quits. `--once` prints the overview once and exits.
 
 ## LLM usage logging
 
