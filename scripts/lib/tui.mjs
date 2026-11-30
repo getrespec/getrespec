@@ -176,22 +176,35 @@ const SGR = { bold: 1, dim: 2, accent: 34, ok: 32, warn: 33 };
 const styler = (color) => Object.fromEntries(Object.entries(SGR).map(([k, c]) => [k, (s) => (color ? `\x1b[${c}m${s}\x1b[0m` : s)]));
 
 const ANSI = /\x1b\[[0-9;]*m/g;
-export const visibleLength = (s) => [...s.replace(ANSI, "")].length;
+const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+// shortcut: East Asian Wide/Fullwidth by the main blocks, not the full Unicode table; good enough
+// for CJK titles and emoji. Upgrade to a generated table if a script renders misaligned.
+const WIDE = /[\u1100-\u115f\u2e80-\u303e\u3041-\u33ff\u3400-\u4dbf\u4e00-\u9fff\ua000-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60\uffe0-\uffe6\u{1f300}-\u{1f64f}\u{1f900}-\u{1f9ff}\u{20000}-\u{3fffd}]|\p{Emoji_Presentation}|\ufe0f/u;
+const ZERO = /^[\p{M}\u200b-\u200f\u2060\ufe00-\ufe0e]*$/u;
+/** Terminal columns of one grapheme cluster: 0 for combining marks alone, 2 for wide characters and emoji. */
+const columns = (g) => (ZERO.test(g) ? 0 : WIDE.test(g) ? 2 : 1);
 
-/** Cuts a line to `width` visible characters, keeping color codes intact. */
+/** Terminal columns a string takes, ignoring color codes. */
+export const visibleLength = (s) => {
+  let n = 0;
+  for (const { segment } of graphemes.segment(s.replace(ANSI, ""))) n += columns(segment);
+  return n;
+};
+
+/** Cuts a line to `width` terminal columns, keeping color codes intact and never splitting a character. */
 function fit(s, width) {
   if (visibleLength(s) <= width) return s;
   let out = "", n = 0;
   for (const part of s.split(/(\x1b\[[0-9;]*m)/)) {
-    if (ANSI.test(part)) {
-      ANSI.lastIndex = 0;
+    if (/^\x1b\[[0-9;]*m$/.test(part)) {
       out += part;
       continue;
     }
-    for (const ch of part) {
-      if (n >= width - 1) return out + "…" + (out.includes("\x1b[") ? "\x1b[0m" : "");
-      out += ch;
-      n++;
+    for (const { segment } of graphemes.segment(part)) {
+      const cw = columns(segment);
+      if (n + cw > width - 1) return out + "…" + (out.includes("\x1b[") ? "\x1b[0m" : "");
+      out += segment;
+      n += cw;
     }
   }
   return out;

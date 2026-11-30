@@ -63,6 +63,27 @@ test("Turkish is built in; other languages come from learner/ui-strings.json", (
   assert.match(screen(demo(), { strings: stringsFor("de", { language: "fr", strings: { next: "Étape" } }) }), /Next step/, "a file for another language is ignored");
 });
 
+test("widths are counted in terminal columns: wide CJK and emoji take two, combining marks none", () => {
+  // Expected widths set by hand, not by the function under test.
+  const cases = [["abc", 3], ["日本語", 6], ["한국어", 6], ["ｱ", 1], ["Ａ", 2], ["👍", 2], ["👨‍👩‍👧", 2], ["e\u0301", 1], ["ǹ", 1], ["Çırak", 5], ["█░●◉○✓▶·→…─", 11], ["\x1b[1mok\x1b[0m", 2]];
+  for (const [s, cols] of cases) assert.equal(visibleLength(s), cols, JSON.stringify(s));
+});
+
+test("lines with wide characters still fit the terminal and keep the right-hand column", () => {
+  const s = demo();
+  const m02 = s.curriculum.modules.find((m) => m.id === "m02");
+  m02.title = "大規模言語モデルのAPI統合とストリーミング処理の基本と応用を学ぶ";
+  s.history.push({ date: "2026-11-30", event: "🎉 m04 完了 👍 e\u0301te\u0301" });
+  for (const width of [40, 60, 80]) {
+    for (const l of render(s, { width, live: true, color: true })) assert.ok(visibleLength(l) <= width, `${width}: ${l}`);
+  }
+  const line = render(s, { width: 80 }).find((l) => l.includes("m02"));
+  // 2 + "✓ " 2 + "m02  " 5 = 9 columns before the title; the result is flush right.
+  assert.ok(line.endsWith("Quiz 100% · Assignment 86"), line);
+  assert.ok(line.includes("…"), line);
+  assert.equal(visibleLength(line), 80);
+});
+
 test("control characters in state.json or ui-strings.json never reach the terminal", () => {
   const s = demo();
   s.curriculum.modules.find((m) => m.id === "m04").title = "Evil\x1b]52;c;aGk=\x07\x1b[2J title\x9b";
