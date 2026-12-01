@@ -6,6 +6,8 @@ To update an existing copy, run `/respec update` in your agent. Your `learner/` 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-01
+
 ### Changed
 - Lesson pages read more evenly. The lesson sits on the page instead of in a card, in larger text, with every box (scenario, reminders, tables, code) ending at the same right edge. Each part of a concept ("What it is", "Bridge" …) has its label in a narrow left column. Wide tables use the full width, so their cells no longer wrap word by word. The contents rail lists the subsections of the section you're reading. The assignment tab uses the same column and text size.
 - One type, spacing and corner scale for the whole dashboard, and the site's fonts (Schibsted Grotesk, Instrument Sans, JetBrains Mono), bundled so they work offline.
