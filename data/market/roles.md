@@ -33,7 +33,7 @@ Roles are grouped by the direction of the work. `/respec role` settles the famil
 |---|---|---|---|
 | Your role, AI-fluent | `ai-fluent` | Same title; AI tools and LLM features become part of the job | `ai-fluent-developer` |
 | Building LLM applications | `building` | Building products and features on top of models: APIs, RAG, agents, evals | `ai-engineer`, `ai-product-engineer`, `ai-agent-engineer` |
-| Working with customers | `customers` | Finding out what a customer needs, scoping it, building or advising, and handing it over | `forward-deployed-engineer`, `ai-solutions-engineer`, `ai-consultant` |
+| Working with customers | `customers` | Finding out what a customer needs, scoping it, building or advising, and handing it over | `forward-deployed-engineer`, `ai-solutions-engineer`, `ai-consultant`, `ai-developer-advocate` |
 | Platform and data | `platform-data` | Training, serving and running models, and the data and infrastructure under them | `ml-engineer`, `llmops-engineer`, `ai-data-engineer` |
 | Quality and security | `quality-security` | Making AI systems trustworthy: testing, evaluation, attack and defence | `ai-security-engineer`, `ai-test-engineer` |
 
@@ -269,6 +269,27 @@ Postings for "Yapay Zeka Mühendisi" appear on kariyer.net and techcareer.net in
 **For whom:** Developers who enjoy clients, variety and explaining as much as building.
 ---
 
+## ai-developer-advocate — AI Developer Advocate
+
+**Family:** Working with customers
+
+**Definition:** A developer whose product is other developers' success with an AI API or tool: demos, sample apps, tutorials, videos and talks, time in the developer community, and what developers struggle with carried back to the product team. Every reviewed posting asks for hands-on building; one asks for docs and SDKs that work for coding agents as well as people ([role pack](../roles/ai-developer-advocate.md), 13 postings, 2026-08/11).
+
+**Variant titles:** Developer Relations Engineer, Developer Experience Engineer, Developer Evangelist, AI Evangelist.
+
+**Demand signals**
+| Signal | Value | Scope | Type | Source | Date |
+|---|---|---|---|---|---|
+| Reviewed postings asking for content and talks / community / feedback to product | 13 / 11 / 9 of 13 | US, UK, remote | qualitative | [role pack](../roles/ai-developer-advocate.md) | 2026-12 |
+
+**Market notes — Turkey:** no Turkish company posting found (web search, 2026-12-01); remote postings open to Türkiye exist. A public record in Turkish developer communities and conferences is the way in.
+
+**Typical skills:** demos and sample apps on an AI API; tutorials, videos and talks; forums, Discord and meetups; docs and SDKs; developer feedback turned into product recommendations; Python or TypeScript. Full skill tree in the [role pack](../roles/ai-developer-advocate.md).
+
+**For whom:** Developers who like writing, teaching and being in public as much as building.
+
+---
+
 ## ml-engineer — Machine Learning Engineer
 
 **Family:** Platform and data
@@ -345,6 +366,7 @@ Roles not yet confirmed by two independent sources, or with unclear volume:
 
 ## Changelog
 
+- **2026-12-01** – New role `ai-developer-advocate` (Working with customers) with a pack (13 postings): developer relations for AI APIs and tools.
 - **2026-12-01** – `ai-consultant` gets a pack (13 postings): advises and builds; new catalog skills for AI strategy and adoption.
 - **2026-12-01** – New role `ai-data-engineer` (Platform and data) with a pack (9 postings, marked thin evidence): data engineering for LLM and agent consumers.
 - **2026-12-01** – New role `llmops-engineer` (Platform and data) with a pack (15 postings): the platform other teams' LLM features stand on.

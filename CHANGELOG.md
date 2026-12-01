@@ -15,6 +15,7 @@ To update an existing copy, run `/respec update` in your agent. Your `learner/` 
 - In a concept, bold text in the middle of a paragraph ("…, **not** this") no longer breaks the paragraph apart as if it were a label.
 
 ### Added
+- New role: AI Developer Advocate, in the customers family: developer relations for AI APIs and tools (demos, content, community, feedback to product). Built from 13 postings; new catalog skills for developer content, community, and SDKs and developer experience.
 - New role pack: AI Consultant, in the customers family. In 2026 the role advises and builds: use cases ranked with the client, the first agent or integration, and adoption until people use it. Built from 13 postings; new catalog skills for AI strategy and for adoption.
 - New role: AI Data Engineer, in the platform and data family: data engineering for LLM and agent consumers (unstructured-data pipelines, embeddings and indexes, governed data for agents). Built from 9 postings and marked as thin evidence; re-checked at the next market update.
 - New role: LLMOps Engineer, in the platform and data family. It runs the platform other teams' LLM features stand on: a gateway over providers and self-hosted models, cost, reliability, observability and eval gates. Built from 15 postings; the shortest AI path for DevOps, SRE and platform engineers. New catalog skill: the LLM gateway.

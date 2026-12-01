@@ -10,6 +10,7 @@ A role pack is the detailed, sourced skill map for one target role: what the rol
 | [ai-agent-engineer](ai-agent-engineer.md) | researched | 2026-12-01 |
 | [ai-consultant](ai-consultant.md) | researched | 2026-12-01 |
 | [ai-data-engineer](ai-data-engineer.md) | researched | 2026-12-01 |
+| [ai-developer-advocate](ai-developer-advocate.md) | researched | 2026-12-01 |
 | [ai-engineer](ai-engineer.md) | researched | 2026-11-24 |
 | [ai-fluent-developer](ai-fluent-developer.md) | researched | 2026-11-24 |
 | [ai-security-engineer](ai-security-engineer.md) | researched | 2026-11-24 |
