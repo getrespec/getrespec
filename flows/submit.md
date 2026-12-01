@@ -5,6 +5,8 @@
 ## 1. Preparation
 The active module's `stage` must be `assignment`. If not, explain the current state. Read `assignment.md` and the contents of `work/`.
 
+**Capstone with a virtual customer.** If `assignment.md` names a scenario, both sessions must be done first: `customer/discovery.md` and `customer/demo.md` (`flows/customer.md` writes each one only when its session ends). If either is missing, say which session comes next (`/respec customer`) and stop: don't score anything and don't mention any hidden fact, since that would spoil the session still to come.
+
 ## 2. Run it
 - Run the code and any tests. Ask before installing dependencies.
 - Record the output. If the code doesn't run, that's a finding; don't fix it in order to run it.

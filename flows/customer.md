@@ -5,7 +5,7 @@
 ## When it runs
 The active module is a capstone whose `assignment.md` names a scenario and an entry point (`flows/next.md` → stage `assignment`). The module's `stage` stays `assignment` for every session. If there's no such module, explain that the virtual customer belongs to the capstone of the customer-facing roles and stop.
 
-Pick the session from what exists in `modules/<id>/customer/`:
+Write each session's file only when the session ends, so its existence means the session is complete. Pick the session from what exists in `modules/<id>/customer/`:
 - no `discovery.md` → **discovery**;
 - `discovery.md` but no `work/proposal.md` → remind the learner to write the scoping document (the assignment says what goes in it), then stop;
 - `work/proposal.md` and the build in `work/`, but no `demo.md` → **demo and pushback**;
