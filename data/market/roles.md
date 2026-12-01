@@ -35,7 +35,7 @@ Roles are grouped by the direction of the work. `/respec role` settles the famil
 | Building LLM applications | `building` | Building products and features on top of models: APIs, RAG, agents, evals | `ai-engineer`, `ai-product-engineer` |
 | Working with customers | `customers` | Finding out what a customer needs, scoping it, building or advising, and handing it over | `forward-deployed-engineer`, `ai-consultant` |
 | Platform and data | `platform-data` | Training, serving and running models, and the data and infrastructure under them | `ml-engineer` |
-| Quality and security | `quality-security` | Making AI systems trustworthy: testing, evaluation, attack and defence | `ai-security-engineer` |
+| Quality and security | `quality-security` | Making AI systems trustworthy: testing, evaluation, attack and defence | `ai-security-engineer`, `ai-test-engineer` |
 
 ---
 
@@ -182,6 +182,28 @@ Postings for "Yapay Zeka Mühendisi" appear on kariyer.net and techcareer.net in
 
 ---
 
+## ai-test-engineer — AI Test Engineer
+
+**Family:** Quality and security
+
+**Definition:** Owns the quality of AI features: eval sets and graders for non-deterministic output, testing agents, tool calls and RAG answers, hallucination and safety checks, and regression suites that gate releases, alongside ordinary UI and API test automation. Two variants share the title: testing AI systems (most postings) and using AI to test (generating and maintaining tests with coding agents). Lab postings titled "Evaluation Engineer" do the eval part without the QA part ([role pack](../roles/ai-test-engineer.md), 15 postings, 2026-11/12).
+
+**Variant titles:** AI QA Engineer, AI Quality Engineer, QA Engineer (AI Systems), GenAI Test Engineer, SDET (AI Systems); Evaluation Engineer and Product Evals Engineer (evaluation variant).
+
+**Demand signals**
+| Signal | Value | Scope | Type | Source | Date |
+|---|---|---|---|---|---|
+| "AI Test Engineer" listings | 1,000+, USD 33–63/hour | US | posting count | [ZipRecruiter](https://www.ziprecruiter.com/Jobs/Ai-Test-Engineer) (evidence: weak, aggregator) | 2026-09 |
+| Reviewed postings asking for prior QA/test experience | 12 of 12 test-titled postings | global, 15 postings | qualitative | [role pack](../roles/ai-test-engineer.md) | 2026-12 |
+
+**Market notes — Turkey:** no posting with this title found (kariyer.net and web search, 2026-12-01); AI engineer postings list model testing as one duty.
+
+**Typical skills:** evals (golden sets, LLM-as-judge, DeepEval/RAGAS/promptfoo), agent and RAG testing, hallucination and safety checks, regression gates in CI/CD, Playwright or Selenium and API testing, risk-based test strategy, Python, prompt testing, clear bug reports and release sign-off. Full skill tree in the [role pack](../roles/ai-test-engineer.md).
+
+**For whom:** QA engineers and SDETs: the shortest path in this list. Developers can get there, but most postings expect test-engineering experience first.
+
+---
+
 ## ai-consultant — AI Consultant / Strategist
 
 **Family:** Working with customers
@@ -222,7 +244,6 @@ Postings for "Yapay Zeka Mühendisi" appear on kariyer.net and techcareer.net in
 ## Watchlist
 
 Roles not yet confirmed by two independent sources, or with unclear volume:
-- **AI Evaluation Engineer / Specialist** – builds eval pipelines; a single anecdotal source ([AlgeriaTech](https://algeriatech.news/ai-talent-shift/)). Evidence: weak.
 - **AIUX Engineer** – interface engineer focused on AI orchestration; so far a prediction ([LeadDev](https://leaddev.com/?p=27774)). Evidence: weak.
 - **Director / Head of AI** – near the top of the Australia and UK lists; a leadership role rather than a developer transition.
 
@@ -230,6 +251,7 @@ Roles not yet confirmed by two independent sources, or with unclear volume:
 
 ## Changelog
 
+- **2026-12-01** – New role `ai-test-engineer` (Quality and security) with a pack (15 postings). "AI Evaluation Engineer" leaves the watchlist: its postings are the evaluation variant of `ai-test-engineer`.
 - **2026-12-01** – Roles grouped into five families (new `Families` section; every role names its family). Customer-facing and advisory roles get role packs too, reversing the 2026-11-24 rule; `ai-consultant` keeps its short entry until its pack is researched.
 - **2026-11-24** – Role packs for `ai-engineer` (22 postings), `forward-deployed-engineer` (18), `ai-fluent-developer` (28), and `ml-engineer` (23); their sections updated from the packs. New role `ai-security-engineer` (CyberSN and SANS) with a pack (13 postings). FDE demand figures updated to Lightcast via CNBC (2026-10). Role packs now cover only roles where the main work is writing software; `ai-consultant` stays without one.
 - **2026-11-20** – `ai-product-engineer`: definition and typical skills updated from 9 current postings (the role is now full-stack, not frontend-only); links to the new role pack `data/roles/ai-product-engineer.md`. OWASP references updated to the 2026 edition.
