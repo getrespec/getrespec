@@ -36,7 +36,7 @@ test("catalog prerequisites exist and have no cycles", () => {
 });
 
 test("every pack points only to catalog skills, once each", () => {
-  assert.equal(packs.length, 10);
+  assert.equal(packs.length, 11);
   for (const { f, rows } of packs) {
     assert.ok(rows.length > 0, `${f}: no skill rows`);
     const seen = new Set();
