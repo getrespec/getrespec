@@ -252,15 +252,21 @@ Postings for "Yapay Zeka Mühendisi" appear on kariyer.net and techcareer.net in
 
 **Family:** Working with customers
 
-**Definition:** Helps organizations plan and roll out AI solutions. Less code, more analysis, communication, and process design.
+**Definition:** Advises and builds: finds where AI helps in a client's business, ranks the use cases by value and risk, builds the first agent or integration, and stays until people use it. Works for consulting firms, for AI vendors after the sale, or inside a company changing how its own teams work. Only one of 13 reviewed postings is advice without building ([role pack](../roles/ai-consultant.md), 13 postings, 2026-09/11).
+
+**Variant titles:** GenAI Consultant, AI Strategist, AI Transformation Consultant, AI Transformation Lead, AI Enablement Engineer, Data & AI Consultant.
 
 **Demand signals**
 | Signal | Value | Scope | Type | Source | Date |
 |---|---|---|---|---|---|
 | LinkedIn Jobs on the Rise | #2 | US | growth | [LinkedIn via NewsNation](https://digital-release.newsnationnow.com/business/fastest-growing-jobs-linkedin/amp) | 2026-01 |
+| Reviewed postings asking for stakeholder work / AI strategy and use cases / adoption | 10 / 8 / 7 of 13 | NL, DE, US, IN, MY | qualitative | [role pack](../roles/ai-consultant.md) | 2026-12 |
 
-**Typical skills:** LLMs, MLOps, computer vision (the most common skills LinkedIn lists); business analysis, presenting, change management. People moving into this role most often come from founder, software engineer, and product manager backgrounds.
+**Market notes — Turkey:** consulting firms hire under consulting titles: BCG Platinion (AI Tech Consultant, Istanbul), ING Hubs (AI Consultant, Istanbul, 2026-07), EY Türkiye business consulting with AI and automation.
 
+**Typical skills:** use-case discovery and ranking, roadmaps and business cases; workshops and executive presentations; prototypes and pilots of agents and integrations (Azure AI Foundry, Copilot Studio, or code); adoption and change management; impact in ROI terms; EU AI Act and GDPR in Europe. Full skill tree in the [role pack](../roles/ai-consultant.md). People moving into this role most often come from founder, software engineer, and product manager backgrounds (LinkedIn).
+
+**For whom:** Developers who enjoy clients, variety and explaining as much as building.
 ---
 
 ## ml-engineer — Machine Learning Engineer
@@ -339,6 +345,7 @@ Roles not yet confirmed by two independent sources, or with unclear volume:
 
 ## Changelog
 
+- **2026-12-01** – `ai-consultant` gets a pack (13 postings): advises and builds; new catalog skills for AI strategy and adoption.
 - **2026-12-01** – New role `ai-data-engineer` (Platform and data) with a pack (9 postings, marked thin evidence): data engineering for LLM and agent consumers.
 - **2026-12-01** – New role `llmops-engineer` (Platform and data) with a pack (15 postings): the platform other teams' LLM features stand on.
 - **2026-12-01** – New role `ai-solutions-engineer` (Working with customers) with a pack (18 postings): the technical half of selling an AI product.
