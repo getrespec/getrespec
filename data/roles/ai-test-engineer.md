@@ -27,7 +27,7 @@ The title covers three jobs. In the 15 postings reviewed:
 
 Other titles for the same work: AI QA Engineer, Senior QA Engineer (AI Agents), AI Quality Engineer, QA Engineer (AI Systems), GenAI Test Engineer, SDET (AI Systems), AI Evaluation & QA Engineer; Evaluation Engineer and Product Evals Engineer (evaluation variant).
 
-**Neighbours:** shares 8 of its 13 core skills with [AI Engineer](ai-engineer.md) and 7 with [Forward-Deployed Engineer](forward-deployed-engineer.md).
+**Neighbours:** shares 9 of its 13 core skills with [AI Agent Engineer](ai-agent-engineer.md) and 8 with [AI Engineer](ai-engineer.md).
 
 ## Postings reviewed
 
@@ -131,3 +131,4 @@ Prerequisites in the catalog define the order.
 ## Changelog
 
 - 2026-12-01: first version, from 15 postings (7 markets). Added catalog skills `quality.test-automation` and `quality.test-strategy`.
+- 2026-12-01: Neighbours line updated for the new `ai-agent-engineer` pack.
