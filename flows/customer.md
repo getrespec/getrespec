@@ -21,7 +21,7 @@ Read the scenario file, the entry point for the learner's role, and `assignment.
 - **The scenario file stays closed.** Don't quote it or show it. If the learner says they've read it, note that in the transcript and carry on; it's their own measurement.
 
 ## Session: discovery
-1. In one or two sentences out of character, set the scene from the entry point: who the learner is, who they're meeting, and that the session ends when they say so. Mention `(pause)` once.
+1. In one or two sentences out of character, set the scene from the entry point: who the learner is, who they're meeting (names and companies only; nothing marked *Agent only*), and that the session ends when they say so. Mention `(pause)` once.
 2. Run the call. Keep each answer short. After about 25 learner questions, the stakeholders start wrapping up.
 3. Write `modules/<id>/customer/discovery.md` in the learner's language:
    - the transcript;

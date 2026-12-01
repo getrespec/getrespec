@@ -68,13 +68,15 @@ Raised in the demo session (`flows/customer.md`). Use the ones that fit the entr
 
 ## Entry points
 
+The position and stage deliverables below go into `assignment.md`, so they name no hidden fact and hint at none. Anything marked *Agent only* stays out of it.
+
 ### ai-solutions-engineer
 
 **Position:** you're the solutions engineer at Parsefold, a fictional AI document-processing vendor. Larkspur is evaluating Parsefold against an in-house build.
 
 - **Discovery:** a first call with Marta and Selin; Daniel joins for the last part if the learner asks about budget.
 - **Scoping:** a proof-of-value plan: the problem in their words, success criteria they'd accept, what's out of scope, risks, and a rough business case.
-- **Build:** a proof of value on `work/data/`: extraction of declaration fields with HS-code suggestions, and an eval against `ground-truth.json` on the full mix.
+- **Build:** a proof of value on `work/data/`: extraction of declaration fields with HS-code suggestions, and an eval against `ground-truth.json` on all of `work/data/`.
 - **Demo and pushback:** a tailored demo to all three; the handover note to the delivery team.
 
 | Rubric item | Weight |
@@ -91,7 +93,7 @@ Raised in the demo session (`flows/customer.md`). Use the ones that fit the entr
 
 - **Discovery:** interviews with Marta, Selin and Daniel; Jonas if the learner asks to meet the users.
 - **Scoping:** a strategy memo: three to five use cases ranked by value, feasibility, data and risk, and a one-page plan for the first.
-- **Build:** a working prototype of the first use case on `work/data/`, connected to the export and CSV import (H2) if the learner found them, with an eval against `ground-truth.json`.
+- **Build:** a working prototype of the first use case on `work/data/`, with an eval against `ground-truth.json`.
 - **Demo and pushback:** a review with all stakeholders, then a rollout plan with success criteria and how adoption will be measured.
 
 | Rubric item | Weight |
@@ -108,8 +110,8 @@ Raised in the demo session (`flows/customer.md`). Use the ones that fit the entr
 
 - **Discovery:** a kickoff with Selin and Marta; Jonas if the learner asks to meet the users.
 - **Scoping:** a one-page scope: problem, success measure, out of scope, risks, and the integration plan.
-- **Build:** the pipeline on `work/data/`: from the nightly export to suggested declaration fields with HS codes, a flag for lines a broker must check, an eval report against `ground-truth.json`, and a runbook.
-- **Demo and pushback:** a demo on the messy data, then a field report for the product team.
+- **Build:** the pipeline on `work/data/`: from incoming invoices to suggested declaration fields with HS codes, an eval report against `ground-truth.json`, and a runbook.
+- **Demo and pushback:** a demo to the stakeholders, then a field report for the product team.
 
 | Rubric item | Weight |
 |---|---|
@@ -123,7 +125,7 @@ Raised in the demo session (`flows/customer.md`). Use the ones that fit the entr
 
 **Position:** Larkspur opened its extraction service to partner forwarders as the Larkspur Docs API. Adoption is slow. You're its first developer advocate.
 
-- **Discovery:** interviews with three partner developers: Emre (a PHP developer at a small Istanbul forwarder), Priya (a senior Python engineer at a logistics provider), and Lotte (an operations analyst who automates with n8n). The customer side is Selin, who owns the API.
+- **Discovery:** interviews with three partner developers: Emre (a small forwarder in Istanbul), Priya (a logistics provider in Singapore) and Lotte (a freight partner in Antwerp). The customer side is Selin, who owns the API. *Agent only, revealed through the interviews:* Emre writes PHP, Priya is a senior Python engineer, and Lotte is an operations analyst who automates with n8n (D4).
 - **Scoping:** a content plan: who the developers are, where they get stuck, what to ship first and how to measure it (time to first successful call).
 - **Build:** a quickstart and a sample app against `work/data/api/`, plus the script of a five-minute video.
 - **Demo and pushback:** a cold-start test: the three developers follow the quickstart and say where they got stuck; then a friction report with three product recommendations for Selin.

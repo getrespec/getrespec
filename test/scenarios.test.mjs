@@ -41,6 +41,8 @@ for (const s of scenarios) {
       assert.ok(existsSync(join(root, "data/roles", `${role}.md`)), `entry point ${role} has no role pack`);
       assert.match(s.section("Entry points"), new RegExp(`^### ${role}$`, "m"), `no ### ${role} section`);
     }
+    const learnerFacing = s.section("Entry points").split("\n").filter((l) => !l.includes("*Agent only")).join("\n");
+    assert.doesNotMatch(learnerFacing, /\b[HD]\d+\b/, "entry points refer to a hidden fact ID outside an *Agent only* sentence");
   });
 
   test(`${s.f}: hidden facts have unique IDs and enough per entry point`, () => {

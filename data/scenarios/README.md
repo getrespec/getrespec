@@ -29,5 +29,6 @@ Front matter: `id`, `title`, `status` (`draft` or `ready`), `entry_points` (role
 Rules:
 - At least five hidden facts per entry point, with unique IDs (`H1`, `H2`, … shared; `D1`, `D2`, … for one entry point only).
 - Every hidden fact matters to the build or the proposal. A fact the learner could miss without consequence doesn't belong.
+- Entry point text is copied into `assignment.md` before discovery, so it names no hidden fact, refers to none by ID, and doesn't hint at one. Details the agent needs but the learner must find go in a sentence marked *Agent only*.
 - Each entry point's rubric has the same five items: Discovery, Scoping, Build, Demo and pushback, Reasoning and understanding. Weights differ by role.
 - `test/scenarios.test.mjs` checks the sections, IDs, entry points and weights.
