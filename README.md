@@ -35,7 +35,8 @@ agent  You know: consuming REST APIs, streaming UI state, TypeScript.
        Partly: tokens and context, prompt design. Not yet: tool use, RAG, evals.
 
 you    /respec role
-agent  Three roles fit you, with the job-posting data behind each one …
+agent  Building LLM applications fits you best: you like shipping what users see.
+       In that family: AI Engineer, AI Product Engineer, AI Agent Engineer …
 you    Applied AI Engineer.
 
 you    /respec plan
@@ -64,7 +65,7 @@ Optionally drop your CV into `learner/cv/` first (PDF or Markdown). Without one,
 ## How it works
 
 1. **Profile** – reads your CV or asks you a few questions, then runs a short placement assessment.
-2. **Role discovery** – recommends 2–3 roles that fit you, based on current job-market data (`data/market/roles.md`). Undecided? It gives you a 1–2 week trial module.
+2. **Role discovery** – first helps you pick a direction, a family of roles: your current role made AI-fluent, building LLM applications, working with customers, platform and data, or quality and security. Then it compares the roles inside that family using current job-market data (`data/market/roles.md`). Undecided? It gives you a 1–2 week trial module.
 3. **Curriculum** – asks how you want to learn (your goal, how deep to go, which project or domain the examples should come from), maps every skill of the role, and builds a curriculum that skips what you already know. It starts with a role map: what people in that role actually do, and where each module fits.
 4. **The loop** – every module goes: lesson (opening with a real situation from your chosen project or domain) → scenario-based quiz → re-teaching of gaps with fresh examples → hands-on assignment → evaluation. The goal is knowing *what to use, where, and when*.
 5. **Dashboard** – a local web app with your progress, weak spots, and level (Apprentice → Journeyman → Master). Click a module to read its lesson, review your quiz answers, browse your assignment code, and see how it was evaluated.
@@ -90,6 +91,7 @@ Optionally drop your CV into `learner/cv/` first (PDF or Markdown). Without one,
 | `/respec plan` | Asks a few questions and builds a curriculum for your chosen role (or refines the one you have) |
 | `/respec next` | Runs the next step (lesson, quiz, review, assignment) |
 | `/respec submit` | Evaluates your assignment |
+| `/respec customer` | Meets the virtual customer in a customer-facing capstone: the discovery call, then the demo |
 | `/respec dossier` | Turns a passed assignment into an interview dossier for job applications |
 | `/respec dashboard` | Opens the dashboard app in your browser |
 | `/respec update-trends` | Refreshes role and job-market data from the web |

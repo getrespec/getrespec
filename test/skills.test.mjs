@@ -1,7 +1,7 @@
 // Consistency checks for data/skills.md and the role packs. Run: node --test test/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readCatalog, readPack } from "../scripts/lib/skills.mjs";
@@ -36,7 +36,7 @@ test("catalog prerequisites exist and have no cycles", () => {
 });
 
 test("every pack points only to catalog skills, once each", () => {
-  assert.equal(packs.length, 6);
+  assert.equal(packs.length, 13);
   for (const { f, rows } of packs) {
     assert.ok(rows.length > 0, `${f}: no skill rows`);
     const seen = new Set();
@@ -46,7 +46,8 @@ test("every pack points only to catalog skills, once each", () => {
       seen.add(r.id);
       assert.match(r.priority, /^(core|important|advanced)\b/, `${f}: ${r.id} priority`);
       assert.match(r.depth, /^(basic|working|deep)$/, `${f}: ${r.id} depth`);
-      assert.match(r.was ?? "", /^[A-G][0-9]$/, `${f}: ${r.id} needs its old ID in Was`);
+      // Packs written before the catalog keep their old IDs; newer packs have no Was column.
+      if (rows.some((x) => x.was)) assert.match(r.was ?? "", /^[A-G][0-9]$/, `${f}: ${r.id} needs its old ID in Was`);
     }
   }
 });
@@ -82,4 +83,30 @@ test("old pack IDs in a state become catalog IDs", async () => {
   const again = structuredClone(state);
   assert.deepEqual(toCatalogIds(again, rows), []);
   assert.deepEqual(again, state);
+});
+
+const packText = (f) => readFileSync(join(root, "data/roles", f), "utf8");
+const familyIds = [...readFileSync(join(root, "data/market/roles.md"), "utf8")
+  .split("## Families")[1].split("\n## ")[0].matchAll(/^\|[^|]+\| `([a-z-]+)` \|/gm)].map((m) => m[1]);
+
+test("every pack names a family from roles.md", () => {
+  assert.ok(familyIds.length > 0, "no Families table in roles.md");
+  for (const { f } of packs) {
+    const fam = packText(f).match(/^family: (\S+)$/m)?.[1];
+    assert.ok(familyIds.includes(fam), `${f}: family "${fam}" isn't in the Families table`);
+  }
+});
+
+test("Neighbours lines match the packs' shared core skills", () => {
+  const core = new Map(packs.map(({ f, rows }) => [f, new Set(rows.filter((r) => /^core\b/.test(r.priority)).map((r) => r.id))]));
+  for (const { f } of packs) {
+    const line = packText(f).match(/^\*\*Neighbours:\*\* (.*)$/m)?.[1];
+    assert.ok(line, `${f}: no Neighbours line`);
+    const total = line.match(/of its (\d+) core skills/)?.[1];
+    if (total) assert.equal(Number(total), core.get(f).size, `${f}: core skill total`);
+    for (const [, n, other] of line.matchAll(/(\d+)(?: of its \d+ core skills)? with \[[^\]]+\]\(([a-z-]+\.md)\)/g)) {
+      const shared = [...core.get(f)].filter((id) => core.get(other)?.has(id)).length;
+      assert.equal(Number(n), shared, `${f}: shares ${shared}, not ${n}, core skills with ${other}`);
+    }
+  }
 });

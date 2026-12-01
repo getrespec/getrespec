@@ -70,6 +70,7 @@ In Claude Code these run as `/respec <command>`. In other agents (Codex, Cursor,
 | `plan` | Preference interview, coverage map, and personal curriculum (or refine an existing one) | `flows/plan.md` |
 | `next` | Next step (lesson, quiz, review, assignment) | `flows/next.md` |
 | `submit` | Assignment evaluation | `flows/submit.md` |
+| `customer` | Virtual customer sessions for a capstone that uses a scenario: discovery call, then demo and pushback | `flows/customer.md` |
 | `dossier [<module-id>]` | Interview dossier for a passed assignment: one HTML file and a PDF copy to send with job applications | `flows/dossier.md` |
 | `dashboard` | Open the local dashboard app | `flows/dashboard.md` |
 | `update-trends` | Refresh role and job-market data from the web | `flows/update-trends.md` |
@@ -84,6 +85,7 @@ data/resources/curricula.md   External resources and curricula
 data/language/<code>.md       Writing guide for a learner language; _template.md is the structure for new ones
 data/skills.md                Skill catalog: every skill once, with a stable ID, prerequisites, outcomes by depth, and how to check it
 data/roles/<role-id>.md       Role pack: which catalog skills one role asks for (priority, posting counts, depth), from sourced postings; see data/roles/README.md
+data/scenarios/<id>.md        Virtual customer scenario for customer-facing capstones (flows/customer.md); see data/scenarios/README.md
 flows/                        Flow definitions
 examples/learner-demo/         A sample learner folder; its state.json is the reference format
 scripts/serve.mjs             Local dashboard server (read-only)
@@ -114,6 +116,7 @@ learner/                      Learner-specific; never committed
     review.md                 Re-teaching of missed topics
     assignment.md             Assignment and rubric
     work/                     The learner's assignment work
+    customer/                 Virtual customer transcripts: discovery.md, demo.md (flows/customer.md)
     evaluation.md             Evaluation report (readable)
     evaluation.json           The same, structured (see Structured files)
 ```

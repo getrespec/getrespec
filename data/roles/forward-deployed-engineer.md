@@ -1,6 +1,7 @@
 ---
 role: forward-deployed-engineer
 title: Forward-Deployed Engineer
+family: customers
 status: researched
 last_researched: 2026-11-24
 postings_reviewed: 18
@@ -40,6 +41,8 @@ Other titles for the same work:
 - Full-Stack Software Engineer (Forward Deployed) (Scale AI)
 
 **Contradicts roles.md:** the definition there still holds. Two things are missing from it: an internal variant also exists (MeridianLink's FDE embeds with the company's own business teams, [P10](#postings-reviewed)), and MCP servers and agent packaging (skills, sub-agents, harnesses) now show up as deliverables in their own right.
+
+**Neighbours:** shares 11 of its 16 core skills with [AI Engineer](ai-engineer.md) and 11 with [AI Solutions Engineer](ai-solutions-engineer.md).
 
 ## Postings reviewed
 
@@ -171,7 +174,7 @@ The prerequisites above set the order. A typical path for a backend or full-stac
 3. Agents and safety: `agent.loops` → `quality.guardrails` → the `sec` skills (with `eng.auth`) → `agent.mcp`.
 4. Running in production: `quality.observability` → `quality.cost-latency`.
 5. Breadth: `rag.design` → `agent.packaging` → `eng.deploy` and `eng.frontend` where needed.
-6. Capstone: a "customer deployment" with a discovery note, scope, eval report, runbook, demo and field report.
+6. Capstone: a "customer deployment" with the [Larkspur Freight](../scenarios/larkspur-freight.md) scenario and its virtual customer: a discovery call, a scope, the pipeline with an eval report and a runbook, a demo on messy data with pushback, and a field report.
 7. Optional: `ml.fine-tuning` and `work.domain`.
 
 Start the customer skills with the first assignment instead of leaving them for the end. Every assignment begins with a short problem statement and success criteria (`work.problem-framing`, `work.delivery`) and ends with a handover note (`work.docs`). Postings rank these skills as high as the engineering ones, and they only improve with practice.
@@ -221,5 +224,9 @@ Smaller companies hiring: UiPath (Paris), Enode (remote Europe), Kong (UK), Hand
 
 ## Changelog
 
+- 2026-12-01: capstone uses the Larkspur Freight virtual customer scenario.
+- 2026-12-01: `family` added; Neighbours line (core skills shared with the nearest packs).
+- 2026-12-01: Neighbours line updated for the new `ai-agent-engineer` pack.
+- 2026-12-01: Neighbours line updated for the new `ai-solutions-engineer` pack.
 - 2026-11-27: skill tree moved to the shared catalog (`data/skills.md`). Rows now point to catalog IDs; old IDs are in the `Was` column. Split: A1 into `llm.behavior` + `llm.model-choice`, B2 into `agent.loops` + `agent.human-approval`, B4 into `rag.design` + `rag.search`, C3 into three `sec` skills, D6 into `eng.deploy` + `eng.kubernetes` + `eng.iac`, E1 into `dev.directing` + `dev.verify-output` + `dev.lifecycle`. Counts and priorities unchanged.
 - 2026-11-24: first version, from 18 postings.

@@ -55,7 +55,7 @@ export type State = {
     target_postings?: TargetPosting[];
   };
   placement?: { date?: string; known?: string[]; partial?: string[]; unknown?: string[] };
-  target_role?: { id: string; title: string; chosen_at?: string; reason?: string } | null;
+  target_role?: { id: string; family?: string; title: string; chosen_at?: string; reason?: string } | null;
   curriculum?: {
     created_at?: string | null;
     phases?: { id: string; title: string }[];

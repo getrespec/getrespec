@@ -1,6 +1,7 @@
 ---
 role: ai-product-engineer
 title: AI Product Engineer
+family: building
 status: researched
 last_researched: 2026-11-25
 postings_reviewed: 9
@@ -17,6 +18,8 @@ What someone in this role is expected to know, how important each skill is, in w
 For a frontend developer this means the move is wider than "learn the AI layer": backend, data, and operations gaps matter as much.
 
 Other titles for the same work: Applied AI Product Engineer, Product Engineer (at AI companies), Full Stack AI Engineer, AI-Native Software Engineer.
+
+**Neighbours:** shares 13 of its 21 core skills with [AI Engineer](ai-engineer.md) and 11 with [AI Agent Engineer](ai-agent-engineer.md).
 
 ## Postings reviewed
 
@@ -154,6 +157,8 @@ Evals (`quality.evals`) come early on purpose: postings treat measuring quality 
 
 ## Changelog
 
+- 2026-12-01: `family` added; Neighbours line (core skills shared with the nearest packs).
+- 2026-12-01: Neighbours line updated for the new `ai-agent-engineer` pack.
 - 2026-11-27: skill tree moved to the shared catalog (`data/skills.md`). Rows now point to catalog IDs; old IDs are in the `Was` column. Split: B2 into `agent.loops` + `agent.human-approval`, B3 into `rag.design` + `rag.search`, D1 into `eng.frontend` + `eng.typescript`, C3 into the four `sec` skills, E1 into `dev.directing` + `dev.verify-output` + `dev.tests-gate`. Counts and priorities unchanged; `eng.python` marked `basic`.
 - 2026-11-25: all nine postings re-read in full (P8 and P9 had been partly read). Counts updated: B2 6→8, B3 2→3, C1 5→6, D1 6→7, D2 9→8 explicit (P4 implied), D5 7→9, E1 5→6. Priorities unchanged. Added "Re-check 2026-11-25".
 - 2026-11-24: A1 reworded to follow current provider docs (sampling settings are restricted on many current models); same ID and priority.

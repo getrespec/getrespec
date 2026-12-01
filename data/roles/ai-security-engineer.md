@@ -1,6 +1,7 @@
 ---
 role: ai-security-engineer
 title: AI Security Engineer
+family: quality-security
 status: researched
 last_researched: 2026-11-24
 postings_reviewed: 13
@@ -26,6 +27,8 @@ The title covers three different jobs. In the 13 postings reviewed:
 **Where a security background is expected:** 8 of 13 postings ask for prior security, appsec, or offensive experience (P1 5+ years, P3 5+, P5 5–7, P6 4+; P4, P7, P8, P10 without a number). Exceptions: P2 asks for software and platform engineering with AI security as a plus; P9 says "cyber security background is welcome, but not required". So for a developer the realistic routes are (1) a platform/tooling role like P2, (2) an AppSec or product-security role first, then AI security, or (3) owning security of the AI features on their current team. Postings rarely say this, but nearly every "core" skill below sits on ordinary application security.
 
 Other titles for the same work: Security Engineer, AI Security; Agent Security Engineer; AI Software Security Engineer; Security Engineer, Applied AI; AI Red Team Engineer (offensive variant); ML Engineer, AI Security (defences variant).
+
+**Neighbours:** shares 8 of its 17 core skills with [AI Engineer](ai-engineer.md) and 8 with [AI Agent Engineer](ai-agent-engineer.md).
 
 ## Postings reviewed
 
@@ -152,5 +155,7 @@ Prerequisites above define the order.
 
 ## Changelog
 
+- 2026-12-01: `family` added; Neighbours line (core skills shared with the nearest packs).
+- 2026-12-01: Neighbours line updated for the new `ai-agent-engineer` pack.
 - 2026-11-27: skill tree moved to the shared catalog (`data/skills.md`). Rows now point to catalog IDs; old IDs are in the `Was` column. Split: A1 into five builder skills at `basic` depth (`agent.tool-use`, `agent.loops`, `rag.design`, `agent.memory`, `agent.mcp`). B2 is `eng.auth` at `deep`; F3 is `work.stakeholders`. Counts and priorities unchanged.
 - 2026-11-24: first version, from 13 postings.
