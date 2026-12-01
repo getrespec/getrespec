@@ -32,7 +32,7 @@ Roles are grouped by the direction of the work. `/respec role` settles the famil
 | Family | ID | The work | Roles |
 |---|---|---|---|
 | Your role, AI-fluent | `ai-fluent` | Same title; AI tools and LLM features become part of the job | `ai-fluent-developer` |
-| Building LLM applications | `building` | Building products and features on top of models: APIs, RAG, agents, evals | `ai-engineer`, `ai-product-engineer` |
+| Building LLM applications | `building` | Building products and features on top of models: APIs, RAG, agents, evals | `ai-engineer`, `ai-product-engineer`, `ai-agent-engineer` |
 | Working with customers | `customers` | Finding out what a customer needs, scoping it, building or advising, and handing it over | `forward-deployed-engineer`, `ai-consultant` |
 | Platform and data | `platform-data` | Training, serving and running models, and the data and infrastructure under them | `ml-engineer` |
 | Quality and security | `quality-security` | Making AI systems trustworthy: testing, evaluation, attack and defence | `ai-security-engineer`, `ai-test-engineer` |
@@ -148,6 +148,28 @@ Postings for "Yapay Zeka Mühendisi" appear on kariyer.net and techcareer.net in
 
 ---
 
+## ai-agent-engineer — AI Agent Engineer
+
+**Family:** Building LLM applications
+
+**Definition:** Builds LLM agents that do work rather than only answer: they read a company's data, call tools and internal systems over APIs and MCP, run multi-step workflows, and hand consequential actions to a person. The job is the loop around the model: tools, context, memory, evals of agent behaviour, and permissions. Three variants share the title: building an agent platform or harness (most postings), building agents that take over one team's process, and deploying agents for customers (the [FDE](../roles/forward-deployed-engineer.md) job under another title). It's AI Engineer narrowed to agents: 16 of its 18 core skills are core there too ([role pack](../roles/ai-agent-engineer.md), 13 postings, 2026-11/12).
+
+**Variant titles:** Agentic AI Engineer, AI Agent Developer, Software Engineer (Agents), Applied AI Engineer (Agent Capabilities), AI Engineer (Agentic Platform), AI Agent Geliştiricisi (TR).
+
+**Demand signals**
+| Signal | Value | Scope | Type | Source | Date |
+|---|---|---|---|---|---|
+| "AI Agent Engineer" listings, average salary | USD 111,552/year; 74% full time, 33% remote | US | salary | [ZipRecruiter](https://www.ziprecruiter.com/Jobs/Ai-Agent-Engineer) (evidence: weak, aggregator) | 2026-11 |
+| Reviewed postings naming MCP / agent evals | 7 of 13 / 9 of 13 | global, 13 postings | qualitative | [role pack](../roles/ai-agent-engineer.md) | 2026-12 |
+
+**Market notes — Turkey:** QNB Türkiye "AI Engineer / AI Agent Developer" (Istanbul, posted 2026-11-05, open on 2026-12-01); earlier in 2026 Konelsis "AI Agent Geliştiricisi" (Ankara, closed) and ING Hubs Türkiye "Principal Agentic AI Engineer". Indeed Türkiye shows about 26 "AI Agent Developer" listings (2026-12-01; evidence: weak). Banks are the main posters.
+
+**Typical skills:** agent loops and orchestration, tool design, agent evals (task success, tool-call checks, simulations), MCP, context engineering, retrieval over company data, approval steps and least-privilege permissions, tracing, memory and multi-agent hand-offs, skills and harnesses, integrations with enterprise systems, Python (TypeScript in full-stack postings), building with coding agents. Full skill tree in the [role pack](../roles/ai-agent-engineer.md).
+
+**For whom:** Backend and full-stack developers who like making systems act on their own more than building interfaces; the next step for anyone who has done the AI Engineer pack.
+
+---
+
 ## ai-security-engineer — AI Security Engineer
 
 **Family:** Quality and security
@@ -251,6 +273,7 @@ Roles not yet confirmed by two independent sources, or with unclear volume:
 
 ## Changelog
 
+- **2026-12-01** – New role `ai-agent-engineer` (Building LLM applications) with a pack (13 postings): AI Engineer narrowed to agents.
 - **2026-12-01** – New role `ai-test-engineer` (Quality and security) with a pack (15 postings). "AI Evaluation Engineer" leaves the watchlist: its postings are the evaluation variant of `ai-test-engineer`.
 - **2026-12-01** – Roles grouped into five families (new `Families` section; every role names its family). Customer-facing and advisory roles get role packs too, reversing the 2026-11-24 rule; `ai-consultant` keeps its short entry until its pack is researched.
 - **2026-11-24** – Role packs for `ai-engineer` (22 postings), `forward-deployed-engineer` (18), `ai-fluent-developer` (28), and `ml-engineer` (23); their sections updated from the packs. New role `ai-security-engineer` (CyberSN and SANS) with a pack (13 postings). FDE demand figures updated to Lightcast via CNBC (2026-10). Role packs now cover only roles where the main work is writing software; `ai-consultant` stays without one.

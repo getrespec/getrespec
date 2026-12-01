@@ -28,7 +28,7 @@ The title covers three different jobs. In the 13 postings reviewed:
 
 Other titles for the same work: Security Engineer, AI Security; Agent Security Engineer; AI Software Security Engineer; Security Engineer, Applied AI; AI Red Team Engineer (offensive variant); ML Engineer, AI Security (defences variant).
 
-**Neighbours:** shares 8 of its 17 core skills with [AI Engineer](ai-engineer.md) and 5 with [AI Product Engineer](ai-product-engineer.md).
+**Neighbours:** shares 8 of its 17 core skills with [AI Engineer](ai-engineer.md) and 8 with [AI Agent Engineer](ai-agent-engineer.md).
 
 ## Postings reviewed
 
@@ -156,5 +156,6 @@ Prerequisites above define the order.
 ## Changelog
 
 - 2026-12-01: `family` added; Neighbours line (core skills shared with the nearest packs).
+- 2026-12-01: Neighbours line updated for the new `ai-agent-engineer` pack.
 - 2026-11-27: skill tree moved to the shared catalog (`data/skills.md`). Rows now point to catalog IDs; old IDs are in the `Was` column. Split: A1 into five builder skills at `basic` depth (`agent.tool-use`, `agent.loops`, `rag.design`, `agent.memory`, `agent.mcp`). B2 is `eng.auth` at `deep`; F3 is `work.stakeholders`. Counts and priorities unchanged.
 - 2026-11-24: first version, from 13 postings.
