@@ -13,14 +13,14 @@ A role pack is the detailed, sourced skill map for one target role: what the rol
 | [forward-deployed-engineer](forward-deployed-engineer.md) | researched | 2026-11-24 |
 | [ml-engineer](ml-engineer.md) | researched | 2026-11-24 |
 
-Packs exist only for roles where the main work is writing software (decided 2026-11-24); advisory roles such as `ai-consultant` stay in `roles.md` without one. Roles in `roles.md` without a pack fall back to their "Typical skills" line and a search of current postings; the agent should say so when it plans.
+Every role in `roles.md` gets a pack, customer-facing and advisory roles included (decided 2026-12-01; from 2026-11-24 packs covered only roles whose main work is writing software). Roles in `roles.md` without a pack yet (today `ai-consultant`) fall back to their "Typical skills" line and a search of current postings; the agent should say so when it plans.
 
 ## Format
 
 Start from [`_template.md`](_template.md). A pack has:
 
-- **Front matter:** `role` (the id from `roles.md`), `title`, `status` (`draft` or `researched`), `last_researched`, `postings_reviewed`.
-- **The role today:** what the work is, other titles it's posted under, and anything that contradicts the short definition in `roles.md`.
+- **Front matter:** `role` (the id from `roles.md`), `title`, `family` (an ID from the Families table in `roles.md`), `status` (`draft` or `researched`), `last_researched`, `postings_reviewed`.
+- **The role today:** what the work is, other titles it's posted under, anything that contradicts the short definition in `roles.md`, and a **Neighbours** line: the two packs that share the most of its `core` skills, with the counts ("shares 13 of its 20 core skills with …"). A skill counts as shared when it is `core` in both packs; `test/skills.test.mjs` checks the numbers.
 - **Postings reviewed:** every posting the skill counts come from, with link, date, and where it was read. At least 10 postings (8 if the role is rare, and say so), from more than one market when possible.
 - **Skill tree:** one row per catalog skill the role asks for, grouped by catalog area or by the role's own areas: the catalog ID, a short name, its priority in this role, how many of the reviewed postings ask for it, its depth (`basic`, `working`, `deep`), and what this role adds to the catalog's outcomes ("In this role"). Packs keep a `Was` column with their old ID (`A1`, `B2`…) until the release after v0.3.0; an old ID on several rows was split.
 - **Learning order:** a typical path through the prerequisites, with any reason to deviate.
@@ -29,6 +29,7 @@ Start from [`_template.md`](_template.md). A pack has:
 
 ## Rules
 
+- **A role must say what's different.** Titles may overlap heavily in skills, but "The role today" names at least one real difference from its nearest pack, from the postings: who the customer is, what is shipped, the seniority, the depth of a shared skill, or the day-to-day. If the postings show none, the title becomes an "other title" of that pack instead.
 - **Priority** follows the evidence: `core` = in at least half of the reviewed postings, or part of the role's definition; `important` = in 3 or more; `advanced` = in 1–2, or only in senior/staff postings. Say when a skill is expected but rarely written down.
 - **Never invent postings or counts.** If a posting was only partly read, mark it and treat counts as a lower bound.
 - **Name standards with their version** (e.g. "OWASP Top 10 for LLM Applications 2026, LLM10:2026 Improper Output Handling"). Numbering changes between versions.

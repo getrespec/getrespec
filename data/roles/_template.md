@@ -1,6 +1,7 @@
 ---
 role: <id from data/market/roles.md>
 title: <Role title>
+family: <family ID from the Families table in data/market/roles.md>
 status: draft
 last_researched: YYYY-MM-DD
 postings_reviewed: 0
@@ -10,7 +11,9 @@ postings_reviewed: 0
 
 ## The role today
 
-<What people in this role actually do, in 3–5 sentences. Other titles it's posted under. Anything that contradicts roles.md.>
+<What people in this role actually do, in 3–5 sentences. Other titles it's posted under. Anything that contradicts roles.md. What makes it a choice of its own next to its nearest pack, from the postings.>
+
+**Neighbours:** shares <n> of its <N> core skills with [<Role>](<id>.md) and <m> with [<Role>](<id>.md).
 
 ## Postings reviewed
 

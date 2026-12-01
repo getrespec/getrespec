@@ -1,6 +1,7 @@
 ---
 role: ai-engineer
 title: AI Engineer
+family: building
 status: researched
 last_researched: 2026-11-24
 postings_reviewed: 22
@@ -25,6 +26,8 @@ Python dominates: 17 postings require it, and 2 more accept Python or TypeScript
 Other titles for the same work: Applied AI Engineer, LLM Engineer, AI/LLM Engineer, AI Software Engineer, Software Engineer (Generative AI), Agentic AI Engineer, Yapay Zeka Mühendisi (TR). Customer-facing variants overlap with Forward-Deployed Engineer (P19, P21). For the full-stack, interface-heavy variant see the [AI Product Engineer pack](ai-product-engineer.md).
 
 Compared with `roles.md`: the definition holds, but its "Typical skills" line leads with LangChain, RAG and PyTorch. In these postings PyTorch is required only in the ML-hybrid and classic-ML variants (4/22), while agents (19/22), evals (16/22), and RAG (15/22) lead.
+
+**Neighbours:** shares 13 of its 20 core skills with [AI Product Engineer](ai-product-engineer.md) and 11 with [Forward-Deployed Engineer](forward-deployed-engineer.md).
 
 ## Postings reviewed
 
@@ -199,5 +202,6 @@ As in the AI Product Engineer pack, Turkish postings ask for daily coding-agent 
 
 ## Changelog
 
+- 2026-12-01: `family` added; Neighbours line (core skills shared with the nearest packs).
 - 2026-11-27: skill tree moved to the shared catalog (`data/skills.md`). Rows now point to catalog IDs; old IDs are in the `Was` column. Split: F1 into `work.problem-framing` and `work.stakeholders`, E2 into `eng.backend` and `eng.integration`, D3 into the four `sec` skills, F2 into `dev.directing` and `dev.verify-output`, G3 into `ml.classical` and `ml.pytorch`. Counts and priorities unchanged; `quality.evals` marked `deep`, `ml.transformers` `basic`.
 - 2026-11-24: first version, from 22 postings (11 markets).

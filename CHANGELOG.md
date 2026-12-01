@@ -15,6 +15,7 @@ To update an existing copy, run `/respec update` in your agent. Your `learner/` 
 - In a concept, bold text in the middle of a paragraph ("…, **not** this") no longer breaks the paragraph apart as if it were a label.
 
 ### Added
+- Roles come in families: building LLM applications, working with customers, platform and data, quality and security, and the AI-fluent version of your current role. `/respec role` now helps you pick a direction first, then compares only the roles in that family. Each role pack names its nearest roles and how many core skills they share, so you can see what a later switch keeps. `target_role` in your state records the family.
 - Dashboard: a light/dark button in the top-right corner. Your pick is kept in the browser; until you pick, the dashboard follows your system theme.
 - Terminal dashboard: `node scripts/tui.mjs` is the dashboard as a terminal app, for a second terminal or a split pane next to your agent. It updates live; tabs for the overview, curriculum, reviews and activity; open a module to read its lesson, quiz, assignment, evaluation and files; search and filter the curriculum, copy your next command, or open a page in the web dashboard. Needs Node 22 or later.
 

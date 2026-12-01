@@ -1,6 +1,7 @@
 ---
 role: ml-engineer
 title: Machine Learning Engineer
+family: platform-data
 status: researched
 last_researched: 2026-11-24
 postings_reviewed: 23
@@ -25,6 +26,8 @@ LLMs have entered the role, but as one more component: 5 of 23 postings require 
 **Honest note on entry:** almost every posting asks for years of production ML experience (2+ to 5+ years; 13 of 23 have "Senior" in the title). A developer without ML experience should expect to enter through an MLOps-leaning role or by moving into ML inside their current company, with a portfolio of shipped, monitored models, rather than straight into a senior modelling role.
 
 Other titles for the same work: MLOps Engineer, ML Platform Engineer, Applied ML Engineer, AI/ML Engineer, Makine Öğrenmesi Mühendisi (TR). "AI Engineer" sometimes means this role and sometimes LLM application work (see `ai-engineer` in `data/market/roles.md`).
+
+**Neighbours:** none of its 13 core skills is core in another pack. It works on the models themselves; the other packs build on models through APIs. The closest is [AI Engineer](ai-engineer.md), whose ML-hybrid postings ask for PyTorch.
 
 ## Postings reviewed
 
@@ -182,5 +185,6 @@ A typical path for a backend or full-stack developer:
 
 ## Changelog
 
+- 2026-12-01: `family` added; Neighbours line (core skills shared with the nearest packs).
 - 2026-11-27: skill tree moved to the shared catalog (`data/skills.md`). Rows now point to catalog IDs; old IDs are in the `Was` column. Split: C3 into `rag.design` + `rag.search`, D1 into `eng.sql` + `ml.data-processing`, F4 into `dev.lifecycle` + `dev.verify-output`. The "Skip" notes moved to "In this role". Counts and priorities unchanged.
 - 2026-11-24: first version, from 23 postings.

@@ -4,7 +4,7 @@
 
 If you can't search the web, tell the learner and stop; never invent data. This is research, not a quick lookup: read the sources themselves, not only search snippets.
 
-**Scope (decided 2026-11-24):** Respec covers roles where the main work is writing software. Roles that are mostly advisory or process work (e.g. `ai-consultant`) stay in `roles.md` as a short entry but get no role pack.
+**Scope (decided 2026-12-01):** Respec covers AI-era roles a software developer can move into, customer-facing and advisory ones included. Every role belongs to one family in `roles.md`. A role without a pack yet (e.g. `ai-consultant`) keeps a short entry until its pack is researched.
 
 ## 1. Read the current files
 Read `data/market/roles.md` (keep the "How to read" rules exactly), `data/roles/README.md`, `data/skills.md`, and every pack in `data/roles/`. Note each pack's `last_researched` date.
