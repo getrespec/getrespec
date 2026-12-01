@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-11-24
+last_updated: 2026-12-01
 ---
 
 # AI-Era Roles: Demand and Transition Map
@@ -25,7 +25,23 @@ last_updated: 2026-11-24
 
 ---
 
+## Families
+
+Roles are grouped by the direction of the work. `/respec role` settles the family first, then compares the roles inside it. Each role pack names its nearest roles and how many core skills they share.
+
+| Family | ID | The work | Roles |
+|---|---|---|---|
+| Your role, AI-fluent | `ai-fluent` | Same title; AI tools and LLM features become part of the job | `ai-fluent-developer` |
+| Building LLM applications | `building` | Building products and features on top of models: APIs, RAG, agents, evals | `ai-engineer`, `ai-product-engineer` |
+| Working with customers | `customers` | Finding out what a customer needs, scoping it, building or advising, and handing it over | `forward-deployed-engineer`, `ai-consultant` |
+| Platform and data | `platform-data` | Training, serving and running models, and the data and infrastructure under them | `ml-engineer` |
+| Quality and security | `quality-security` | Making AI systems trustworthy: testing, evaluation, attack and defence | `ai-security-engineer` |
+
+---
+
 ## ai-fluent-developer — AI-fluent version of your current role
+
+**Family:** Your role, AI-fluent
 
 **Definition:** The title stays the same (Frontend, Backend, Fullstack, Software Developer); the difference is using AI tools and LLM integrations as a natural part of the job ([role pack](../roles/ai-fluent-developer.md), 28 postings, 2026-11).
 
@@ -47,6 +63,8 @@ last_updated: 2026-11-24
 ---
 
 ## ai-engineer — AI Engineer / Applied AI Engineer
+
+**Family:** Building LLM applications
 
 **Definition:** An engineer who integrates existing models (especially LLMs) into products. In 22 postings read on 2026-11-24, 17 were LLM-application work (APIs, RAG, tool use and agents, evals, guardrails, production), 3 mixed it with model training, 1 was classic deep learning, and 1 AI enablement; a growing share builds internal agents for sales, support, and operations teams ([role pack](../roles/ai-engineer.md)). The title doesn't describe a single job: the range runs from customer-facing advisory roles to ML roles requiring PyTorch, with product engineering on LLM APIs in between ([GreatFrontEnd](https://www.greatfrontend.com/blog/frontend-developer-to-ai-engineer), 2026-10). The 2026 expectation: agent design, RAG architecture, fine-tuning when it makes sense, eval pipelines, observability, and deployment ([ODSC](https://opendatascience.com/your-company-promised-to-reskill-you-for-ai-most-wont/)).
 
@@ -85,6 +103,8 @@ Postings for "Yapay Zeka Mühendisi" appear on kariyer.net and techcareer.net in
 
 ## forward-deployed-engineer — Forward-Deployed Engineer (FDE)
 
+**Family:** Working with customers
+
 **Definition:** An engineer who scopes, builds, and ships production software inside the customer's environment, on the customer's data and workflows. Expected to move comfortably between a codebase and a client meeting. Born from Palantir's model; growth is driven by companies such as Anthropic, OpenAI, Palantir, and Stripe. In 2026 postings at AI companies the FDE ships LLM agents and workflows connected to the customer's systems and owns discovery, scoping, evals, and handover as well as the build; an internal variant, embedded with the company's own business teams, also exists ([role pack](../roles/forward-deployed-engineer.md), 18 postings, 2026-11).
 
 **Variant titles:** Applied AI Engineer, AI Solutions Deployment Engineer, Forward Deployed Software Engineer (FDSE), Forward Deployed AI Engineer, Frontier Agents Engineer (Scale AI), Agent Deployment Engineer (Decagon). The non-engineering half of the job is often posted separately as Deployment Strategist, AI Deployment Manager, or Deployment Lead.
@@ -109,6 +129,8 @@ Postings for "Yapay Zeka Mühendisi" appear on kariyer.net and techcareer.net in
 
 ## ai-product-engineer — AI Frontend / AI Product Engineer
 
+**Family:** Building LLM applications
+
 **Definition:** A full-stack product engineer who owns AI features end to end: the interface, the backend and data around the model, the agents and tools, the evals and guardrails, and running it in production. Postings titled "AI Product Engineer" in late 2026 ask for full-stack ownership and product sense, not only the user-facing layer ([role pack](../roles/ai-product-engineer.md), 9 postings, 2026-11). **There's no standard title**; the same work shows up as "Applied AI Product Engineer", "Product Engineer" (at AI companies), "Full Stack AI Engineer", or "AI-native Software Engineer" ([GreatFrontEnd](https://www.greatfrontend.com/blog/frontend-developer-to-ai-engineer), 2026-10).
 
 **Demand signals**
@@ -127,6 +149,8 @@ Postings for "Yapay Zeka Mühendisi" appear on kariyer.net and techcareer.net in
 ---
 
 ## ai-security-engineer — AI Security Engineer
+
+**Family:** Quality and security
 
 **Definition:** A security engineer who secures the LLM applications and agents a company builds or adopts: threat-models them, tests them adversarially (prompt injection, tool abuse, data exfiltration), and builds the controls around them, above all what an agent is allowed to do (scoped credentials, least privilege, approval for high-impact actions, limits on tools and data egress). Postings split into engineering (most), red teaming, research/ML defences, and governance; most expect prior security or AppSec experience ([role pack](../roles/ai-security-engineer.md), 13 postings, 2026-11).
 
@@ -160,6 +184,8 @@ Postings for "Yapay Zeka Mühendisi" appear on kariyer.net and techcareer.net in
 
 ## ai-consultant — AI Consultant / Strategist
 
+**Family:** Working with customers
+
 **Definition:** Helps organizations plan and roll out AI solutions. Less code, more analysis, communication, and process design.
 
 **Demand signals**
@@ -172,6 +198,8 @@ Postings for "Yapay Zeka Mühendisi" appear on kariyer.net and techcareer.net in
 ---
 
 ## ml-engineer — Machine Learning Engineer
+
+**Family:** Platform and data
 
 **Definition:** Trains, evaluates, and ships models to production and keeps them healthy: serving, pipelines, monitoring, retraining. In late-2026 postings the production side (deployment 18/23, monitoring 15/23) is asked for more often than modelling theory. The title covers three jobs: production/applied ML (most common), MLOps/ML platform (open to backend and SRE backgrounds), and model training/LLM adaptation (fine-tuning, post-training, GPU clusters). The modelling side requires a math and deep learning foundation ([role pack](../roles/ml-engineer.md), 23 postings, 2026-11).
 
@@ -202,6 +230,7 @@ Roles not yet confirmed by two independent sources, or with unclear volume:
 
 ## Changelog
 
+- **2026-12-01** – Roles grouped into five families (new `Families` section; every role names its family). Customer-facing and advisory roles get role packs too, reversing the 2026-11-24 rule; `ai-consultant` keeps its short entry until its pack is researched.
 - **2026-11-24** – Role packs for `ai-engineer` (22 postings), `forward-deployed-engineer` (18), `ai-fluent-developer` (28), and `ml-engineer` (23); their sections updated from the packs. New role `ai-security-engineer` (CyberSN and SANS) with a pack (13 postings). FDE demand figures updated to Lightcast via CNBC (2026-10). Role packs now cover only roles where the main work is writing software; `ai-consultant` stays without one.
 - **2026-11-20** – `ai-product-engineer`: definition and typical skills updated from 9 current postings (the role is now full-stack, not frontend-only); links to the new role pack `data/roles/ai-product-engineer.md`. OWASP references updated to the 2026 edition.
 - **2026-11-18** – Translated to English; Turkey data moved into per-role "Market notes". Role id `ai-yetkin-gelistirici` renamed to `ai-fluent-developer`.

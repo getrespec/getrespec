@@ -40,6 +40,7 @@
   },
   "target_role": {
     "id": "ai-engineer",
+    "family": "building",
     "title": "Applied AI Engineer",
     "chosen_at": "2026-11-02",
     "reason": "I want to use my interface experience while learning the model layer."

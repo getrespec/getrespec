@@ -1,6 +1,7 @@
 ---
 role: ai-fluent-developer
 title: AI-fluent developer
+family: ai-fluent
 status: researched
 last_researched: 2026-11-24
 postings_reviewed: 28
@@ -25,6 +26,8 @@ Senior postings add leading the team's adoption: mentoring, shared workflows, re
 **Compared with `roles.md`:** the definition holds. The "Typical skills" line lists LLM API integration next to directing agents as if they weighed the same, but the evidence puts directing and verifying agents first and product LLM integration second.
 
 Other titles for the same work: Software Engineer (AI-Native), Agentic Software Developer, Agentic-First Software Engineer, and titles that name the tools (for example "Fullstack Developer 2.0 (PHP + React + Cursor/Windsurf)"). In Turkey: "… (AI Odaklı)" or "Yazılım Geliştirici (… Yapay Zekâ …)".
+
+**Neighbours:** shares 3 of its 6 core skills with [AI Product Engineer](ai-product-engineer.md) and 1 with [AI Engineer](ai-engineer.md).
 
 ## Postings reviewed
 
@@ -170,5 +173,6 @@ Prerequisites above define the order. A typical path: `dev.agent-basics` → `de
 
 ## Changelog
 
+- 2026-12-01: `family` added; Neighbours line (core skills shared with the nearest packs).
 - 2026-11-27: skill tree moved to the shared catalog (`data/skills.md`). Rows now point to catalog IDs; old IDs are in the `Was` column. Split: C2 into the four `sec` skills, D1 into `llm.api` + `llm.structured-output`, D2 into `agent.tool-use` + `agent.mcp`. Counts and priorities unchanged.
 - 2026-11-24: first version, from 28 postings.
