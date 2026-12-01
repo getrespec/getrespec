@@ -34,7 +34,7 @@ Roles are grouped by the direction of the work. `/respec role` settles the famil
 | Your role, AI-fluent | `ai-fluent` | Same title; AI tools and LLM features become part of the job | `ai-fluent-developer` |
 | Building LLM applications | `building` | Building products and features on top of models: APIs, RAG, agents, evals | `ai-engineer`, `ai-product-engineer`, `ai-agent-engineer` |
 | Working with customers | `customers` | Finding out what a customer needs, scoping it, building or advising, and handing it over | `forward-deployed-engineer`, `ai-solutions-engineer`, `ai-consultant` |
-| Platform and data | `platform-data` | Training, serving and running models, and the data and infrastructure under them | `ml-engineer`, `llmops-engineer` |
+| Platform and data | `platform-data` | Training, serving and running models, and the data and infrastructure under them | `ml-engineer`, `llmops-engineer`, `ai-data-engineer` |
 | Quality and security | `quality-security` | Making AI systems trustworthy: testing, evaluation, attack and defence | `ai-security-engineer`, `ai-test-engineer` |
 
 ---
@@ -307,6 +307,28 @@ Postings for "Yapay Zeka Mühendisi" appear on kariyer.net and techcareer.net in
 
 ---
 
+## ai-data-engineer — AI Data Engineer
+
+**Family:** Platform and data
+
+**Definition:** A data engineer whose consumers are LLMs and agents: turns unstructured content into clean, structured, searchable data, builds the ingestion, chunking, embedding and indexing pipelines behind retrieval, gives agents governed access to company data, and measures whether the data is good enough to trust. Underneath it is ordinary data engineering (SQL, Spark or a lakehouse, pipelines, governance). Evidence is thin: 9 open postings with the title, read 2026-12-01, and they mean three different jobs ([role pack](../roles/ai-data-engineer.md)).
+
+**Variant titles:** GenAI Data Engineer, Data Engineer – GenAI, AI & Data Engineer, Data Engineer (AI & Agents).
+
+**Demand signals**
+| Signal | Value | Scope | Type | Source | Date |
+|---|---|---|---|---|---|
+| Data engineering postings asking for LLM engineering | 3% → 12% in one quarter | not stated | growth | [datadriven.io](https://datadriven.io/blog/data-engineer-skills-are-changing-fast-in-2026) (evidence: weak, blog) | 2026 |
+| Open postings titled AI Data Engineer readable on one day | 9 | global | qualitative | [role pack](../roles/ai-data-engineer.md) | 2026-12 |
+
+**Market notes — Turkey:** no posting titled "AI Data Engineer" found (web search, 2026-12-01). Bank and telecom "Veri Mühendisi" postings increasingly mention LLM or GenAI projects.
+
+**Typical skills:** LLM extraction from PDFs and web pages, chunking, embeddings and vector indexes, hybrid search; Spark, Databricks or Snowflake, SQL, Python; scheduled and streaming pipelines; governance and access for agents; extraction accuracy and retrieval recall measured on labelled sets. Full skill tree in the [role pack](../roles/ai-data-engineer.md).
+
+**For whom:** Data engineers adding the AI layer, and backend developers who like data more than UI.
+
+---
+
 ## Watchlist
 
 Roles not yet confirmed by two independent sources, or with unclear volume:
@@ -317,6 +339,7 @@ Roles not yet confirmed by two independent sources, or with unclear volume:
 
 ## Changelog
 
+- **2026-12-01** – New role `ai-data-engineer` (Platform and data) with a pack (9 postings, marked thin evidence): data engineering for LLM and agent consumers.
 - **2026-12-01** – New role `llmops-engineer` (Platform and data) with a pack (15 postings): the platform other teams' LLM features stand on.
 - **2026-12-01** – New role `ai-solutions-engineer` (Working with customers) with a pack (18 postings): the technical half of selling an AI product.
 - **2026-12-01** – New role `ai-agent-engineer` (Building LLM applications) with a pack (13 postings): AI Engineer narrowed to agents.
