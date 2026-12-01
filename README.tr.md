@@ -90,6 +90,7 @@ Sonra:
 | `/respec plan` | Birkaç soru sorar ve seçtiğin rol için müfredat hazırlar (ya da mevcut müfredatını günceller) |
 | `/respec next` | Sıradaki adımı başlatır (ders, quiz, tekrar, ödev) |
 | `/respec submit` | Ödevini değerlendirir |
+| `/respec customer` | Müşteriyle çalışılan rollerin bitirme projesinde sanal müşteriyle görüştürür: önce tanışma ve ihtiyaç görüşmesi, sonra demo |
 | `/respec dossier` | Geçtiğin bir ödevden iş başvurusu için mülakat dosyası hazırlar |
 | `/respec dashboard` | Dashboard'u tarayıcıda açar |
 | `/respec update-trends` | Rol ve iş ilanı verilerini internetten günceller |

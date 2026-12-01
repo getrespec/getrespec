@@ -174,7 +174,7 @@ The prerequisites above set the order. A typical path for a backend or full-stac
 3. Agents and safety: `agent.loops` → `quality.guardrails` → the `sec` skills (with `eng.auth`) → `agent.mcp`.
 4. Running in production: `quality.observability` → `quality.cost-latency`.
 5. Breadth: `rag.design` → `agent.packaging` → `eng.deploy` and `eng.frontend` where needed.
-6. Capstone: a "customer deployment" with a discovery note, scope, eval report, runbook, demo and field report.
+6. Capstone: a "customer deployment" with the [Larkspur Freight](../scenarios/larkspur-freight.md) scenario and its virtual customer: a discovery call, a scope, the pipeline with an eval report and a runbook, a demo on messy data with pushback, and a field report.
 7. Optional: `ml.fine-tuning` and `work.domain`.
 
 Start the customer skills with the first assignment instead of leaving them for the end. Every assignment begins with a short problem statement and success criteria (`work.problem-framing`, `work.delivery`) and ends with a handover note (`work.docs`). Postings rank these skills as high as the engineering ones, and they only improve with practice.
@@ -224,6 +224,7 @@ Smaller companies hiring: UiPath (Paris), Enode (remote Europe), Kong (UK), Hand
 
 ## Changelog
 
+- 2026-12-01: capstone uses the Larkspur Freight virtual customer scenario.
 - 2026-12-01: `family` added; Neighbours line (core skills shared with the nearest packs).
 - 2026-12-01: Neighbours line updated for the new `ai-agent-engineer` pack.
 - 2026-12-01: Neighbours line updated for the new `ai-solutions-engineer` pack.

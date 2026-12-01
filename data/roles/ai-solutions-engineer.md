@@ -115,7 +115,7 @@ Each skill is defined once in [`data/skills.md`](../skills.md): what it is, its 
 
 Prerequisites in the catalog define the order.
 
-**From development:** `llm.behavior` → `llm.api` → `llm.prompt-context` → `llm.structured-output` → `quality.evals` → `agent.tool-use` → `agent.loops` → `rag.design` → `work.problem-framing` → `work.prototyping` → `work.stakeholders` → `work.presales` → `work.delivery` → `work.docs` → `work.field-signal` → capstone (a full sales cycle with a virtual customer: a discovery call that has to uncover what they didn't say, a demo on their problem, a proof-of-value plan with success criteria and a small eval, answers to their security and cost objections, and a handover note) → the `important` skills as the capstone needs them. The engineering skills stop at `working`; spend the time on the `work` skills.
+**From development:** `llm.behavior` → `llm.api` → `llm.prompt-context` → `llm.structured-output` → `quality.evals` → `agent.tool-use` → `agent.loops` → `rag.design` → `work.problem-framing` → `work.prototyping` → `work.stakeholders` → `work.presales` → `work.delivery` → `work.docs` → `work.field-signal` → capstone (a full sales cycle with a virtual customer, the [Larkspur Freight](../scenarios/larkspur-freight.md) scenario: a discovery call that has to uncover what they didn't say, a demo on their problem, a proof-of-value plan with success criteria and a small eval, answers to their security and cost objections, and a handover note) → the `important` skills as the capstone needs them. The engineering skills stop at `working`; spend the time on the `work` skills.
 
 **From a solutions or sales-engineering role without AI:** most `work` skills are known; check them in placement and start at `llm.behavior`. The AI part is the path above up to `rag.design`, plus `quality.evals`, which is how AI evaluations are won.
 
@@ -136,4 +136,5 @@ Prerequisites in the catalog define the order.
 
 ## Changelog
 
+- 2026-12-01: capstone uses the Larkspur Freight virtual customer scenario.
 - 2026-12-01: first version, from 18 postings. Added catalog skill `work.presales`.

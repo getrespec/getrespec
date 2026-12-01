@@ -83,6 +83,8 @@ Phase titles, module titles, objectives, `why`, and coverage notes are written i
 
 The capstone should mimic real work that job postings for the target role ask for (the learner's target postings first), set in `capstone_context`.
 
+**Virtual customer.** If the role pack's capstone uses a scenario from `data/scenarios/` (the roles in the "Working with customers" family), the capstone is that scenario at the learner's entry point, and `capstone_context` applies to an extra portfolio project only if the learner wants one. Say this in one sentence during the interview, without describing the scenario: the discovery call only measures something if the learner meets the customer fresh. In the module's `why`, link the role pack.
+
 `curriculum.skipped` is kept only for older states; new plans put known topics in `coverage` instead.
 
 ## 6. Confirmation

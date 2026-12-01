@@ -102,7 +102,7 @@ Each skill is defined once in [`data/skills.md`](../skills.md): what it is, its 
 
 Prerequisites in the catalog define the order.
 
-**From software development:** `llm.behavior` → `llm.api` → `llm.prompt-context` → `llm.structured-output` → `agent.tool-use` → `quality.evals` → `agent.loops` → `work.problem-framing` → `work.prototyping` → `work.delivery` → `work.docs` → `work.dev-content` → `work.field-signal` → `work.community` → `eng.devex` → capstone (pick one AI API or open-source AI tool and ship a quickstart, a sample app and a five-minute video; run a cold-start test with virtual developers who haven't seen the API and fix where they got stuck; give a short talk; answer a month of community questions; and write a friction report with three product recommendations) → `dev.directing`, `agent.mcp` and the platform's own domain as the capstone needs them.
+**From software development:** `llm.behavior` → `llm.api` → `llm.prompt-context` → `llm.structured-output` → `agent.tool-use` → `quality.evals` → `agent.loops` → `work.problem-framing` → `work.prototyping` → `work.delivery` → `work.docs` → `work.dev-content` → `work.field-signal` → `work.community` → `eng.devex` → capstone (the [Larkspur Freight](../scenarios/larkspur-freight.md) scenario: interview three partner developers of its document API, ship a quickstart, a sample app and a five-minute video script, run a cold-start test with those virtual developers and fix where they got stuck, and write a friction report with three product recommendations; a public talk and a month of community answers on a real project are worth adding to the portfolio) → `dev.directing`, `agent.mcp` and the platform's own domain as the capstone needs them.
 
 **From AI Engineer:** the AI half is done; start at `work.docs` and `work.dev-content`.
 
@@ -118,4 +118,5 @@ Prerequisites in the catalog define the order.
 
 ## Changelog
 
+- 2026-12-01: capstone uses the Larkspur Freight virtual customer scenario.
 - 2026-12-01: first version, from 13 postings. Added catalog skills `work.dev-content`, `work.community` and `eng.devex`.
