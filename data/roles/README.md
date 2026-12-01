@@ -14,6 +14,7 @@ A role pack is the detailed, sourced skill map for one target role: what the rol
 | [ai-solutions-engineer](ai-solutions-engineer.md) | researched | 2026-12-01 |
 | [ai-test-engineer](ai-test-engineer.md) | researched | 2026-12-01 |
 | [forward-deployed-engineer](forward-deployed-engineer.md) | researched | 2026-11-24 |
+| [llmops-engineer](llmops-engineer.md) | researched | 2026-12-01 |
 | [ml-engineer](ml-engineer.md) | researched | 2026-11-24 |
 
 Every role in `roles.md` gets a pack, customer-facing and advisory roles included (decided 2026-12-01; from 2026-11-24 packs covered only roles whose main work is writing software). Roles in `roles.md` without a pack yet (today `ai-consultant`) fall back to their "Typical skills" line and a search of current postings; the agent should say so when it plans.
