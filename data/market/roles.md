@@ -33,7 +33,7 @@ Roles are grouped by the direction of the work. `/respec role` settles the famil
 |---|---|---|---|
 | Your role, AI-fluent | `ai-fluent` | Same title; AI tools and LLM features become part of the job | `ai-fluent-developer` |
 | Building LLM applications | `building` | Building products and features on top of models: APIs, RAG, agents, evals | `ai-engineer`, `ai-product-engineer`, `ai-agent-engineer` |
-| Working with customers | `customers` | Finding out what a customer needs, scoping it, building or advising, and handing it over | `forward-deployed-engineer`, `ai-consultant` |
+| Working with customers | `customers` | Finding out what a customer needs, scoping it, building or advising, and handing it over | `forward-deployed-engineer`, `ai-solutions-engineer`, `ai-consultant` |
 | Platform and data | `platform-data` | Training, serving and running models, and the data and infrastructure under them | `ml-engineer` |
 | Quality and security | `quality-security` | Making AI systems trustworthy: testing, evaluation, attack and defence | `ai-security-engineer`, `ai-test-engineer` |
 
@@ -226,6 +226,28 @@ Postings for "Yapay Zeka Mühendisi" appear on kariyer.net and techcareer.net in
 
 ---
 
+## ai-solutions-engineer — AI Solutions Engineer
+
+**Family:** Working with customers
+
+**Definition:** The technical half of selling an AI product. Next to an account executive, they run discovery, build demos and proofs of value on the customer's problem, answer architecture, security and cost questions, and hand a won deal to delivery; field feedback goes back to product. The code is for demos and pilots, not production. Unlike the [FDE](../roles/forward-deployed-engineer.md), who builds after the deal inside the customer's environment, this role works before and around the deal and is measured in deals and adoption ([role pack](../roles/ai-solutions-engineer.md), 18 postings, 2026-09/11).
+
+**Variant titles:** Solutions Architect (AI / Generative AI), Applied AI Architect, Sales Engineer (AI), Customer Engineer (AI), Applied AI Engineer – Pre-Sales, Presales AI Solutions Architect.
+
+**Demand signals**
+| Signal | Value | Scope | Type | Source | Date |
+|---|---|---|---|---|---|
+| Open forward-deployed and solutions-engineering postings | 5,528 of 115,348 tracked; 3,077 at AI-native companies | tracked companies | posting count | [landed.jobs](https://www.landed.jobs/reports/state-of-ai-native-jobs) (evidence: weak, one tracker) | 2026 |
+| Reviewed postings naming deals, quota or closed revenue | 10 of 18 | global, 18 postings | qualitative | [role pack](../roles/ai-solutions-engineer.md) | 2026-12 |
+
+**Market notes — Turkey:** Treomind "AI Solutions Architect, Presales" (Istanbul, 2026-09); Oredata and Bulutistan post pre-sales and AI solution architect roles (Istanbul, Ankara). Most Turkish pre-sales roles sell cloud or data platforms with AI as one part.
+
+**Typical skills:** discovery, demos and proofs of value on the customer's problem, technical evaluations won with the customer's own evals, executive and engineering presentations, architecture and security reviews, business cases, proposals and SOWs, handover to delivery, field feedback to product; underneath: LLM APIs, agents and RAG at working depth, Python and integrations. Full skill tree in the [role pack](../roles/ai-solutions-engineer.md).
+
+**For whom:** Developers who enjoy explaining, presenting and whiteboarding as much as coding, and want the commercial side. The engineering depth is lower than in the building roles; the people work is most of the job.
+
+---
+
 ## ai-consultant — AI Consultant / Strategist
 
 **Family:** Working with customers
@@ -273,6 +295,7 @@ Roles not yet confirmed by two independent sources, or with unclear volume:
 
 ## Changelog
 
+- **2026-12-01** – New role `ai-solutions-engineer` (Working with customers) with a pack (18 postings): the technical half of selling an AI product.
 - **2026-12-01** – New role `ai-agent-engineer` (Building LLM applications) with a pack (13 postings): AI Engineer narrowed to agents.
 - **2026-12-01** – New role `ai-test-engineer` (Quality and security) with a pack (15 postings). "AI Evaluation Engineer" leaves the watchlist: its postings are the evaluation variant of `ai-test-engineer`.
 - **2026-12-01** – Roles grouped into five families (new `Families` section; every role names its family). Customer-facing and advisory roles get role packs too, reversing the 2026-11-24 rule; `ai-consultant` keeps its short entry until its pack is researched.
