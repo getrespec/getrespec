@@ -185,8 +185,8 @@ A typical path for a backend or full-stack developer:
 
 ## Changelog
 
+- 2026-12-01: Neighbours line updated for the new `ai-data-engineer` pack.
+- 2026-12-01: Neighbours line updated for the new `llmops-engineer` pack.
 - 2026-12-01: `family` added; Neighbours line (core skills shared with the nearest packs).
 - 2026-11-27: skill tree moved to the shared catalog (`data/skills.md`). Rows now point to catalog IDs; old IDs are in the `Was` column. Split: C3 into `rag.design` + `rag.search`, D1 into `eng.sql` + `ml.data-processing`, F4 into `dev.lifecycle` + `dev.verify-output`. The "Skip" notes moved to "In this role". Counts and priorities unchanged.
 - 2026-11-24: first version, from 23 postings.
-- 2026-12-01: Neighbours line updated for the new `llmops-engineer` pack.
-- 2026-12-01: Neighbours line updated for the new `ai-data-engineer` pack.
