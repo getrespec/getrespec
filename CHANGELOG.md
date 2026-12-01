@@ -15,6 +15,7 @@ To update an existing copy, run `/respec update` in your agent. Your `learner/` 
 - In a concept, bold text in the middle of a paragraph ("…, **not** this") no longer breaks the paragraph apart as if it were a label.
 
 ### Added
+- New role: LLMOps Engineer, in the platform and data family. It runs the platform other teams' LLM features stand on: a gateway over providers and self-hosted models, cost, reliability, observability and eval gates. Built from 15 postings; the shortest AI path for DevOps, SRE and platform engineers. New catalog skill: the LLM gateway.
 - New role: AI Solutions Engineer, in the working with customers family. The technical half of selling an AI product: discovery, demos and proofs of value, architecture and security questions, handover to delivery. Built from 18 postings. New catalog skill: technical pre-sales.
 - New role: AI Agent Engineer, in the building LLM applications family. It builds agents that do work: tools, MCP, multi-step workflows, agent evals and permissions. Built from 13 postings; the next step after the AI Engineer pack, with which it shares 16 of its 18 core skills.
 - New role: AI Test Engineer, in the quality and security family. It owns the quality of AI features: evals, agent and RAG testing, hallucination checks and regression gates, next to UI and API test automation. Built from 15 postings; the shortest path for QA engineers and SDETs. Two new catalog skills: test automation and test strategy.

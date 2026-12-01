@@ -34,7 +34,7 @@ Roles are grouped by the direction of the work. `/respec role` settles the famil
 | Your role, AI-fluent | `ai-fluent` | Same title; AI tools and LLM features become part of the job | `ai-fluent-developer` |
 | Building LLM applications | `building` | Building products and features on top of models: APIs, RAG, agents, evals | `ai-engineer`, `ai-product-engineer`, `ai-agent-engineer` |
 | Working with customers | `customers` | Finding out what a customer needs, scoping it, building or advising, and handing it over | `forward-deployed-engineer`, `ai-solutions-engineer`, `ai-consultant` |
-| Platform and data | `platform-data` | Training, serving and running models, and the data and infrastructure under them | `ml-engineer` |
+| Platform and data | `platform-data` | Training, serving and running models, and the data and infrastructure under them | `ml-engineer`, `llmops-engineer` |
 | Quality and security | `quality-security` | Making AI systems trustworthy: testing, evaluation, attack and defence | `ai-security-engineer`, `ai-test-engineer` |
 
 ---
@@ -285,6 +285,28 @@ Postings for "Yapay Zeka Mühendisi" appear on kariyer.net and techcareer.net in
 
 ---
 
+## llmops-engineer — LLMOps Engineer
+
+**Family:** Platform and data
+
+**Definition:** Runs the platform other teams' LLM features stand on: a gateway in front of model providers and self-hosted models (keys, quotas, routing, caching, failover, spend per team), serving open-weight models where data can't leave, and the tracing, evals and release checks that tell teams whether a change made things better. Unlike the ML Engineer, it runs models a company calls or hosts but doesn't train. The title is used mostly by IT services firms and recruiters; product companies post the same work as AI Platform, AI Infra or Model Infrastructure engineer ([role pack](../roles/llmops-engineer.md), 15 postings, 2026-07/11).
+
+**Variant titles:** AI Platform Engineer, LLM Platform Engineer, Model Infrastructure Engineer, Inference Platform Engineer, AI Infrastructure Engineer, MLOps Engineer (LLM serving).
+
+**Demand signals**
+| Signal | Value | Scope | Type | Source | Date |
+|---|---|---|---|---|---|
+| Reviewed postings naming observability / cost or latency / a gateway or router | 15 / 14 / 8 of 15 | global, 15 postings | qualitative | [role pack](../roles/llmops-engineer.md) | 2026-12 |
+| MLOps, LLMOps, model deployment and AI reliability grouped as one title family | — | — | qualitative | [Ivan Turkovic](https://www.ivanturkovic.com/the-ai-job-title-reference-guide-2026/) (evidence: weak, blog) | 2026 |
+
+**Market notes — Turkey:** no posting titled "LLMOps" found (web search, 2026-12-01); the work sits inside MLOps, DevOps and AI engineer roles. Banks and telecoms that keep data on-premise are the likeliest employers of the self-hosted variant.
+
+**Typical skills:** an LLM gateway (LiteLLM or similar): routing, quotas, keys, spend per team, failover; observability (Langfuse, OpenTelemetry), cost and latency, reliability and on-call; self-hosted serving with vLLM or SGLang on Kubernetes; eval runs and versioned prompts and models as release gates; Python plus Go or Java; cloud AI services (Bedrock, Azure AI Foundry). Full skill tree in the [role pack](../roles/llmops-engineer.md).
+
+**For whom:** Backend, platform, DevOps and SRE engineers who'd rather run the shared layer than build one feature: the shortest AI path for infrastructure people.
+
+---
+
 ## Watchlist
 
 Roles not yet confirmed by two independent sources, or with unclear volume:
@@ -295,6 +317,7 @@ Roles not yet confirmed by two independent sources, or with unclear volume:
 
 ## Changelog
 
+- **2026-12-01** – New role `llmops-engineer` (Platform and data) with a pack (15 postings): the platform other teams' LLM features stand on.
 - **2026-12-01** – New role `ai-solutions-engineer` (Working with customers) with a pack (18 postings): the technical half of selling an AI product.
 - **2026-12-01** – New role `ai-agent-engineer` (Building LLM applications) with a pack (13 postings): AI Engineer narrowed to agents.
 - **2026-12-01** – New role `ai-test-engineer` (Quality and security) with a pack (15 postings). "AI Evaluation Engineer" leaves the watchlist: its postings are the evaluation variant of `ai-test-engineer`.
