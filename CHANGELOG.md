@@ -15,6 +15,7 @@ To update an existing copy, run `/respec update` in your agent. Your `learner/` 
 - In a concept, bold text in the middle of a paragraph ("…, **not** this") no longer breaks the paragraph apart as if it were a label.
 
 ### Added
+- Virtual customer for the customer-facing roles: one fictional company (`data/scenarios/larkspur-freight.md`) that AI Solutions Engineer, AI Consultant, Forward Deployed Engineer and AI Developer Advocate enter at different points. Your agent plays the customer in your language (`/respec customer`): a discovery call where some facts come out only if you ask the right question, then a demo where the customer pushes back. The capstone rubric scores discovery, scoping, the build, the demo and your reasoning.
 - New role: AI Developer Advocate, in the customers family: developer relations for AI APIs and tools (demos, content, community, feedback to product). Built from 13 postings; new catalog skills for developer content, community, and SDKs and developer experience.
 - New role pack: AI Consultant, in the customers family. In 2026 the role advises and builds: use cases ranked with the client, the first agent or integration, and adoption until people use it. Built from 13 postings; new catalog skills for AI strategy and for adoption.
 - New role: AI Data Engineer, in the platform and data family: data engineering for LLM and agent consumers (unstructured-data pipelines, embeddings and indexes, governed data for agents). Built from 9 postings and marked as thin evidence; re-checked at the next market update.

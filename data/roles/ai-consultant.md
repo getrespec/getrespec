@@ -105,7 +105,7 @@ Each skill is defined once in [`data/skills.md`](../skills.md): what it is, its 
 
 Prerequisites in the catalog define the order.
 
-**From software development:** `llm.behavior` → `llm.api` → `llm.prompt-context` → `llm.structured-output` → `agent.tool-use` → `quality.evals` → `agent.loops` → `eng.integration` → `work.problem-framing` → `work.when-not-ai` → `work.prototyping` → `work.stakeholders` → `quality.observability` → `work.impact` → `work.ai-strategy` → `work.delivery` → `work.adoption` → capstone (a virtual customer engagement: discovery with a simulated client, a strategy memo ranking their use cases, a working prototype of the first one connected to one of their systems, a rollout plan with success criteria, and a review where the client pushes back) → `work.presales`, `sec.governance` and `rag.design` as the capstone needs them.
+**From software development:** `llm.behavior` → `llm.api` → `llm.prompt-context` → `llm.structured-output` → `agent.tool-use` → `quality.evals` → `agent.loops` → `eng.integration` → `work.problem-framing` → `work.when-not-ai` → `work.prototyping` → `work.stakeholders` → `quality.observability` → `work.impact` → `work.ai-strategy` → `work.delivery` → `work.adoption` → capstone (a virtual customer engagement, the [Larkspur Freight](../scenarios/larkspur-freight.md) scenario: discovery with a simulated client, a strategy memo ranking their use cases, a working prototype of the first one connected to one of their systems, a rollout plan with success criteria, and a review where the client pushes back) → `work.presales`, `sec.governance` and `rag.design` as the capstone needs them.
 
 **From AI Engineer or Forward Deployed Engineer:** the build half is done; start at `work.ai-strategy`, then `work.adoption` and `work.impact` at `deep`.
 
@@ -124,4 +124,5 @@ Prerequisites in the catalog define the order.
 
 ## Changelog
 
+- 2026-12-01: capstone uses the Larkspur Freight virtual customer scenario.
 - 2026-12-01: first version, from 13 postings. Added catalog skills `work.ai-strategy` and `work.adoption`.

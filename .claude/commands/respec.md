@@ -1,6 +1,6 @@
 ---
-description: Respec — your AI-era career tutor (start, role, plan, next, submit, dashboard, update-trends, update, status, help)
-argument-hint: "[start|role|plan|next|submit|dashboard|update-trends|update|status|help] [note]"
+description: Respec — your AI-era career tutor (start, role, plan, next, submit, customer, dashboard, update-trends, update, status, help)
+argument-hint: "[start|role|plan|next|submit|customer|dashboard|update-trends|update|status|help] [note]"
 ---
 The learner ran `/respec $ARGUMENTS`.
 
@@ -11,6 +11,7 @@ Take the first word of the arguments as the command and treat the rest as a note
 - `plan` → `flows/plan.md`
 - `next` → `flows/next.md`
 - `submit` → `flows/submit.md`
+- `customer` → `flows/customer.md` (virtual customer sessions in a capstone)
 - `dashboard` → `flows/dashboard.md` (opens the local dashboard app)
 - `update-trends` → `flows/update-trends.md`
 - `update` → `flows/update.md` (updates Respec itself to the latest release)

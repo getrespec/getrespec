@@ -91,6 +91,7 @@ Optionally drop your CV into `learner/cv/` first (PDF or Markdown). Without one,
 | `/respec plan` | Asks a few questions and builds a curriculum for your chosen role (or refines the one you have) |
 | `/respec next` | Runs the next step (lesson, quiz, review, assignment) |
 | `/respec submit` | Evaluates your assignment |
+| `/respec customer` | Meets the virtual customer in a customer-facing capstone: the discovery call, then the demo |
 | `/respec dossier` | Turns a passed assignment into an interview dossier for job applications |
 | `/respec dashboard` | Opens the dashboard app in your browser |
 | `/respec update-trends` | Refreshes role and job-market data from the web |
