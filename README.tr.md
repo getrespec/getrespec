@@ -35,7 +35,8 @@ agent  Bildiklerin: REST API kullanmak, streaming arayüz durumu, TypeScript.
        Kısmen: token ve context, prompt tasarımı. Henüz değil: tool use, RAG, eval.
 
 sen    /respec role
-agent  Sana uyan üç rol var; her birinin arkasındaki iş ilanı verileriyle …
+agent  En çok LLM uygulamaları geliştirmek sana uyuyor: kullanıcının gördüğü
+       işi çıkarmayı seviyorsun. Bu ailede: AI Engineer, AI Product Engineer, AI Agent Engineer …
 sen    Applied AI Engineer.
 
 sen    /respec plan
@@ -64,7 +65,7 @@ Sonra:
 ## Nasıl çalışır
 
 1. **Profil** – CV'ni okur ya da sana birkaç soru sorar, ardından kısa bir seviye tespiti yapar.
-2. **Rol önerisi** – güncel iş ilanı verilerine (`data/market/roles.md`) bakarak sana uyan 2–3 rol önerir. Karar veremediysen 1–2 haftalık bir deneme modülü verir.
+2. **Rol önerisi** – önce bir yön seçmene yardım eder, yani bir rol ailesi: mevcut rolünün AI ile çalışan hali, LLM uygulamaları geliştirmek, müşteriyle çalışmak, platform ve veri ya da kalite ve güvenlik. Sonra güncel iş ilanı verilerine (`data/market/roles.md`) bakarak o ailenin içindeki rolleri karşılaştırır. Karar veremediysen 1–2 haftalık bir deneme modülü verir.
 3. **Müfredat** – nasıl öğrenmek istediğini sorar (hedefin ne, ne kadar derine inmek istiyorsun, örnekler hangi projeden ya da alandan gelsin), rolün tüm becerilerini haritalar ve bildiklerini atlayan bir müfredat çıkarır. Müfredat bir rol haritasıyla başlar: o roldeki insanlar gerçekte ne yapıyor ve her modül bunun neresine oturuyor.
 4. **Öğrenme döngüsü** – her modül aynı sırayla ilerler: ders (seçtiğin proje ya da alandan gerçek bir durumla açılır) → senaryo tabanlı quiz → eksik kalan konuların farklı örneklerle yeniden anlatılması → uygulamalı ödev → değerlendirme. Amaç neyi, nerede ve ne zaman kullanacağını bilmek.
 5. **Dashboard** – ilerlemeni, zayıf noktalarını ve seviyeni (Çırak → Kalfa → Usta) gösteren, bilgisayarında çalışan bir web uygulaması. Bir modüle tıklayıp dersini okuyabilir, quiz cevaplarına bakabilir, ödev kodunu inceleyebilir ve nasıl değerlendirildiğini görebilirsin.

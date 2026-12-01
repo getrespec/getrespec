@@ -130,5 +130,5 @@ Prerequisites in the catalog define the order.
 
 ## Changelog
 
-- 2026-12-01: first version, from 15 postings (7 markets). Added catalog skills `quality.test-automation` and `quality.test-strategy`.
 - 2026-12-01: Neighbours line updated for the new `ai-agent-engineer` pack.
+- 2026-12-01: first version, from 15 postings (7 markets). Added catalog skills `quality.test-automation` and `quality.test-strategy`.
