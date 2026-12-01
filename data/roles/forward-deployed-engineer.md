@@ -42,7 +42,7 @@ Other titles for the same work:
 
 **Contradicts roles.md:** the definition there still holds. Two things are missing from it: an internal variant also exists (MeridianLink's FDE embeds with the company's own business teams, [P10](#postings-reviewed)), and MCP servers and agent packaging (skills, sub-agents, harnesses) now show up as deliverables in their own right.
 
-**Neighbours:** shares 11 of its 16 core skills with [AI Engineer](ai-engineer.md) and 10 with [AI Agent Engineer](ai-agent-engineer.md).
+**Neighbours:** shares 11 of its 16 core skills with [AI Engineer](ai-engineer.md) and 11 with [AI Solutions Engineer](ai-solutions-engineer.md).
 
 ## Postings reviewed
 
@@ -226,5 +226,6 @@ Smaller companies hiring: UiPath (Paris), Enode (remote Europe), Kong (UK), Hand
 
 - 2026-12-01: `family` added; Neighbours line (core skills shared with the nearest packs).
 - 2026-12-01: Neighbours line updated for the new `ai-agent-engineer` pack.
+- 2026-12-01: Neighbours line updated for the new `ai-solutions-engineer` pack.
 - 2026-11-27: skill tree moved to the shared catalog (`data/skills.md`). Rows now point to catalog IDs; old IDs are in the `Was` column. Split: A1 into `llm.behavior` + `llm.model-choice`, B2 into `agent.loops` + `agent.human-approval`, B4 into `rag.design` + `rag.search`, C3 into three `sec` skills, D6 into `eng.deploy` + `eng.kubernetes` + `eng.iac`, E1 into `dev.directing` + `dev.verify-output` + `dev.lifecycle`. Counts and priorities unchanged.
 - 2026-11-24: first version, from 18 postings.
