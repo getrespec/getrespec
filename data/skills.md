@@ -64,6 +64,8 @@ Every skill a role pack can ask for, defined once: what it is, what the learner 
 | `quality.cost-latency` | Cost and latency: caching (including provider prompt caching), batching, routing between small and frontier models, token budgets | `llm.behavior`, `quality.observability` | Cut cost per request or per task without lowering the eval score | – | Before/after numbers |
 | `quality.reliability` | Production reliability: provider failover, degradation modes, async jobs, partial failures | `llm.api`, `quality.observability` | Keep a feature working when a provider is slow or down | – | Chaos test on own service |
 | `quality.release` | Release discipline for AI changes: versioned prompts and configs, release checks, pinned models, rollback | `quality.evals` | Ship a prompt change through a gate that runs the eval and can roll back | – | Working pipeline |
+| `quality.test-automation` | Test automation for software around the model: UI, API and end-to-end tests (e.g. Playwright, pytest, Postman), contract tests, test data, running suites in CI; load testing where needed | `eng.software-engineering` | Automate UI and API tests for an LLM feature, with fixtures and test data, and run them in CI | A maintainable framework other teams extend; flaky-test diagnosis; load tests with k6 or JMeter | Assignment: a suite that runs green in CI and catches a seeded bug |
+| `quality.test-strategy` | Test strategy and design for AI features: risk-based coverage, turning requirements into scenarios and acceptance criteria, deciding what is checked by exact assertions and what by evals, defect reports and release sign-off | `quality.evals` | Write a risk-based test plan for an LLM feature that separates deterministic checks from eval-scored behaviour, and report defects others can act on | Owning a release's quality bar and sign-off; coverage analysis that shows what isn't tested | Test plan + defect report review |
 
 ## sec: Security
 
@@ -183,5 +185,6 @@ None yet.
 
 ## Changelog
 
+- 2026-12-01: added `quality.test-automation` and `quality.test-strategy` for the AI Test Engineer pack.
 - 2026-11-27: all six packs converted. Added the `sec` and `dev` areas and the FDE, AI Security and ML Engineer skills. Split before the first release, so no IDs are retired: `quality.security` into `sec.prompt-injection`, `sec.excessive-agency`, `sec.data-disclosure`, `sec.output-handling`; `work.coding-agents` into the `dev` skills; `ml.training` into `ml.classical` and `ml.pytorch`; `ml.self-hosting` renamed `ml.inference`; integration moved out of `eng.backend` into `eng.integration`.
 - 2026-11-27: first version, from the AI Engineer and AI Product Engineer packs (pilot). Their wording is merged; where the two differed, the more specific outcome is kept here and the role-specific part moved to the pack's "In this role".

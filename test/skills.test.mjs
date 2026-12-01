@@ -36,7 +36,7 @@ test("catalog prerequisites exist and have no cycles", () => {
 });
 
 test("every pack points only to catalog skills, once each", () => {
-  assert.equal(packs.length, 6);
+  assert.equal(packs.length, 7);
   for (const { f, rows } of packs) {
     assert.ok(rows.length > 0, `${f}: no skill rows`);
     const seen = new Set();
@@ -46,7 +46,8 @@ test("every pack points only to catalog skills, once each", () => {
       seen.add(r.id);
       assert.match(r.priority, /^(core|important|advanced)\b/, `${f}: ${r.id} priority`);
       assert.match(r.depth, /^(basic|working|deep)$/, `${f}: ${r.id} depth`);
-      assert.match(r.was ?? "", /^[A-G][0-9]$/, `${f}: ${r.id} needs its old ID in Was`);
+      // Packs written before the catalog keep their old IDs; newer packs have no Was column.
+      if (rows.some((x) => x.was)) assert.match(r.was ?? "", /^[A-G][0-9]$/, `${f}: ${r.id} needs its old ID in Was`);
     }
   }
 });
