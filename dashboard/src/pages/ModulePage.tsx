@@ -66,7 +66,8 @@ export function ModulePage({ state, route }: { state: State; route: ModuleRoute 
     files: files.length > 0,
     usage: Boolean(module && usage.data?.summary?.modules[module.id]),
   };
-  const defaultTab = (["evaluation", "assignment", "quiz", "lesson"] as const).find((k) => {
+  const reviewing = module?.status === "active" && module.stage === "review" && available.review;
+  const defaultTab = reviewing ? "review" : (["evaluation", "assignment", "quiz", "lesson"] as const).find((k) => {
     if (module?.status === "active") {
       const s = module.stage;
       if (s === "lesson" || s === "review") return k === "lesson";
@@ -146,7 +147,8 @@ export function ModulePage({ state, route }: { state: State; route: ModuleRoute 
           )}
         </div>
         {!locked && !wide && (
-          <aside className="mod-rail">
+          // Focusable: the rail scrolls on its own, and may hold no links to reach it with Tab.
+          <aside className="mod-rail" tabIndex={0} aria-label={t.aboutModule}>
             {tab === "lesson" && toc.length > 2 && <Toc entries={toc} />}
             <Plan module={module} />
           </aside>
