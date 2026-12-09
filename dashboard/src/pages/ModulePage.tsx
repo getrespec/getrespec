@@ -1,14 +1,19 @@
 import type { EvaluationFile, FileContent, FileEntry, Module, QuizFile, State, Usage } from "../types";
 import { useT } from "../i18n";
 import { useApi, fileUrl } from "../api";
-import { langForFile, splitLesson, useDateFormat, visualSlot } from "../lib";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { langForFile, splitLesson, useDateFormat, visualSlot, type LessonSection } from "../lib";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Cmd, CodeView, Empty, Markdown, Meter, StatusMark, Stepper, slug, type Linker } from "../components/ui";
 import { ModuleUsage } from "./Usage";
 
+// Module detail, redesigned in the app first (respec-app, 2026-12-08) and ported back: one header
+// (what the module is above the title, how it went below), tabs, a reading column and a rail with
+// the lesson's contents and the module's plan. Files and LLM usage use the full width.
+
 export type ModuleRoute = { id: string; tab?: string; file?: string; line?: number };
 
-const TABS = ["lesson", "quiz", "assignment", "evaluation", "files", "usage"] as const;
+const TABS = ["lesson", "quiz", "assignment", "evaluation", "review", "files", "usage"] as const;
+type Tab = (typeof TABS)[number];
 
 function useText(path: string | null) {
   const r = useApi<FileContent>(path ? fileUrl(path) : null);
@@ -23,6 +28,9 @@ function useJson<T>(path: string | null, present: boolean): T | null {
     return null;
   }
 }
+
+// The page shows a file's # title already; drop it from the Markdown.
+const noTitle = (md: string) => md.replace(/^#\s.*\n/, "");
 
 export function ModulePage({ state, route }: { state: State; route: ModuleRoute }) {
   const { t } = useT();
@@ -49,6 +57,30 @@ export function ModulePage({ state, route }: { state: State; route: ModuleRoute 
   const prev = idx > 0 ? modules[idx - 1] : null;
   const next = idx >= 0 && idx < modules.length - 1 ? modules[idx + 1] : null;
 
+  const available: Record<Tab, boolean> = {
+    lesson: has("lesson.md"),
+    quiz: has("quiz.json") || has("quiz.md"),
+    assignment: has("assignment.md"),
+    evaluation: has("evaluation.json") || has("evaluation.md"),
+    review: has("review.md"),
+    files: files.length > 0,
+    usage: Boolean(module && usage.data?.summary?.modules[module.id]),
+  };
+  const reviewing = module?.status === "active" && module.stage === "review" && available.review;
+  const defaultTab = reviewing ? "review" : (["evaluation", "assignment", "quiz", "lesson"] as const).find((k) => {
+    if (module?.status === "active") {
+      const s = module.stage;
+      if (s === "lesson" || s === "review") return k === "lesson";
+      if (s === "quiz") return k === "quiz" ? available.quiz : k === "lesson";
+      if (s === "assignment" || s === "evaluation") return k === "assignment";
+    }
+    return available[k];
+  });
+  const tab: Tab = (TABS as readonly string[]).includes(route.tab ?? "") ? (route.tab as Tab) : (defaultTab ?? "lesson");
+  // The lesson feeds both the reading column and the contents rail.
+  const lesson = useText(tab === "lesson" && available.lesson ? `${base}lesson.md` : null);
+  const sections = useMemo(() => (lesson ? splitLesson(lesson) : []), [lesson]);
+
   if (!module) {
     return (
       <div className="card">
@@ -60,24 +92,9 @@ export function ModulePage({ state, route }: { state: State; route: ModuleRoute 
     );
   }
 
-  const available: Record<(typeof TABS)[number], boolean> = {
-    lesson: has("lesson.md"),
-    quiz: has("quiz.json") || has("quiz.md"),
-    assignment: has("assignment.md"),
-    evaluation: has("evaluation.json") || has("evaluation.md"),
-    files: files.length > 0,
-    usage: Boolean(usage.data?.summary?.modules[module.id]),
-  };
-  const defaultTab = (["evaluation", "assignment", "quiz", "lesson"] as const).find((k) => {
-    if (module.status === "active") {
-      const s = module.stage;
-      if (s === "lesson" || s === "review") return k === "lesson";
-      if (s === "quiz") return k === "quiz" ? available.quiz : k === "lesson";
-      if (s === "assignment" || s === "evaluation") return k === "assignment";
-    }
-    return available[k];
-  });
-  const tab = (TABS as readonly string[]).includes(route.tab ?? "") ? (route.tab as (typeof TABS)[number]) : (defaultTab ?? "lesson");
+  const locked = module.status === "locked";
+  const wide = tab === "files" || tab === "usage";
+  const toc = sections.filter((s) => s.title).map((s) => ({ id: s.id, title: s.title!, subs: subheads(s.id, s.body) }));
 
   return (
     <>
@@ -85,44 +102,61 @@ export function ModulePage({ state, route }: { state: State; route: ModuleRoute 
         <a href="#/">← {t.back}</a>
       </p>
       <header className="mod-head">
-        <div>
-          <p className="mod-head-meta">
-            <span className="mod-id">{module.id}</span>
-            <span className="chip">{t.types[module.type] ?? module.type}</span>
-            <StatusMark status={module.status} />
-          </p>
-          <h1 tabIndex={-1}>{module.title}</h1>
-          {module.status === "active" && <Stepper module={module} />}
+        {/* What the module is above the title; how it went below it. */}
+        <p className="mod-eyebrow">
+          <span className="mod-id">{module.id}</span>
+          <span aria-hidden="true">·</span>
+          <span>{t.types[module.type] ?? module.type}</span>
+        </p>
+        <h1 tabIndex={-1}>{module.title}</h1>
+        <div className="mod-outcome">
+          {/* An active module shows where the learner is; the stepper says "in progress" on its own. */}
+          {module.status === "active" ? <Stepper module={module} /> : <StatusMark status={module.status} />}
+          {typeof module.score?.quiz === "number" && <span>{t.quizShort(module.score.quiz)}</span>}
+          {typeof module.score?.assignment === "number" && <span>{t.assignmentShort(module.score.assignment)}</span>}
         </div>
       </header>
 
-      {module.status === "locked" ? (
-        <div className="card">
-          <p className="muted">{t.lockedModule}</p>
-          <Plan module={module} open />
-        </div>
-      ) : (
-        <>
-          <Plan module={module} />
-          <nav className="tabs" aria-label={module.title}>
-            {TABS.filter((k) => available[k] || k === "lesson" || k === tab).map((k) => (
-              <a key={k} href={`#/m/${module.id}/${k}`} aria-current={tab === k ? "page" : undefined} className="tab">
-                {t.tabs[k]}
-              </a>
-            ))}
-          </nav>
-          <div className="tab-panel">
-            {tab === "lesson" && <LessonTab module={module} hasLesson={available.lesson} hasVisual={has("visual.html")} hasReview={has("review.md")} linker={linker} />}
-            {tab === "quiz" && <QuizTab module={module} hasJson={has("quiz.json")} hasMd={has("quiz.md")} />}
-            {tab === "assignment" && <AssignmentTab module={module} has={available.assignment} remedials={remedials} linker={linker} />}
-            {tab === "evaluation" && <EvaluationTab module={module} hasJson={has("evaluation.json")} hasMd={has("evaluation.md")} />}
-            {tab === "files" && <FilesTab module={module} files={files} selected={route.file} line={route.line} />}
-            {tab === "usage" && <ModuleUsage usage={usage.data} moduleId={module.id} />}
-          </div>
-        </>
+      {!locked && (
+        <nav className="tabs" aria-label={t.moduleSections}>
+          {TABS.filter((k) => available[k] || k === "lesson" || k === tab).map((k) => (
+            <a key={k} href={`#/m/${module.id}/${k}`} aria-current={tab === k ? "page" : undefined} className="tab">
+              {t.tabs[k]}
+            </a>
+          ))}
+        </nav>
       )}
+
+      <div className={`mod-layout${locked || wide ? " mod-layout-full" : ""}`}>
+        <div className="mod-content">
+          {locked ? (
+            <>
+              <p className="locked-note">{t.lockedModule}</p>
+              <Plan module={module} />
+            </>
+          ) : (
+            <>
+              {tab === "lesson" && <LessonTab module={module} hasLesson={available.lesson} lesson={lesson} sections={sections} toc={toc} hasVisual={has("visual.html")} linker={linker} />}
+              {tab === "quiz" && <QuizTab module={module} hasJson={has("quiz.json")} hasMd={has("quiz.md")} />}
+              {tab === "assignment" && <AssignmentTab module={module} has={available.assignment} remedials={remedials} linker={linker} />}
+              {tab === "evaluation" && <EvaluationTab module={module} hasJson={has("evaluation.json")} hasMd={has("evaluation.md")} />}
+              {tab === "review" && <ReviewTab module={module} has={available.review} linker={linker} />}
+              {tab === "files" && <FilesTab module={module} files={files} selected={route.file} line={route.line} />}
+              {tab === "usage" && <ModuleUsage usage={usage.data} moduleId={module.id} />}
+            </>
+          )}
+        </div>
+        {!locked && !wide && (
+          // Focusable: the rail scrolls on its own, and may hold no links to reach it with Tab.
+          <aside className="mod-rail" tabIndex={0} aria-label={t.aboutModule}>
+            {tab === "lesson" && toc.length > 2 && <Toc entries={toc} />}
+            <Plan module={module} />
+          </aside>
+        )}
+      </div>
+
       {(prev || next) && (
-        <nav className="pager" aria-label={`${t.prevModule} / ${t.nextModule}`}>
+        <nav className="pager" aria-label={`${t.prevModule}, ${t.nextModule}`}>
           {prev ? (
             <a className="pager-prev" href={`#/m/${prev.id}`}>
               <span className="sub">← {t.prevModule}</span>
@@ -133,43 +167,49 @@ export function ModulePage({ state, route }: { state: State; route: ModuleRoute 
           ) : (
             <span />
           )}
-          {next ? (
+          {next && (
             <a className="pager-next" href={`#/m/${next.id}`}>
               <span className="sub">{t.nextModule} →</span>
               <span>
                 <span className="mod-id">{next.id}</span> {next.title}
               </span>
             </a>
-          ) : null}
+          )}
         </nav>
       )}
     </>
   );
 }
 
-function Plan({ module, open = false }: { module: Module; open?: boolean }) {
+function Plan({ module }: { module: Module }) {
   const { t } = useT();
-  const body = (
+  return (
     <div className="plan">
       {module.objectives?.length ? (
-        <>
-          <h3>{t.objectives}</h3>
+        <section aria-labelledby="plan-obj">
+          <h2 id="plan-obj" className="rail-h">
+            {t.objectives}
+          </h2>
           <ul>
             {module.objectives.map((o) => (
               <li key={o}>{o}</li>
             ))}
           </ul>
-        </>
+        </section>
       ) : null}
       {module.why && (
-        <>
-          <h3>{t.why}</h3>
+        <section aria-labelledby="plan-why">
+          <h2 id="plan-why" className="rail-h">
+            {t.why}
+          </h2>
           <p>{module.why}</p>
-        </>
+        </section>
       )}
       {module.resources?.length ? (
-        <>
-          <h3>{t.resources}</h3>
+        <section aria-labelledby="plan-res">
+          <h2 id="plan-res" className="rail-h">
+            {t.resources}
+          </h2>
           <ul>
             {module.resources.map((r) => (
               <li key={r.url}>
@@ -179,141 +219,132 @@ function Plan({ module, open = false }: { module: Module; open?: boolean }) {
               </li>
             ))}
           </ul>
-        </>
+        </section>
       ) : null}
+      {module.est_hours ? <p className="muted">{t.estHours(module.est_hours)}</p> : null}
     </div>
-  );
-  if (open) return body;
-  return (
-    <details className="plan-details">
-      <summary>
-        {t.objectives} · {t.why}
-      </summary>
-      {body}
-    </details>
   );
 }
 
-function LessonTab({ module, hasLesson, hasVisual, hasReview, linker }: { module: Module; hasLesson: boolean; hasVisual: boolean; hasReview: boolean; linker: Linker }) {
+type TocEntry = { id: string; title: string; subs: { id: string; title: string }[] };
+
+// Hash routing owns location.hash, so contents links scroll instead of following #fragments.
+const go = (id: string) => (e: React.MouseEvent) => {
+  e.preventDefault();
+  const el = document.getElementById(id);
+  el?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  el?.focus({ preventScroll: true });
+};
+
+// The lesson's contents, marking the section at the top of the viewport. In the rail on wide
+// screens; folded above the lesson on narrow ones (mobile).
+function Toc({ entries, mobile = false }: { entries: TocEntry[]; mobile?: boolean }) {
   const { t } = useT();
-  const lesson = useText(hasLesson ? `modules/${module.id}/lesson.md` : null);
-  const review = useText(hasReview ? `modules/${module.id}/review.md` : null);
-  const sections = useMemo(() => (lesson ? splitLesson(lesson) : []), [lesson]);
-  const subs = useMemo(() => new Map(sections.map((s) => [s.id, subheads(s.id, s.body)])), [sections]);
-  const active = useActiveSection(sections.flatMap((s) => [s.id, ...subs.get(s.id)!.map((h) => h.id)]));
-  const activeSec = sections.find((s) => s.id === active || subs.get(s.id)!.some((h) => h.id === active))?.id;
+  const active = useActiveSection(entries.flatMap((s) => [s.id, ...s.subs.map((h) => h.id)]));
+  const activeSec = entries.find((s) => s.id === active || s.subs.some((h) => h.id === active))?.id;
+  const link = (id: string, title: string, parent = false) => (
+    <a href={`#${id}`} onClick={go(id)} aria-current={active === id ? "true" : undefined} className={parent && activeSec === id && active !== id ? "in" : undefined}>
+      {title}
+    </a>
+  );
+  const list = (
+    <ol>
+      {entries.map((s) => (
+        <li key={s.id}>
+          {link(s.id, s.title, true)}
+          {s.subs.length > 0 && (
+            <ol>
+              {s.subs.map((h) => (
+                <li key={h.id}>{link(h.id, h.title)}</li>
+              ))}
+            </ol>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+  if (mobile)
+    return (
+      <details className="toc-mobile">
+        <summary>{t.inThisLesson}</summary>
+        <nav aria-label={t.inThisLesson}>{list}</nav>
+      </details>
+    );
+  return (
+    <nav className="toc" aria-labelledby="toc-h">
+      <h2 id="toc-h" className="rail-h">
+        {t.inThisLesson}
+      </h2>
+      {list}
+    </nav>
+  );
+}
+
+function LessonTab({ module, hasLesson, lesson, sections, toc, hasVisual, linker }: { module: Module; hasLesson: boolean; lesson: string | null; sections: LessonSection[]; toc: TocEntry[]; hasVisual: boolean; linker: Linker }) {
+  const { t } = useT();
   if (!hasLesson)
     return (
-      <div className="card">
-        <Empty>
-          {t.noLesson} <Cmd>/respec next</Cmd>
-        </Empty>
-      </div>
+      <Empty>
+        {t.noLesson} <Cmd>/respec next</Cmd>
+      </Empty>
     );
   if (!lesson) return <p className="muted">{t.loading}</p>;
   const slot = hasVisual ? visualSlot(sections) : -1;
-  const toc = sections.filter((s) => s.title);
-  const go = (id: string) => (e: React.MouseEvent) => {
-    // Hash routing owns location.hash, so scroll instead of using #fragment links.
-    e.preventDefault();
-    const el = document.getElementById(id);
-    el?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    el?.focus({ preventScroll: true });
-  };
-  const tocList = (
-    <ol>
-      {toc.map((s) => {
-        const children = activeSec === s.id ? subs.get(s.id)! : [];
-        return (
-          <li key={s.id}>
-            <a href={`#${s.id}`} onClick={go(s.id)} aria-current={active === s.id ? "true" : undefined} className={activeSec === s.id && active !== s.id ? "in" : undefined}>
-              {s.title}
-            </a>
-            {children.length > 0 && (
-              <ol>
-                {children.map((h) => (
-                  <li key={h.id}>
-                    <a href={`#${h.id}`} onClick={go(h.id)} aria-current={active === h.id ? "true" : undefined}>
-                      {h.title}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </li>
-        );
-      })}
-      {review && (
-        <li>
-          <a href="#review-h" onClick={go("review-sec")}>
-            {t.reviewNotes}
-          </a>
-        </li>
-      )}
-    </ol>
-  );
   return (
-    <div className={toc.length > 2 ? "lesson-layout" : undefined}>
-      <div className="lesson-main">
-        {toc.length > 2 && (
-          <details className="toc-mobile card">
-            <summary>{t.inThisLesson}</summary>
-            <nav aria-label={t.inThisLesson}>{tocList}</nav>
-          </details>
-        )}
-        <article className="lesson">
-          {sections.map((sec, i) => (
-            <div key={sec.id} className="ls-wrap">
-              {i === slot && <Visual module={module} />}
-              <section id={sec.id} tabIndex={-1} className={`ls${sec.kind ? ` ls-${sec.kind}` : ""}`}>
-                <Markdown linker={linker} terms={sec.kind === "terms"} labels={sec.kind === "concept"} h3Prefix={sec.id}>
-                  {sec.body}
-                </Markdown>
-              </section>
-            </div>
-          ))}
-          {slot === sections.length && <Visual module={module} />}
-        </article>
-        {review && (
-          <section id="review-sec" tabIndex={-1} className="card" aria-labelledby="review-h">
-            <h2 id="review-h" className="card-h">
-              {t.reviewNotes}
-            </h2>
-            <Markdown linker={linker}>{review}</Markdown>
-          </section>
-        )}
-      </div>
-      {toc.length > 2 && (
-        <nav className="toc" aria-label={t.inThisLesson}>
-          <p className="toc-h">{t.inThisLesson}</p>
-          {tocList}
-        </nav>
-      )}
-    </div>
+    <>
+      {toc.length > 2 && <Toc entries={toc} mobile />}
+      <article className="lesson" aria-label={t.tabs.lesson}>
+        {sections.map((sec, i) => (
+          <Fragment key={sec.id}>
+            {i === slot && <Visual module={module} />}
+            <section id={sec.id} tabIndex={-1} aria-labelledby={sec.title ? `${sec.id}-h` : undefined} className={`ls${sec.kind ? ` ls-${sec.kind}` : ""}`}>
+              {sec.title && <h2 id={`${sec.id}-h`}>{sec.title}</h2>}
+              {/* The heading is rendered above; the section body keeps its ## line from splitLesson. */}
+              <Markdown kind={sec.kind} idPrefix={sec.id} linker={linker}>
+                {sec.title ? sec.body.replace(/^##[^\n]*\n/, "") : sec.body}
+              </Markdown>
+            </section>
+          </Fragment>
+        ))}
+        {slot === sections.length && <Visual module={module} />}
+      </article>
+    </>
   );
 }
 
-// The ### headings of a lesson section, with the ids Markdown gives them (h3Prefix), skipping code fences.
+function ReviewTab({ module, has, linker }: { module: Module; has: boolean; linker: Linker }) {
+  const { t } = useT();
+  const review = useText(has ? `modules/${module.id}/review.md` : null);
+  if (!has) return <Empty>{t.noLesson}</Empty>;
+  return (
+    <article className="lesson" aria-label={t.tabs.review}>
+      {review ? <Markdown linker={linker}>{noTitle(review)}</Markdown> : <p className="muted">{t.loading}</p>}
+    </article>
+  );
+}
+
+// The ### headings of a lesson section, with the ids Markdown gives them (idPrefix), skipping code fences.
 function subheads(secId: string, body: string) {
   const out: { id: string; title: string }[] = [];
   let fence = false;
   for (const line of body.split("\n")) {
     if (/^\s*(```|~~~)/.test(line)) fence = !fence;
     const m = !fence && /^###\s+(.+?)\s*#*\s*$/.exec(line);
-    if (m) out.push({ id: `${secId}--${slug(m[1])}`, title: m[1].replace(/[`*]/g, "") });
+    if (m) out.push({ id: `${secId}--${slug(m[1].replace(/[`*]/g, ""))}`, title: m[1].replace(/[`*]/g, "") });
   }
   return out;
 }
 
-// Which section or subsection is at the top of the viewport, for the table of contents.
+// Which section or subsection is at the top of the viewport (below the sticky header).
 function useActiveSection(ids: string[]) {
   const [active, setActive] = useState<string | null>(null);
   const key = ids.join("|");
   useEffect(() => {
-    if (!ids.length) return;
+    const list = key ? key.split("|") : [];
+    if (!list.length) return;
     const onScroll = () => {
-      let cur: string | null = ids[0];
-      for (const id of ids) {
+      let cur: string | null = list[0];
+      for (const id of list) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top < 140) cur = id;
       }
@@ -322,7 +353,6 @@ function useActiveSection(ids: string[]) {
     onScroll();
     addEventListener("scroll", onScroll, { passive: true });
     return () => removeEventListener("scroll", onScroll);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   return active;
 }
@@ -363,26 +393,20 @@ function QuizTab({ module, hasJson, hasMd }: { module: Module; hasJson: boolean;
   const fmt = useDateFormat(lang);
   const quiz = useJson<QuizFile>(`modules/${module.id}/quiz.json`, hasJson);
   const md = useText(!hasJson && hasMd ? `modules/${module.id}/quiz.md` : null);
-  if (!hasJson && !hasMd)
-    return (
-      <div className="card">
-        <Empty>{t.noQuiz}</Empty>
-      </div>
-    );
-  if (!quiz) return <article className="card">{md ? <Markdown>{md}</Markdown> : <p className="muted">{t.loading}</p>}</article>;
+  if (!hasJson && !hasMd) return <Empty>{t.noQuiz}</Empty>;
+  if (!quiz) return md ? <Markdown>{md}</Markdown> : <p className="muted">{t.loading}</p>;
   return (
     <>
       {[...quiz.attempts].reverse().map((a, ai) => {
         const right = a.questions.filter((q) => q.result === "correct").length;
         return (
-          <section key={ai} className="card quiz" aria-label={`${t.quizKind[a.kind] ?? a.kind}, ${fmt(a.date)}`}>
+          <section key={ai} className="attempt" aria-labelledby={`quiz-${ai}`}>
             <div className="attempt-head">
-              <h2 className="card-h">
-                {t.quizKind[a.kind] ?? a.kind} · {fmt(a.date)}
+              <h2 id={`quiz-${ai}`}>
+                {t.quizKind[a.kind] ?? a.kind} <span className="muted">· {fmt(a.date)}</span>
               </h2>
               <p className={`score-badge ${a.score >= 80 ? "ok" : "low"}`}>
-                {t.pct(a.score)}
-                <span className="muted"> · {t.questionsRight(right, a.questions.length)}</span>
+                {t.pct(a.score)} <span className="muted">· {t.questionsRight(right, a.questions.length)}</span>
               </p>
             </div>
             <ol className="questions">
@@ -417,15 +441,10 @@ function QuizTab({ module, hasJson, hasMd }: { module: Module; hasJson: boolean;
 function AssignmentTab({ module, has, remedials, linker }: { module: Module; has: boolean; remedials: string[]; linker: Linker }) {
   const { t } = useT();
   const text = useText(has ? `modules/${module.id}/assignment.md` : null);
-  if (!has)
-    return (
-      <div className="card">
-        <Empty>{module.type === "theory" ? t.theoryNoAssignment : t.noAssignment}</Empty>
-      </div>
-    );
+  if (!has) return <Empty>{module.type === "theory" ? t.theoryNoAssignment : t.noAssignment}</Empty>;
   return (
     <>
-      <article className="reading">{text ? <Markdown linker={linker}>{text}</Markdown> : <p className="muted">{t.loading}</p>}</article>
+      <article className="lesson">{text ? <Markdown linker={linker}>{noTitle(text)}</Markdown> : <p className="muted">{t.loading}</p>}</article>
       {remedials.map((f) => (
         <Remedial key={f} path={`modules/${module.id}/${f}`} n={f.match(/\d+/)![0]} linker={linker} />
       ))}
@@ -437,9 +456,9 @@ function Remedial({ path, n, linker }: { path: string; n: string; linker: Linker
   const { t } = useT();
   const text = useText(path);
   return (
-    <section className="card remedial" aria-label={t.remedial(n)}>
-      <p className="eyebrow-h">{t.remedial(n)}</p>
-      {text && <Markdown linker={linker}>{text}</Markdown>}
+    <section className="remedial" aria-labelledby={`rem-${n}`}>
+      <h2 id={`rem-${n}`}>{t.remedial(n)}</h2>
+      {text && <Markdown linker={linker}>{noTitle(text)}</Markdown>}
     </section>
   );
 }
@@ -451,29 +470,26 @@ function EvaluationTab({ module, hasJson, hasMd }: { module: Module; hasJson: bo
   const md = useText(!hasJson && hasMd ? `modules/${module.id}/evaluation.md` : null);
   if (!hasJson && !hasMd)
     return (
-      <div className="card">
-        <Empty>
-          {t.noEvaluation} <Cmd>/respec submit</Cmd>
-        </Empty>
-      </div>
+      <Empty>
+        {t.noEvaluation} <Cmd>/respec submit</Cmd>
+      </Empty>
     );
-  if (!ev) return <article className="card">{md ? <Markdown>{md}</Markdown> : <p className="muted">{t.loading}</p>}</article>;
+  if (!ev) return md ? <Markdown>{md}</Markdown> : <p className="muted">{t.loading}</p>;
   return (
     <>
       {[...ev.attempts].reverse().map((a, i) => (
-        <section key={i} className="card evaluation" aria-label={`${fmt(a.date)} ${a.total}/100`}>
+        <section key={i} className="attempt" aria-labelledby={`ev-${i}`}>
           <div className="attempt-head">
             <div>
-              <h2 className="card-h">{fmt(a.date)}</h2>
-              {a.task && <p className="muted small">{t.evaluatedTask(a.task)}</p>}
+              <h2 id={`ev-${i}`}>{fmt(a.date)}</h2>
+              {a.task && <p className="muted">{t.evaluatedTask(a.task)}</p>}
             </div>
             <p className={`score-badge ${a.passed ? "ok" : "low"}`}>
-              {a.total}/100
-              <span className="muted"> · {a.passed ? t.passed : t.notPassed}</span>
+              {a.total}/100 <span className="muted">· {a.passed ? t.passed : t.notPassed}</span>
             </p>
           </div>
           <div className="table-wrap">
-            <table className="data rubric">
+            <table className="rubric">
               <thead>
                 <tr>
                   <th scope="col">{t.rubricItem}</th>
@@ -516,28 +532,30 @@ function EvaluationTab({ module, hasJson, hasMd }: { module: Module; hasJson: bo
               </tbody>
             </table>
           </div>
-          <div className="cols eval-lists">
-            {a.strengths?.length ? (
-              <div>
-                <h3>{t.strengths}</h3>
-                <ul>
-                  {a.strengths.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-            {a.gaps?.length ? (
-              <div>
-                <h3>{t.gaps}</h3>
-                <ul>
-                  {a.gaps.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </div>
+          {Boolean(a.strengths?.length || a.gaps?.length) && (
+            <div className="cols eval-lists">
+              {a.strengths?.length ? (
+                <div>
+                  <h3>{t.strengths}</h3>
+                  <ul>
+                    {a.strengths.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {a.gaps?.length ? (
+                <div>
+                  <h3>{t.gaps}</h3>
+                  <ul>
+                    {a.gaps.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </div>
+          )}
           {a.defense?.length ? (
             <>
               <h3>{t.defense}</h3>

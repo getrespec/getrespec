@@ -6,6 +6,14 @@ To update an existing copy, run `/respec update` in your agent. Your `learner/` 
 
 ## [Unreleased]
 
+### Changed
+- The module page is easier to scan. Above the title: the module's id and type; below it: how it went (status and scores, or the stage you're at for the active module). The objectives, why it matters and further reading sit in a rail next to the lesson instead of a fold-out above the tabs, with the lesson's contents on top; the section you're reading is marked as you scroll. Review notes have their own tab. Quizzes and evaluations read on the page instead of in cards.
+- Concepts read top to bottom: the definition leads, and each other part ("Bridge", "In a real call" …) has a small heading above its text. A part that is only code shows as a code block. The glossary is a definition list.
+
+### Fixed
+- On a 320px-wide phone the header no longer pushes the theme button off the screen, and long inline code wraps instead of widening the page.
+- Code blocks that scroll sideways can be scrolled with the keyboard, the active module's id in the curriculum has enough contrast, and links in secondary text are underlined.
+
 ## [0.5.0] - 2026-12-01
 
 ### Changed

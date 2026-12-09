@@ -74,7 +74,7 @@ function Shell({ state, route, connected, notice }: { state: State | null; route
       <header className="top">
         <div className="wrap top-inner">
           <a className="brand" href="#/">
-            <Mark /> Respec
+            <Mark /> <span className="brand-name">Respec</span>
           </a>
           <nav aria-label="Respec">
             <a href="#/" aria-current={route.page === "overview" ? "page" : undefined}>

@@ -1,6 +1,6 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Children, isValidElement, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { Module } from "../types";
 import { useT } from "../i18n";
 import { highlightBlock, highlightLines } from "../highlight";
@@ -18,65 +18,84 @@ export const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-const textOf = (n: React.ReactNode): string =>
-  typeof n === "string" || typeof n === "number" ? String(n) : Array.isArray(n) ? n.map(textOf).join("") : isValidElement(n) ? textOf((n.props as { children?: React.ReactNode }).children) : "";
+type Hast = { type: string; tagName?: string; value?: string; children?: Hast[]; properties?: Record<string, unknown> };
 
-type HastNode = { type: string; tagName?: string; children?: HastNode[]; properties?: Record<string, unknown> };
+// Lesson shapes, from the app's module page redesign (respec-app, 2026-12-08), built as rehype
+// plugins so the Markdown stays plain and the page decides the layout.
+const hText = (n: Hast): string => (n.type === "text" ? (n.value ?? "") : (n.children ?? []).map(hText).join(""));
+const el = (tagName: string, children: Hast[], properties: Record<string, unknown> = {}): Hast => ({ type: "element", tagName, properties, children });
+const blank = (n: Hast) => n.type === "text" && /^[\s.:;–—-]*$/.test(n.value ?? "");
+const opensWithBold = (n: Hast) => n.tagName === "p" && n.children?.[0]?.tagName === "strong";
 
-// Marks top-level paragraphs that open with bold text ("**What it is.** …"). Bold text later in a
-// paragraph ("…, **not** this") doesn't count, which a CSS :first-child check can't tell apart.
-const markLabels = () => (tree: HastNode) => {
+// Drops the separator after a leading label: "**Term** – text" or "**What it is.** text".
+function afterLabel(children: Hast[]): Hast[] {
+  const rest = children.slice(1);
+  if (rest[0]?.type === "text") rest[0] = { ...rest[0], value: rest[0].value!.replace(/^\s*[–—:-]?\s*/, "") };
+  return rest.filter((c) => !(c.type === "text" && c.value === ""));
+}
+
+// Gives ### headings ids under the section's id, for the contents rail (focusable for its links).
+const h3Ids = (prefix: string) => () => (tree: Hast) => {
+  for (const n of tree.children ?? []) if (n.tagName === "h3") n.properties = { ...n.properties, id: `${prefix}--${slug(hText(n))}`, tabIndex: -1 };
+};
+
+// Concept sections: each ### concept is a run of "**Label.** text" paragraphs. The first one (what it
+// is) becomes the lead paragraph without its label; the others get the label as a small heading above
+// the text; a part that is only inline code ("**In a real call.** `messages: […]`") becomes a code block.
+const conceptParts = () => (tree: Hast) => {
+  const out: Hast[] = [];
+  let lead = false;
   for (const n of tree.children ?? []) {
-    const first = n.children?.[0];
-    if (n.tagName === "p" && first?.type === "element" && first.tagName === "strong") n.properties = { ...n.properties, dataLabel: true };
+    if (n.tagName === "h3") lead = true;
+    if (!opensWithBold(n)) {
+      out.push(n);
+      continue;
+    }
+    const label = hText(n.children![0]).replace(/[.:]\s*$/, "");
+    const rest = afterLabel(n.children!);
+    if (lead) {
+      lead = false;
+      out.push(el("p", rest, { className: ["lead"] }));
+      continue;
+    }
+    out.push(el("h4", [{ type: "text", value: label }], { className: ["part"] }));
+    const meaningful = rest.filter((c) => !blank(c));
+    if (meaningful.length === 1 && meaningful[0].tagName === "code") out.push(el("pre", [el("code", meaningful[0].children ?? [], { className: ["language-text"] })]));
+    else out.push(el("p", rest));
   }
+  tree.children = out;
+};
+
+// Terms sections: a list of "**Term** – explanation" items becomes a definition list.
+const termList = () => (tree: Hast) => {
+  tree.children = (tree.children ?? []).map((n) => {
+    if (n.tagName !== "ul") return n;
+    const items = (n.children ?? []).filter((c) => c.tagName === "li");
+    // A loose list wraps each item in a <p>; look inside it.
+    const body = (li: Hast) => {
+      const kids = (li.children ?? []).filter((c) => !blank(c));
+      return kids.length === 1 && kids[0].tagName === "p" ? kids[0].children! : li.children!;
+    };
+    if (!items.length || !items.every((li) => body(li)[0]?.tagName === "strong")) return n;
+    return el(
+      "dl",
+      items.map((li) => el("div", [el("dt", body(li)[0].children ?? []), el("dd", afterLabel(body(li)))])),
+      { className: ["terms"] },
+    );
+  });
 };
 
 // Markdown written by the agent. Raw HTML is not rendered (react-markdown default), so
 // generated content can't inject markup. External links open in a new tab.
-// labels: a paragraph that opens with bold text is split into a label and its text (concept parts).
-// h3Prefix: gives h3 headings ids under that prefix, for the lesson's contents rail.
-export function Markdown({
-  children,
-  linker,
-  terms = false,
-  headingIds = false,
-  labels = false,
-  h3Prefix,
-}: {
-  children: string;
-  linker?: Linker;
-  terms?: boolean;
-  headingIds?: boolean;
-  labels?: boolean;
-  h3Prefix?: string;
-}) {
+// kind: the lesson section's kind (concept, terms) picks its shape; idPrefix: ids for ### headings.
+export function Markdown({ children, linker, kind, idPrefix }: { children: string; linker?: Linker; kind?: string | null; idPrefix?: string }) {
+  const rehype = [...(idPrefix ? [h3Ids(idPrefix)] : []), ...(kind === "concept" ? [conceptParts] : []), ...(kind === "terms" ? [termList] : [])];
   return (
     <div className="prose">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={labels ? [markLabels] : []}
+        rehypePlugins={rehype}
         components={{
-          p: ({ node, children }) => {
-            if (!labels || !(node as HastNode | undefined)?.properties?.dataLabel) return <p>{children}</p>;
-            const [first, ...rest] = Children.toArray(children);
-            if (typeof rest[0] === "string") rest[0] = (rest[0] as string).replace(/^\s+/, "");
-            const label = isValidElement(first) ? (first.props as { children?: React.ReactNode }).children : first;
-            return (
-              <>
-                <span className="part-label">{label}</span>
-                {rest.some((r) => r !== "") && <p>{rest}</p>}
-              </>
-            );
-          },
-          h3: ({ children }) =>
-            h3Prefix ? (
-              <h3 id={`${h3Prefix}--${slug(textOf(children))}`} tabIndex={-1}>
-                {children}
-              </h3>
-            ) : (
-              <h3>{children}</h3>
-            ),
           code: ({ className, children }) => {
             const lang = /language-(\w+)/.exec(className ?? "")?.[1];
             const text = String(children ?? "");
@@ -93,27 +112,13 @@ export function Markdown({
             }
             return <code className="hljs" dangerouslySetInnerHTML={{ __html: highlightBlock(text.replace(/\n$/, ""), lang) }} />;
           },
+          // Long lines scroll inside the block; tabIndex lets keyboard users scroll it too (axe scrollable-region-focusable).
+          pre: ({ children }) => <pre tabIndex={0}>{children}</pre>,
           a: ({ href, children }) => (
             <a href={href} target="_blank" rel="noreferrer noopener">
               {children}
             </a>
           ),
-          h2: ({ children }) => <h2 id={headingIds ? `s-${slug(textOf(children))}` : undefined}>{children}</h2>,
-          li: ({ children }) => {
-            if (!terms) return <li>{children}</li>;
-            // Glossary rows: "**Term** – explanation" becomes a two-column row.
-            const parts = Children.toArray(children);
-            const first = parts[0];
-            if (!isValidElement(first) || (first.type !== "strong" && first.type !== "code" && typeof first.type !== "function")) return <li>{children}</li>;
-            const rest = parts.slice(1);
-            if (typeof rest[0] === "string") rest[0] = (rest[0] as string).replace(/^\s*[–—:-]\s*/, "");
-            return (
-              <li className="term">
-                <span className="term-name">{first}</span>
-                <span className="term-def">{rest}</span>
-              </li>
-            );
-          },
         }}
       >
         {children}
@@ -216,7 +221,7 @@ export function Stepper({ module }: { module: Module }) {
   const cur = module.stage === "review" ? "quiz" : module.stage === "done" ? "__done" : module.stage;
   const idx = cur === "__done" ? steps.length : steps.indexOf(cur ?? "");
   return (
-    <ol className="stepper" aria-label={t.tabs.lesson}>
+    <ol className="stepper" aria-label={t.stageLabel(t.stageNames[module.stage ?? ""] ?? "")}>
       {steps.map((s, i) => {
         const state = i < idx ? "past" : i === idx ? "current" : "future";
         const label = s === cur && module.stage === "review" ? `${t.stageNames.quiz} · ${t.stageNames.review}` : t.stageNames[s];
