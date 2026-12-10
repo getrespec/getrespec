@@ -17,7 +17,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { envVar, fileVar, setEnvVar } from "./lib/env.mjs";
+import { envVar, fileVars, setEnvVars } from "./lib/env.mjs";
 import { loadUsage } from "./lib/usage.mjs";
 
 const CONSENT = "1";
@@ -31,24 +31,26 @@ function fail(message) {
   process.exit(1);
 }
 
-/** Per-module totals; the single requests stay on this computer. */
+/** A token count, or 0 when the row has none or something else ("12", -1, NaN). */
+const count = (n) => (Number.isFinite(n) && n >= 0 ? n : 0);
+
+/** Per-module totals; the single requests stay on this computer. Only counts and model names go up. */
 function usageTotals(records) {
   const out = Object.create(null); // a module named "constructor" must not hit Object.prototype
   for (const r of records) {
-    const m = (out[r.module ?? "unknown"] ??= { requests: 0, input_tokens: 0, output_tokens: 0, models: [] });
+    const m = (out[typeof r.module === "string" ? r.module : "unknown"] ??= { requests: 0, input_tokens: 0, output_tokens: 0, models: [] });
     m.requests++;
-    m.input_tokens += r.input_tokens ?? 0;
-    m.output_tokens += r.output_tokens ?? 0;
+    m.input_tokens += count(r.input_tokens);
+    m.output_tokens += count(r.output_tokens);
     const model = r.response_model ?? r.model;
-    if (model && !m.models.includes(model)) m.models.push(model);
+    if (typeof model === "string" && model && !m.models.includes(model)) m.models.push(model);
   }
   return out;
 }
 
 async function main() {
-  const token = fileVar(envFile, "RESPEC_TOKEN");
+  const [token, issuer, consent] = fileVars(envFile, "RESPEC_TOKEN", "RESPEC_TOKEN_APP", "RESPEC_SYNC_CONSENT");
   if (!token) fail("This folder isn't connected to a Respec account. Type /respec login first.");
-  const issuer = fileVar(envFile, "RESPEC_TOKEN_APP");
   if (issuer !== app)
     fail(`The saved login is for ${issuer || "an unknown app"}, not ${app}, so it wasn't sent. Type /respec login again; nothing was uploaded.`);
   const stateFile = join(learnerDir, "state.json");
@@ -64,7 +66,7 @@ async function main() {
   const body = JSON.stringify(modules.length ? { state, usage } : { state });
   const kb = Math.max(1, Math.round(Buffer.byteLength(body) / 1024));
 
-  if (fileVar(envFile, "RESPEC_SYNC_CONSENT") !== CONSENT && !process.argv.includes("--yes")) {
+  if (consent !== CONSENT && !process.argv.includes("--yes")) {
     console.log(`Ready to upload ${kb} KB to ${app}:`);
     console.log(
       "- learner/state.json, the whole file as it is, for example: your name, current role, years of experience, weekly hours, target market, " +
@@ -99,7 +101,7 @@ async function main() {
     const detail = await res.json().then((j) => j.error).catch(() => null);
     fail(`${app} refused the upload (HTTP ${res.status})${detail ? `: ${detail}` : ""}.`);
   }
-  setEnvVar(envFile, "RESPEC_SYNC_CONSENT", CONSENT);
+  setEnvVars(envFile, { RESPEC_SYNC_CONSENT: CONSENT });
   const what = modules.length ? `learner/state.json and LLM usage for ${modules.length} module${modules.length === 1 ? "" : "s"}` : "learner/state.json";
   console.log(`Uploaded ${what} (${kb} KB). See it at ${app}/home.`);
 }

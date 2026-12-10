@@ -106,3 +106,15 @@ test("an exported token or agreement does not count; a stray usage row is skippe
   assert.match(out, /m02 \d+ requests/);
   assert.equal(uploads.length, 0);
 });
+
+test("usage rows with odd fields upload as counts and model names only", async () => {
+  uploads = [];
+  status = 200;
+  const dir = learner(login());
+  appendFileSync(join(dir, "usage", "usage.jsonl"), '{"module":"m02","input_tokens":"12","output_tokens":-5,"model":{"x":1}}\n');
+  const { code, out } = await run(["--yes"], dir);
+  assert.equal(code, 0, out);
+  const { m02 } = uploads[0].body.usage;
+  assert.ok(Number.isInteger(m02.input_tokens) && Number.isInteger(m02.output_tokens) && m02.output_tokens >= 0);
+  assert.ok(m02.models.every((m) => typeof m === "string"));
+});

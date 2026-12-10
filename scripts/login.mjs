@@ -17,9 +17,10 @@
 // Exit code 0 on success, 1 otherwise; messages are in English for the agent to relay.
 
 import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { envVar, fileVar, setEnvVar } from "./lib/env.mjs";
+import { envVar, fileVars, setEnvVars } from "./lib/env.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const learnerDir = process.env.RESPEC_LEARNER_DIR ? resolve(process.env.RESPEC_LEARNER_DIR) : join(root, "learner");
@@ -41,10 +42,8 @@ function fail(message) {
   process.exit(1);
 }
 
-/** Forgets this folder's connection: the token, its app and the sync agreement. */
-function forget() {
-  for (const name of ["RESPEC_TOKEN", "RESPEC_TOKEN_APP", "RESPEC_SYNC_CONSENT"]) setEnvVar(envFile, name, null);
-}
+/** Saves this folder's connection (or forgets it with nulls) in one write; always resets the sync agreement. */
+const connect = (token, issuer) => setEnvVars(envFile, { RESPEC_TOKEN: token, RESPEC_TOKEN_APP: issuer, RESPEC_SYNC_CONSENT: null });
 
 const sameOrigin = (url) => {
   try {
@@ -55,6 +54,8 @@ const sameOrigin = (url) => {
 };
 
 async function login() {
+  // Checked first, so the app never issues a session that can't be saved.
+  if (!existsSync(learnerDir)) fail("There is no learner folder yet. Type /respec start first.");
   let res;
   try {
     res = await api("/device/code", { body: { client_id: CLIENT_ID } });
@@ -79,7 +80,8 @@ async function login() {
   let wait = code.interval ?? 5;
   const deadline = Date.now() + (code.expires_in ?? 1800) * 1000;
   while (Date.now() < deadline) {
-    await new Promise((r) => setTimeout(r, wait * 1000));
+    await new Promise((r) => setTimeout(r, Math.min(wait * 1000, deadline - Date.now())));
+    if (Date.now() >= deadline) break; // never poll with an expired code
     let r, body;
     try {
       r = await api("/device/token", {
@@ -93,9 +95,7 @@ async function login() {
       // One opaque token: anything else (a line break, quotes) would rewrite other lines of learner/.env.
       if (typeof body.access_token !== "string" || !/^[\w.~+/=-]+$/.test(body.access_token))
         fail(`${app} returned a token in an unexpected format; nothing was saved.`);
-      forget();
-      setEnvVar(envFile, "RESPEC_TOKEN", body.access_token);
-      setEnvVar(envFile, "RESPEC_TOKEN_APP", app);
+      connect(body.access_token, app);
       const me = await api("/get-session", { token: body.access_token })
         .then((s) => s.json())
         .catch(() => null);
@@ -113,10 +113,9 @@ async function login() {
 }
 
 async function logout() {
-  const token = fileVar(envFile, "RESPEC_TOKEN");
+  const [token, issuer] = fileVars(envFile, "RESPEC_TOKEN", "RESPEC_TOKEN_APP");
   if (!token) return console.log("This folder isn't connected to a Respec account.");
-  const issuer = fileVar(envFile, "RESPEC_TOKEN_APP");
-  forget();
+  connect(null, null);
   if (issuer !== app)
     return console.log(
       `Removed the token from learner/.env without sending it to ${app}: it was issued by ${issuer || "an unknown app"}, ` +

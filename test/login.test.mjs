@@ -95,6 +95,14 @@ test("logout: signs the token out with the app's origin and removes it", async (
   assert.equal(readFileSync(join(dir, ".env"), "utf8"), "OPENAI_API_KEY=sk-keep\n");
 });
 
+test("login: without a learner folder, stops before asking the app", async () => {
+  requests = [];
+  const { code, out } = await run(["--no-open"], join(learnerWith(""), "missing"));
+  assert.equal(code, 1);
+  assert.match(out, /\/respec start/);
+  assert.equal(requests.length, 0);
+});
+
 test("logout: a token issued by another app is removed but never sent", async () => {
   requests = [];
   const dir = learnerWith("RESPEC_TOKEN=tok1\nRESPEC_TOKEN_APP=https://other.example\nOPENAI_API_KEY=sk-keep\n");
