@@ -7,7 +7,11 @@ const pattern = (name) => new RegExp(`^\\s*(?:export\\s+)?${name}\\s*=\\s*(.*?)\
 
 /** The process environment wins (empty counts as unset), then the file; quotes are removed. */
 export function envVar(file, name) {
-  if (process.env[name]) return process.env[name];
+  return process.env[name] || fileVar(file, name);
+}
+
+/** The file only: for the token and the sync agreement, which an exported variable must not override. */
+export function fileVar(file, name) {
   const line = lines(file).find((l) => pattern(name).test(l));
   return line?.match(pattern(name))[1].replace(/^(["'])(.*)\1$/, "$2");
 }

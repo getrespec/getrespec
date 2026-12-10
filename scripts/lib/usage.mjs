@@ -7,7 +7,8 @@ export function loadUsage(file) {
   for (const line of readFileSync(file, "utf8").split("\n")) {
     if (!line.trim()) continue;
     try {
-      out.push(JSON.parse(line));
+      const r = JSON.parse(line);
+      if (r && typeof r === "object" && !Array.isArray(r)) out.push(r); // a stray null or number is skipped, not fatal
     } catch {}
   }
   return out;

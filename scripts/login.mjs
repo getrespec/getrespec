@@ -3,8 +3,10 @@
 //
 // login: asks the app for a one-time code (OAuth device flow, RFC 8628), prints the link and
 // the code, opens the browser, and waits until the learner connects or cancels on that page.
-// The session token it gets is saved as RESPEC_TOKEN in learner/.env, which git ignores.
+// The session token it gets is saved as RESPEC_TOKEN in learner/.env, which git ignores, with the
+// app that issued it as RESPEC_TOKEN_APP: the scripts never send the token to any other address.
 // It lets the app accept uploads from /respec sync and nothing else on this computer.
+// Login and logout both clear the sync agreement, so a new account or app gets a fresh preview.
 // logout: signs that token out on the app and removes it from learner/.env.
 //
 // Usage:
@@ -17,7 +19,7 @@
 import { spawn } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { envVar, setEnvVar } from "./lib/env.mjs";
+import { envVar, fileVar, setEnvVar } from "./lib/env.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const learnerDir = process.env.RESPEC_LEARNER_DIR ? resolve(process.env.RESPEC_LEARNER_DIR) : join(root, "learner");
@@ -39,6 +41,19 @@ function fail(message) {
   process.exit(1);
 }
 
+/** Forgets this folder's connection: the token, its app and the sync agreement. */
+function forget() {
+  for (const name of ["RESPEC_TOKEN", "RESPEC_TOKEN_APP", "RESPEC_SYNC_CONSENT"]) setEnvVar(envFile, name, null);
+}
+
+const sameOrigin = (url) => {
+  try {
+    return new URL(url).origin === new URL(app).origin;
+  } catch {
+    return false;
+  }
+};
+
 async function login() {
   let res;
   try {
@@ -48,6 +63,8 @@ async function login() {
   }
   if (!res.ok) fail(`${app} refused the login request (HTTP ${res.status}).`);
   const code = await res.json();
+  // The learner checks the code on this page, so it must be the configured app's own page.
+  if (!sameOrigin(code.verification_uri_complete)) fail(`${app} sent a login link to another site; nothing was opened or saved.`);
   const shown = code.user_code.replace(/^(.{4})(?=.)/, "$1-");
   console.log(`Open ${code.verification_uri_complete}`);
   console.log(`and check that the page shows the code ${shown}. Waiting for you to connect...`);
@@ -73,7 +90,12 @@ async function login() {
       continue; // a dropped request while waiting is not fatal; the next poll retries
     }
     if (r.ok && body.access_token) {
+      // One opaque token: anything else (a line break, quotes) would rewrite other lines of learner/.env.
+      if (typeof body.access_token !== "string" || !/^[\w.~+/=-]+$/.test(body.access_token))
+        fail(`${app} returned a token in an unexpected format; nothing was saved.`);
+      forget();
       setEnvVar(envFile, "RESPEC_TOKEN", body.access_token);
+      setEnvVar(envFile, "RESPEC_TOKEN_APP", app);
       const me = await api("/get-session", { token: body.access_token })
         .then((s) => s.json())
         .catch(() => null);
@@ -91,9 +113,15 @@ async function login() {
 }
 
 async function logout() {
-  const token = envVar(envFile, "RESPEC_TOKEN");
+  const token = fileVar(envFile, "RESPEC_TOKEN");
   if (!token) return console.log("This folder isn't connected to a Respec account.");
-  setEnvVar(envFile, "RESPEC_TOKEN", null);
+  const issuer = fileVar(envFile, "RESPEC_TOKEN_APP");
+  forget();
+  if (issuer !== app)
+    return console.log(
+      `Removed the token from learner/.env without sending it to ${app}: it was issued by ${issuer || "an unknown app"}, ` +
+        "so it stays valid there until it expires.",
+    );
   const res = await api("/sign-out", { token, body: {} }).catch(() => null);
   if (res?.ok) console.log(`Disconnected from ${app} and removed the token from learner/.env.`);
   else
