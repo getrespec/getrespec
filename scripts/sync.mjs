@@ -8,12 +8,15 @@
 //
 // Usage:
 //   node scripts/sync.mjs          until the learner has agreed: prints what would go up, uploads nothing (exit 2)
-//   node scripts/sync.mjs --yes    after the learner said yes: uploads and remembers the agreement
+//   node scripts/sync.mjs --yes=<code>    after the learner said yes: uploads and remembers the agreement;
+//                                         the code is the one the preview printed
 //
-// The agreement is RESPEC_SYNC_CONSENT in learner/.env (never the process environment), set to
-// CONSENT below; login and logout clear it. When the list of what goes up changes, bump CONSENT so
-// learners are asked again. The token is sent only to the app that issued it (RESPEC_TOKEN_APP).
+// The agreement is RESPEC_SYNC_CONSENT in learner/.env (never the process environment): CONSENT below
+// plus a short hash of the token, so it holds only for the login that was previewed, and a newer login
+// or a new CONSENT gets a fresh preview. Login and logout also clear it. When the list of what goes up
+// changes, bump CONSENT. The token is sent only to the app that issued it (RESPEC_TOKEN_APP).
 
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,8 +34,8 @@ function fail(message) {
   process.exit(1);
 }
 
-/** A token count, or 0 when the row has none or something else ("12", -1, NaN). */
-const count = (n) => (Number.isFinite(n) && n >= 0 ? n : 0);
+/** A token count, or 0 when the row has none or something else ("12", -1, 0.5, NaN). */
+const count = (n) => (Number.isSafeInteger(n) && n >= 0 ? n : 0);
 
 /** Per-module totals; the single requests stay on this computer. Only counts and model names go up. */
 function usageTotals(records) {
@@ -53,6 +56,8 @@ async function main() {
   if (!token) fail("This folder isn't connected to a Respec account. Type /respec login first.");
   if (issuer !== app)
     fail(`The saved login is for ${issuer || "an unknown app"}, not ${app}, so it wasn't sent. Type /respec login again; nothing was uploaded.`);
+  // Names this login and agreement version without revealing the token.
+  const agreement = `${CONSENT}-${createHash("sha256").update(token).digest("hex").slice(0, 12)}`;
   const stateFile = join(learnerDir, "state.json");
   if (!existsSync(stateFile)) fail("There is no learner/state.json yet. Type /respec start first.");
   let state;
@@ -66,7 +71,9 @@ async function main() {
   const body = JSON.stringify(modules.length ? { state, usage } : { state });
   const kb = Math.max(1, Math.round(Buffer.byteLength(body) / 1024));
 
-  if (consent !== CONSENT && !process.argv.includes("--yes")) {
+  if (consent !== agreement && !process.argv.includes(`--yes=${agreement}`)) {
+    if (process.argv.some((a) => a.startsWith("--yes")))
+      console.log("That yes was for another login or an older preview, so nothing was sent. Here is the preview again.");
     console.log(`Ready to upload ${kb} KB to ${app}:`);
     console.log(
       "- learner/state.json, the whole file as it is, for example: your name, current role, years of experience, weekly hours, target market, " +
@@ -81,7 +88,7 @@ async function main() {
           : ": none yet; later syncs include them once there are any."),
     );
     console.log("Not uploaded: your CV, profile.md, module files (lessons, assignments, your work), single LLM requests, prompts, responses, .env and API keys.");
-    console.log("Nothing was uploaded. If the learner agrees, run: node scripts/sync.mjs --yes");
+    console.log(`Nothing was uploaded. If the learner agrees, run: node scripts/sync.mjs --yes=${agreement}`);
     process.exit(2);
   }
 
@@ -101,7 +108,7 @@ async function main() {
     const detail = await res.json().then((j) => j.error).catch(() => null);
     fail(`${app} refused the upload (HTTP ${res.status})${detail ? `: ${detail}` : ""}.`);
   }
-  setEnvVars(envFile, { RESPEC_SYNC_CONSENT: CONSENT });
+  setEnvVars(envFile, { RESPEC_SYNC_CONSENT: agreement });
   const what = modules.length ? `learner/state.json and LLM usage for ${modules.length} module${modules.length === 1 ? "" : "s"}` : "learner/state.json";
   console.log(`Uploaded ${what} (${kb} KB). See it at ${app}/home.`);
 }
