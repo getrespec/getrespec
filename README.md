@@ -5,6 +5,7 @@
 [![Node.js 20 or later](https://img.shields.io/badge/node-%3E%3D20-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![Works with Claude Code, Codex, and Cursor](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-3b3aa8)](#getting-started)
 [![License: FSL-1.1-ALv2](https://img.shields.io/badge/license-FSL--1.1--ALv2-3b3aa8)](LICENSE.md)
+[![code review · Inkspect](https://inkspect.ai/brand/code-review-inkspect.svg)](https://inkspect.ai/)
 
 **English** · [Türkçe](README.tr.md)
 
