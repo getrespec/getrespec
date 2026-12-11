@@ -73,6 +73,8 @@ In Claude Code these run as `/respec <command>`. In other agents (Codex, Cursor,
 | `customer` | Virtual customer sessions for a capstone that uses a scenario: discovery call, then demo and pushback | `flows/customer.md` |
 | `dossier [<module-id>]` | Interview dossier for a passed assignment: one HTML file and a PDF copy to send with job applications | `flows/dossier.md` |
 | `dashboard` | Open the local dashboard app | `flows/dashboard.md` |
+| `login` / `logout` | Connect this folder to a Respec web account, or disconnect it | `flows/login.md`, `flows/logout.md` |
+| `sync` | Upload progress to the web app; only when the learner types it, never offered | `flows/sync.md` |
 | `update-trends` | Refresh role and job-market data from the web | `flows/update-trends.md` |
 | `update` | Update Respec itself to the latest release | `flows/update.md` |
 | `status` / `help` | Status summary / list of commands | — |
