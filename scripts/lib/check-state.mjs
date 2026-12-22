@@ -35,6 +35,8 @@ export function checkState(state, { catalog, packIds = [] }) {
   };
   const date = (v, where) => {
     if (v == null) return;
+    // Checked before any coercion: ["2026-01-15"] would pass as text, and some objects throw.
+    if (typeof v !== "string") return err(`${where}: ${JSON.stringify(v)} isn't a YYYY-MM-DD date`);
     // The round trip rejects dates that don't exist, like 2026-02-30; 2026-13-01 is an Invalid Date.
     const d = new Date(`${v}T00:00:00Z`);
     if (!DATE.test(v) || isNaN(d) || !d.toISOString().startsWith(v)) err(`${where}: "${v}" isn't a YYYY-MM-DD date`);
