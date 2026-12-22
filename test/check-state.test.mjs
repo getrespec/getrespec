@@ -68,6 +68,24 @@ test("errors: what breaks the dashboard or loses progress", () => {
   }
 });
 
+test("learner.resume_on is optional and has to be a real date", () => {
+  const s = demo();
+  s.learner.resume_on = "2027-01-15";
+  assert.deepEqual(check(s), { errors: [], warnings: [] });
+  s.learner.resume_on = "2027-02-30";
+  assert.match(check(s).errors.join(), /learner\.resume_on: "2027-02-30" isn't a YYYY-MM-DD date/);
+});
+
+test("reports dates that aren't text instead of accepting or crashing on them", () => {
+  for (const value of [["2027-01-15"], { toString: null }, 5]) {
+    const s = demo();
+    s.learner.resume_on = value;
+    s.placement.date = value;
+    const { errors } = check(s);
+    for (const field of ["learner.resume_on", "placement.date"]) assert.ok(errors.some((e) => e.startsWith(`${field}: `)), `${field} ${JSON.stringify(value)}`);
+  }
+});
+
 test("a curriculum without a coverage map gets one warning", () => {
   const s = demo();
   delete s.curriculum.coverage;

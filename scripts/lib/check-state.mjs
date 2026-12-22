@@ -9,10 +9,11 @@ const ENUM = {
   priority: ["core", "important", "advanced"],
   depth: ["basic", "working", "deep"],
 };
-// Fields of examples/learner-demo/state.json plus the optional ones in flows/plan.md.
+// Fields of examples/learner-demo/state.json plus the optional ones in flows/plan.md
+// and learner.resume_on: first day back after a break; the web app's finish estimate starts there.
 const FIELDS = {
   "": ["schema_version", "learner", "placement", "target_role", "curriculum", "weak_points", "history", "notes"],
-  learner: ["name", "current_role", "years", "weekly_hours", "target_market", "english", "language", "form_of_address", "preferences", "target_postings"],
+  learner: ["name", "current_role", "years", "weekly_hours", "resume_on", "target_market", "english", "language", "form_of_address", "preferences", "target_postings"],
   curriculum: ["created_at", "phases", "skipped", "coverage", "modules"],
   module: ["id", "title", "phase", "type", "objectives", "skills", "why", "est_hours", "resources", "status", "stage", "score", "attempts", "started_at", "completed_at"],
   coverage: ["skill", "id", "priority", "depth", "status", "modules", "postings", "note"],
@@ -34,6 +35,8 @@ export function checkState(state, { catalog, packIds = [] }) {
   };
   const date = (v, where) => {
     if (v == null) return;
+    // Checked before any coercion: ["2026-01-15"] would pass as text, and some objects throw.
+    if (typeof v !== "string") return err(`${where}: ${JSON.stringify(v)} isn't a YYYY-MM-DD date`);
     // The round trip rejects dates that don't exist, like 2026-02-30; 2026-13-01 is an Invalid Date.
     const d = new Date(`${v}T00:00:00Z`);
     if (!DATE.test(v) || isNaN(d) || !d.toISOString().startsWith(v)) err(`${where}: "${v}" isn't a YYYY-MM-DD date`);
@@ -62,6 +65,7 @@ export function checkState(state, { catalog, packIds = [] }) {
 
   extra(state, FIELDS[""], "state");
   extra(state.learner, FIELDS.learner, "learner");
+  date(state.learner.resume_on, "learner.resume_on");
   date(state.placement?.date, "placement.date");
   if (state.target_role) {
     date(state.target_role.chosen_at, "target_role.chosen_at");
