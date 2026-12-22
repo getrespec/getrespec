@@ -123,7 +123,7 @@ learner/                      Learner-specific; never committed
 
 ## state.json rules
 
-- The format matches `examples/learner-demo/state.json` exactly, plus the optional fields described in `flows/plan.md` (`learner.target_postings`; `id`, `priority`, `depth`, and `postings` on coverage items; `skills` on modules). Don't add or rename other fields; put anything extra in `notes`.
+- The format matches `examples/learner-demo/state.json` exactly, plus the optional fields described in `flows/plan.md` (`learner.target_postings`; `id`, `priority`, `depth`, and `postings` on coverage items; `skills` on modules) and `learner.resume_on` (below). Don't add or rename other fields; put anything extra in `notes`.
 - After every stage transition, update the state. The dashboard app reads `learner/` live; there's nothing to rebuild.
 - After every change to `state.json`, run `node scripts/check-state.mjs`. Fix every `error` before going on: errors break the dashboard or lose progress. Fix `warning`s too, unless the learner chose it (for example, a module order they asked for); then say so in `notes`. Don't mention the check to the learner when it passes.
 - Module `status`: `locked` → `active` → `completed` or `assisted`. Only one module is `active` at a time.
@@ -131,6 +131,7 @@ learner/                      Learner-specific; never committed
 - Module `type`: `theory`, `practice`, `mixed`, `capstone`.
 - Dates are `YYYY-MM-DD`. Log every significant event in `history` with one short sentence.
 - `learner.target_postings`: job postings the learner is aiming at (`flows/plan.md` step 2), saved under `learner/postings/`. Use them first in the role map, in "Where it shows up in the role", and for the capstone.
+- `learner.resume_on`: optional, the first day the learner studies again after a break (exams, a holiday), as `YYYY-MM-DD`. Set it when they tell you about a break; don't ask for one. The web app's finish estimate starts there. Remove it once the day has passed or they start earlier.
 - `learner.preferences`: set by the `plan` interview (`flows/plan.md` step 3): `goal`, `scope`, `example_context`, `capstone_context`, `lesson_order`, `llm_access`, `asked_at`. Read it before writing any lesson, quiz, or assignment. If the learner states a new preference, update it.
 - `curriculum.coverage`: every skill of the target role (from its role pack and the target postings) with `status` `known`, `covered` (with `modules`), or `optional`, and a `note`. Skills are recorded by catalog ID (`data/skills.md`), so what a learner knows carries over when they change role. Keep it in sync when modules are added or removed. Older states may have `curriculum.skipped` instead; leave it as is.
 - `weak_points`: concepts answered wrong or missing from an assignment. Ask about at least one in every later quiz (spaced repetition). Increment `correct_count` on each correct answer; remove the item when it reaches 2.
