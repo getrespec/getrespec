@@ -6,6 +6,9 @@ To update an existing copy, run `/respec update` in your agent. Your `learner/` 
 
 ## [Unreleased]
 
+### Added
+- `learner.resume_on` in `learner/state.json`: tell your agent you're taking a break until a date, and it records your first day back. The field is optional; `check-state` accepts it and checks that it's a date.
+
 ### Changed
 - The module page is easier to scan. Above the title: the module's id and type; below it: how it went (status and scores, or the stage you're at for the active module). The objectives, why it matters and further reading sit in a rail next to the lesson instead of a fold-out above the tabs, with the lesson's contents on top; the section you're reading is marked as you scroll. Review notes have their own tab. Quizzes and evaluations read on the page instead of in cards.
 - Concepts read top to bottom: the definition leads, and each other part ("Bridge", "In a real call" …) has a small heading above its text. A part that is only code shows as a code block. The glossary is a definition list.
